@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMORY STORAGE | 記憶保管庫 - 個人運営キャラクターデータベース</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 繊細なセリフ体・日本語明朝/ゴシック・精密等幅フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lab: {
+              bg: '#F7F8FA',
+              surface: '#FFFFFF',
+              panel: '#ECEFF3',
+              border: '#D6DCE5',
+              borderDark: '#B8C2D1',
+              cobalt: '#1D4ED8',
+              cobaltHover: '#2563EB',
+              cobaltTint: 'rgba(29, 78, 216, 0.06)',
+              ink: '#111318',
+              charcoal: '#4A505C',
+              muted: '#8891A0',
+              paper: '#FBFBF9',
+              paperEdge: '#E8E6DF'
+            }
+          },
+          fontFamily: {
+            display: ['"Cinzel"', '"Cormorant Garamond"', 'serif'],
+            serifJp: ['"Noto Serif JP"', 'serif'],
+            sansJp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 基本設定と精密グリッド背景 */
+    :root {
+      --cobalt: #1D4ED8;
+      --grid-line: rgba(184, 194, 209, 0.28);
+    }
+
+    body {
+      background-color: #F7F8FA;
+      color: #111318;
+      font-family: 'Noto Sans JP', sans-serif;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: center top;
+      overflow-x: hidden;
+    }
+
+    /* スクロールバーのカスタマイズ */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ECEFF3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8C2D1;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1D4ED8;
+    }
+
+    /* アンティーク紙質感オーバーレイ */
+    .paper-sheet {
+      background-color: #FCFBF9;
+      background-image: radial-gradient(rgba(17, 19, 24, 0.03) 1px, transparent 0);
+      background-size: 16px 16px;
+      box-shadow:
+        0 1px 2px rgba(17, 19, 24, 0.04),
+        0 12px 32px -8px rgba(17, 19, 24, 0.08);
+    }
+
+    /* クリップ・ピン装飾 */
+    .metal-clip {
+      width: 14px;
+      height: 36px;
+      border: 1.5px solid #7C8594;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(200,208,220,0.45));
+      box-shadow: 1px 2px 4px rgba(0,0,0,0.12);
+    }
+
+    .cobalt-pin {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #60A5FA, #1D4ED8 70%, #1E3A8A);
+      box-shadow: 0 3px 5px rgba(29, 78, 216, 0.3), inset 0 1px 1px rgba(255,255,255,0.65);
+    }
+
+    /* カードホバー時の照準コーナー */
+    .corner-bracket {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: #1D4ED8;
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .record-card:hover .corner-bracket {
+      opacity: 1;
+    }
+    .record-card:hover .cb-tl { top: -4px; left: -4px; }
+    .record-card:hover .cb-tr { top: -4px; right: -4px; }
+    .record-card:hover .cb-bl { bottom: -4px; left: -4px; }
+    .record-card:hover .cb-br { bottom: -4px; right: -4px; }
+
+    /* スキャンライン微細アニメーション */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); opacity: 0; }
+      40% { opacity: 0.45; }
+      100% { transform: translateY(350%); opacity: 0; }
+    }
+    .record-card:hover .card-scanner {
+      animation: scanline 1.6s ease-in-out infinite;
+    }
+
+    /* ローディングフェード */
+    .loading-hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* スタンプ印字風 */
+    .archive-stamp {
+      border: 1.5px solid rgba(29, 78, 216, 0.55);
+      color: rgba(29, 78, 216, 0.8);
+      transform: rotate(-4deg);
+      letter-spacing: 0.14em;
+    }
+
+    /* 見開き中央の綴じ影 */
+    @media (min-width: 1024px) {
+      .dossier-spine-left {
+        background-image: linear-gradient(to left, rgba(17, 19, 24, 0.045) 0%, rgba(17, 19, 24, 0.01) 4%, transparent 12%);
+      }
+      .dossier-spine-right {
+        background-image: linear-gradient(to right, rgba(17, 19, 24, 0.045) 0%, rgba(17, 19, 24, 0.01) 4%, transparent 12%);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-lab-cobalt selection:text-white">
+
+  <!-- =====================================================================
+       ① LOADING SCREEN（起動画面）
+  ====================================================================== -->
+  <div id="loading-screen" class="fixed inset-0 z-50 bg-[#F9FAFB] flex flex-col justify-between p-6 sm:p-10 transition-all duration-700">
+    <!-- 上部メタデータ -->
+    <div class="flex justify-between items-start font-mono text-[10px] sm:text-xs text-lab-muted tracking-widest">
+      <div>
+        <p>TERMINAL // ARCHIVE_NODE_09</p>
+        <p class="mt-0.5 text-lab-charcoal">SECURITY CLEARANCE: LEVEL-4</p>
+      </div>
+      <div class="text-right">
+        <p id="loading-clock">00:00:00 UTC</p>
+        <p class="mt-0.5 text-lab-cobalt">ENCRYPTED CONNECTION</p>
+      </div>
+    </div>
+
+    <!-- 中央ロゴ＆プログレス -->
+    <div class="max-w-md w-full mx-auto text-center my-auto">
+      <!-- 幾何学エンブレムSVG -->
+      <div class="w-16 h-16 mx-auto mb-6 relative flex items-center justify-center">
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#D6DCE5" stroke-width="0.75" stroke-dasharray="2 3"/>
+          <circle cx="40" cy="40" r="27" fill="none" stroke="#111318" stroke-width="0.75"/>
+          <polygon points="40,10 66,40 40,70 14,40" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+          <circle cx="40" cy="40" r="3" fill="#1D4ED8"/>
+          <line x1="40" y1="2" x2="40" y2="14" stroke="#111318" stroke-width="0.75"/>
+          <line x1="40" y1="66" x2="40" y2="78" stroke="#111318" stroke-width="0.75"/>
+          <line x1="2" y1="40" x2="14" y2="40" stroke="#111318" stroke-width="0.75"/>
+          <line x1="66" y1="40" x2="78" y2="40" stroke="#111318" stroke-width="0.75"/>
+        </svg>
+      </div>
+
+      <p class="font-mono text-[10px] tracking-[0.35em] text-lab-cobalt uppercase mb-2">
+        Personal Character Archive System
+      </p>
+      <h1 class="font-display text-2xl sm:text-4xl tracking-[0.22em] text-lab-ink font-normal">
+        MEMORY STORAGE
+      </h1>
+      <p class="font-serifJp text-sm sm:text-base tracking-[0.45em] text-lab-charcoal mt-2 pl-[0.45em]">
+        記憶保管庫
+      </p>
+
+      <!-- プログレスバー -->
+      <div class="mt-10">
+        <div class="flex justify-between items-end font-mono text-[11px] mb-2">
+          <span id="loading-status-text" class="text-lab-charcoal">INITIALIZING ARCHIVE INDEX...</span>
+          <span id="loading-percent" class="text-lab-cobalt font-medium">000%</span>
+        </div>
+        <div class="w-full h-[2px] bg-lab-panel overflow-hidden relative">
+          <div id="loading-bar" class="h-full bg-lab-cobalt w-0 transition-all duration-150 ease-out"></div>
+        </div>
+        <div class="flex justify-between font-mono text-[9px] text-lab-muted mt-2">
+          <span>SECTOR: B-04 / MEMORY VAULT</span>
+          <span id="loading-hex">0x0000F4A</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下部フッター＆スキップ -->
+    <div class="flex justify-between items-center font-mono text-[10px] text-lab-muted border-t border-lab-border pt-4">
+      <span>© MEMORY STORAGE ARCHIVE FACILITY</span>
+      <button onclick="finishLoading()" class="text-lab-charcoal hover:text-lab-cobalt transition-colors tracking-widest uppercase underline underline-offset-4">
+        Skip Sequence →
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER（共通システムヘッダー）
+  ====================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-lab-border">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- ロゴエリア -->
+      <div class="flex items-center gap-4">
+        <button onclick="returnToList()" class="group text-left flex items-center gap-3.5 focus:outline-none">
+          <div class="w-9 h-9 border border-lab-borderDark group-hover:border-lab-cobalt flex items-center justify-center bg-lab-bg transition-colors relative">
+            <span class="w-1.5 h-1.5 bg-lab-cobalt"></span>
+            <span class="absolute top-0.5 right-0.5 font-mono text-[7px] text-lab-muted">MS</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-base sm:text-xl tracking-[0.2em] text-lab-ink group-hover:text-lab-cobalt transition-colors">
+                MEMORY STORAGE
+              </span>
+              <span class="hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 border border-lab-border text-lab-muted">
+                ver.2.5
+              </span>
+            </div>
+            <p class="font-serifJp text-[11px] sm:text-xs tracking-[0.32em] text-lab-charcoal">
+              記憶保管庫
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- 右：システムステータス＆コントロール -->
+      <div class="flex items-center gap-2.5 sm:gap-5">
+        <!-- 稼働ステータス（デスクトップ） -->
+        <div class="hidden lg:flex items-center gap-5 font-mono text-[11px] text-lab-charcoal border-r border-lab-border pr-6">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-lab-cobalt animate-pulse"></span>
+            <span>ARCHIVE STATUS: <strong class="font-medium text-lab-ink">ONLINE</strong></span>
+          </div>
+          <div>
+            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">04</strong></span>
+          </div>
+        </div>
+
+        <!-- 新規エントリー追加ボタン -->
+        <button onclick="openEditorModal('create')" class="flex items-center gap-1.5 px-3 py-2 text-xs font-mono border border-lab-cobalt text-lab-cobalt hover:bg-lab-cobalt hover:text-white transition-colors rounded-sm">
+          <span>+ NEW ENTRY</span>
+        </button>
+
+        <!-- 起動画面リプレイボタン -->
+        <button onclick="replayLoading()" title="起動画面を再再生" class="p-2 text-lab-charcoal hover:text-lab-cobalt border border-lab-border hover:border-lab-cobalt bg-lab-bg transition-colors rounded-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       ② CHARACTER LIST（キャラクター一覧・アーカイブ選択画面）
+  ====================================================================== -->
+  <main id="list-view" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 transition-opacity duration-300">
+    <!-- アーカイブ導入・検索フィルターバー -->
+    <section class="mb-8 sm:mb-10 bg-white/85 border border-lab-border p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-lab-border">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[11px] text-lab-cobalt tracking-widest">
+            <span>DIRECTORY // INDEX_01</span>
+            <span>—</span>
+            <span>SUBJECT RECORDS</span>
+          </div>
+          <h2 class="font-serifJp text-lg sm:text-xl text-lab-ink mt-1 tracking-wider">
+            保管被験体・記録ファイル一覧
+          </h2>
+        </div>
+
+        <!-- 検索＆カテゴリー絞り込み -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative">
+            <input
+              type="text"
+              id="search-input"
+              oninput="filterCharacters()"
+              placeholder="名前・識別番号・種族で検索..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 text-xs bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:bg-white focus:outline-none font-sansJp transition-colors"
+            >
+            <svg class="w-3.5 h-3.5 text-lab-muted absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+
+          <div id="filter-tabs" class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <button onclick="setAffiliationFilter('ALL')" data-filter="ALL" class="filter-btn active px-2.5 py-1.5 border border-lab-cobalt bg-lab-cobalt text-white transition-colors">
+              ALL
+            </button>
+            <button onclick="setAffiliationFilter('観察課')" data-filter="観察課" class="filter-btn px-2.5 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+              観察課
+            </button>
+            <button onclick="setAffiliationFilter('境界保全室')" data-filter="境界保全室" class="filter-btn px-2.5 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+              境界保全室
+            </button>
+            <button onclick="setAffiliationFilter('特例封印棟')" data-filter="特例封印棟" class="filter-btn px-2.5 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+              特例封印棟
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 施設案内メタテキスト -->
+      <div class="pt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-lab-muted">
+        <p>※ 各ファイルカードを選択すると、該当被験体の個人電子カルテおよび付随資料（見開き閲覧モード）が開きます。</p>
+        <p id="showing-count-label">DISPLAYING: 4 / 4 RECORDS</p>
+      </div>
+    </section>
+
+    <!-- 縦長キャラクターカード グリッド -->
+    <section id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+      <!-- JavaScriptによって動的にレンダリングされます -->
+    </section>
+
+    <!-- 検索結果0件時の表示 -->
+    <div id="empty-state" class="hidden py-20 text-center bg-white/80 border border-lab-border">
+      <p class="font-mono text-xs text-lab-cobalt tracking-widest mb-2">NO MATCHING RECORDS FOUND</p>
+      <p class="font-serifJp text-sm text-lab-charcoal">該当する記憶記録は保管庫内に見つかりませんでした。</p>
+      <button onclick="resetFilters()" class="mt-4 px-4 py-1.5 text-xs font-mono border border-lab-border hover:border-lab-cobalt text-lab-ink">
+        RESET FILTER
+      </button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       ③ PERSONAL FILE & ④ ADDITIONAL RECORD（見開き電子カルテビュー）
+  ====================================================================== -->
+  <section id="dossier-view" class="hidden flex-1 max-w-[1380px] w-full mx-auto px-3 sm:px-8 py-6 sm:py-10">
+    <!-- カルテ上部ナビゲーションバー -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white border border-lab-border px-4 py-3">
+      <button onclick="closeDossier()" class="flex items-center gap-2 font-mono text-xs text-lab-charcoal hover:text-lab-cobalt transition-colors">
+        <span>← RETURN TO ARCHIVE LIST</span>
+        <span class="hidden sm:inline text-lab-muted">/ 一覧へ戻る</span>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono text-xs">
+        <span id="dossier-top-id" class="text-lab-cobalt font-medium">FILE No.001</span>
+        <button onclick="openEditorModal('edit')" class="px-2.5 py-1 border border-lab-border hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors text-[11px]">
+          ✎ EDIT RECORD
+        </button>
+        <span class="text-lab-border hidden sm:inline">|</span>
+        <div class="flex items-center gap-1">
+          <button onclick="navigateDossier(-1)" class="px-2.5 py-1 border border-lab-border hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors" title="前のファイル">
+            ‹ PREV
+          </button>
+          <button onclick="navigateDossier(1)" class="px-2.5 py-1 border border-lab-border hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors" title="次のファイル">
+            NEXT ›
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 見開きカルテ本体（左右2カラム見開き） -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 border border-lab-borderDark bg-white shadow-sm relative">
+      <!-- 中央綴じ目ライン（デスクトップ表示） -->
+      <div class="hidden lg:block absolute inset-y-0 left-1/2 w-[1px] bg-lab-borderDark z-10"></div>
+
+      <!-- ===============================================================
+           左ページ：VISUAL RECORD（スクラップブック風ビジュアル資料）
+      ================================================================ -->
+      <div class="paper-sheet dossier-spine-left p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 relative overflow-hidden">
+        <!-- 左ページヘッダー -->
+        <div class="flex justify-between items-start border-b border-lab-border pb-3 mb-6">
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.25em] text-lab-cobalt block">PAGE 01 // VISUAL RECORD</span>
+            <h3 class="font-display text-lg tracking-[0.15em] text-lab-ink mt-0.5">SUBJECT PHOTOGRAPHY & TAGS</h3>
+          </div>
+          <!-- 保管スタンプ -->
+          <div id="dossier-stamp" class="archive-stamp px-2.5 py-1 font-mono text-[10px] font-medium select-none">
+            VERIFIED
+          </div>
+        </div>
+
+        <!-- スクラップブックエリア：クリップ留めメイン写真 ＋ ピン留めサブ写真 ＋ メモ片 -->
+        <div class="relative py-2">
+          <!-- メイン写真フレーム（金属クリップ装飾付き） -->
+          <div class="relative max-w-[340px] mx-auto bg-white p-3 pb-8 border border-lab-borderDark shadow-md transform -rotate-1 transition-transform hover:rotate-0">
+            <!-- 金属クリップ -->
+            <div class="metal-clip absolute -top-4 left-7 z-20 transform -rotate-6"></div>
+            <div class="metal-clip absolute -top-4 right-10 z-20 transform rotate-3"></div>
+
+            <!-- 画像表示枠 -->
+            <div id="dossier-main-visual" class="aspect-[3/4] w-full bg-lab-bg border border-lab-border overflow-hidden relative flex items-center justify-center">
+              <!-- JSでSVGアートまたは登録画像を挿入 -->
+            </div>
+
+            <!-- 写真下部キャプション＆識別バーコード -->
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <div>
+                <p id="dossier-photo-caption" class="font-mono text-[10px] text-lab-charcoal tracking-wider">FIG.01 - PRIMARY SPECIMEN</p>
+                <p id="dossier-photo-date" class="font-mono text-[9px] text-lab-muted">RECORDED: 2026.12.16</p>
+              </div>
+              <div id="dossier-barcode" class="h-6 opacity-80"></div>
+            </div>
+          </div>
+
+          <!-- 右下に重ねるサブ資料＆ピン留めサブ写真 -->
+          <div class="mt-6 sm:mt-0 sm:relative sm:-mt-14 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 z-10 pointer-events-auto">
+            <!-- アンティークメモ片（調査官所見） -->
+            <div class="w-full sm:w-56 bg-[#F4F3EE] border border-[#DCD9CE] p-3.5 shadow-sm transform rotate-1 relative">
+              <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
+              <p class="font-mono text-[9px] text-lab-cobalt tracking-widest mb-1">FIELD NOTE // MEMO</p>
+              <p id="dossier-memo-text" class="font-serifJp text-xs leading-relaxed text-lab-charcoal">
+                観測記録メモがここに入ります。
+              </p>
+            </div>
+
+            <!-- サブ写真ポラロイド風 -->
+            <div class="w-40 bg-white p-2 pb-4 border border-lab-borderDark shadow-md transform rotate-2 relative">
+              <div class="cobalt-pin absolute -top-1.5 right-3"></div>
+              <div id="dossier-sub-visual" class="aspect-square w-full bg-lab-panel border border-lab-border overflow-hidden flex items-center justify-center">
+                <!-- サブ画像/ディテール -->
+              </div>
+              <p class="font-mono text-[8px] text-lab-muted mt-1.5 text-right tracking-wider">FIG.02 // DETAIL</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 左ページ下部：所属・種族・状態ラベルタグ群 -->
+        <div class="mt-8 pt-4 border-t border-dashed border-lab-borderDark">
+          <p class="font-mono text-[10px] text-lab-muted tracking-widest mb-2.5">CLASSIFICATION TAGS // 分類ラベル</p>
+          <div id="dossier-tags" class="flex flex-wrap gap-2">
+            <!-- JSで動的生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           右ページ：PERSONAL DATA（精密電子カルテ・基本データ表）
+      ================================================================ -->
+      <div class="bg-white dossier-spine-right p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+        <div>
+          <!-- 右ページヘッダー -->
+          <div class="flex justify-between items-start border-b border-lab-border pb-3 mb-6">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.25em] text-lab-cobalt block">PAGE 02 // PERSONAL DATA</span>
+              <h3 class="font-display text-lg tracking-[0.15em] text-lab-ink mt-0.5">SUBJECT SPECIFICATION</h3>
+            </div>
+            <div class="text-right font-mono text-[10px] text-lab-muted">
+              <p id="dossier-file-code">ID: No.001</p>
+              <p id="dossier-status-badge" class="text-lab-cobalt mt-0.5">● ACTIVE</p>
+            </div>
+          </div>
+
+          <!-- キャラクター名＆英字表記＆役職 -->
+          <div class="mb-6 pb-5 border-b border-lab-border">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="dossier-en-name" class="font-display text-sm sm:text-base tracking-[0.25em] text-lab-cobalt uppercase">
+                SUI YOIMIYA
+              </p>
+              <span id="dossier-role-badge" class="font-mono text-[10px] px-2 py-0.5 bg-lab-cobaltTint border border-lab-cobalt/40 text-lab-cobalt">
+                代理/観察課/主席記録官補佐
+              </span>
+            </div>
+            <h2 id="dossier-jp-name" class="font-serifJp text-2xl sm:text-3xl text-lab-ink tracking-[0.14em] mt-1">
+              宵宮 翠
+            </h2>
+            <p id="dossier-catchphrase" class="font-serifJp text-xs sm:text-sm text-lab-charcoal italic mt-2 pl-3 border-l-2 border-lab-cobalt">
+              「記録の残響は、静かな書庫の奥で今も息づいている。」
+            </p>
+          </div>
+
+          <!-- 基本スペック精密グリッドテーブル -->
+          <div class="grid grid-cols-2 border-t border-l border-lab-border text-xs sm:text-sm">
+            <div class="p-3 border-r border-b border-lab-border bg-lab-bg/50">
+              <span class="font-mono text-[10px] text-lab-muted block">AGE / 年齢</span>
+              <span id="spec-age" class="font-serifJp text-lab-ink font-medium mt-0.5 block">-</span>
+            </div>
+            <div class="p-3 border-r border-b border-lab-border bg-lab-bg/50">
+              <span class="font-mono text-[10px] text-lab-muted block">GENDER / 性別</span>
+              <span id="spec-gender" class="font-serifJp text-lab-ink font-medium mt-0.5 block">-</span>
+            </div>
+            <div class="p-3 border-r border-b border-lab-border">
+              <span class="font-mono text-[10px] text-lab-muted block">HEIGHT / 身長</span>
+              <span id="spec-height" class="font-mono text-lab-ink mt-0.5 block">-</span>
+            </div>
+            <div class="p-3 border-r border-b border-lab-border">
+              <span class="font-mono text-[10px] text-lab-muted block">SPECIES / 種族</span>
+              <span id="spec-species" class="font-serifJp text-lab-ink font-medium mt-0.5 block">-</span>
+            </div>
+            <div class="p-3 border-r border-b border-lab-border col-span-2 bg-lab-bg/50">
+              <span class="font-mono text-[10px] text-lab-muted block">PERSONALITY / 性格傾向</span>
+              <span id="spec-personality" class="font-sansJp text-lab-ink mt-0.5 block leading-relaxed">-</span>
+            </div>
+            <div class="p-3 border-r border-b border-lab-border">
+              <span class="font-mono text-[10px] text-lab-cobalt block">LIKES / 嗜好・好きなもの</span>
+              <span id="spec-likes" class="font-sansJp text-lab-charcoal text-xs mt-1 block leading-relaxed">-</span>
+            </div>
+            <div class="p-3 border-r border-b border-lab-border">
+              <span class="font-mono text-[10px] text-lab-muted block">DISLIKES / 忌避・嫌いなもの</span>
+              <span id="spec-dislikes" class="font-sansJp text-lab-charcoal text-xs mt-1 block leading-relaxed">-</span>
+            </div>
+          </div>
+
+          <!-- 基礎調査概要 -->
+          <div class="mt-5">
+            <span class="font-mono text-[10px] text-lab-muted tracking-widest block mb-1.5">SUMMARY // 基礎調査概要</span>
+            <p id="spec-summary" class="font-sansJp text-xs sm:text-sm text-lab-charcoal leading-7 bg-lab-bg/70 p-3.5 border border-lab-border whitespace-pre-line">
+              -
+            </p>
+          </div>
+
+          <!-- 備考・独立メモ枠（summaryNote が設定されている場合のみ表示） -->
+          <div id="spec-summary-note-wrapper" class="hidden mt-3 bg-white border border-lab-border border-l-2 border-l-lab-cobalt p-3.5">
+            <span class="font-mono text-[9px] text-lab-cobalt tracking-widest block mb-1">OBSERVATION NOTE / 備考</span>
+            <p id="spec-summary-note" class="font-sansJp text-xs sm:text-sm text-lab-ink leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- 右ページ下部：インデックス署名 -->
+        <div class="mt-6 pt-3 border-t border-lab-border flex justify-between items-center font-mono text-[10px] text-lab-muted">
+          <span>EXAMINER: ARCHIVE TERMINAL 09</span>
+          <span>CLEARANCE: APPROVED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         ④ ADDITIONAL RECORD（キャラクターごとに可変の追加資料セクション）
+    ================================================================== -->
+    <div class="mt-8 bg-white border border-lab-border p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-lab-border min-w-0">
+        <div class="shrink-0">
+          <span class="font-mono text-[10px] tracking-[0.25em] text-lab-cobalt block">SUPPLEMENTARY ARCHIVE</span>
+          <h3 class="font-display text-lg sm:text-xl tracking-[0.16em] text-lab-ink">
+            ADDITIONAL RECORD <span class="font-serifJp text-xs sm:text-sm text-lab-charcoal tracking-normal ml-2">/ 詳細追加記録</span>
+          </h3>
+        </div>
+        <!-- セクションタブ（横スクロール1列表示） -->
+        <div id="additional-tabs" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 max-w-full sm:max-w-[62%] font-mono text-[11px]">
+          <!-- JSで動的生成 -->
+        </div>
+      </div>
+
+      <!-- 可変レコードコンテンツ表示エリア -->
+      <div id="additional-content" class="mt-6">
+        <!-- JSで動的生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL：新規登録・既存レコード編集モーダル
+  ====================================================================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 bg-lab-ink/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white border border-lab-borderDark max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-xl">
+      <div class="flex justify-between items-start border-b border-lab-border pb-4 mb-5">
+        <div>
+          <span class="font-mono text-[10px] text-lab-cobalt tracking-widest">DATABASE ENTRY MANAGER</span>
+          <h3 id="editor-modal-title" class="font-serifJp text-lg text-lab-ink mt-0.5">新規被験体レコード登録</h3>
+        </div>
+        <button onclick="closeEditorModal()" class="font-mono text-sm text-lab-muted hover:text-lab-ink px-2 py-1">✕</button>
+      </div>
+
+      <form id="character-editor-form" onsubmit="handleSaveCharacter(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">FILE ID</label>
+            <input type="text" id="edit-id" required class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono text-lab-cobalt focus:border-lab-cobalt focus:outline-none">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">AFFILIATION / 所属部署</label>
+            <select id="edit-affiliation" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
+              <option value="観察課">観察課</option>
+              <option value="境界保全室">境界保全室</option>
+              <option value="特例封印棟">特例封印棟</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">ROLE / 役職・肩書き</label>
+            <input type="text" id="edit-role" placeholder="例：代理/観察課/主席記録官補佐" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">NAME (JP) / 氏名 *</label>
+            <input type="text" id="edit-name-jp" required placeholder="例：汐見 凪" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">NAME (EN) / 英字表記 *</label>
+            <input type="text" id="edit-name-en" required placeholder="例：NAGI SHIOMI" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">AGE / 年齢</label>
+            <input type="text" id="edit-age" placeholder="20歳" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">GENDER / 性別</label>
+            <input type="text" id="edit-gender" placeholder="女性" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">HEIGHT / 身長</label>
+            <input type="text" id="edit-height" placeholder="164cm" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SPECIES / 種族</label>
+            <input type="text" id="edit-species" placeholder="人間(能力者)" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">BIRTHDAY / 誕生日</label>
+            <input type="text" id="edit-birthday" placeholder="12月14日" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">BLOOD / 血液型</label>
+            <input type="text" id="edit-blood" placeholder="B型" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">FIRST PERSON / 一人称</label>
+            <input type="text" id="edit-first-person" placeholder="私" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SECOND PERSON / 二人称</label>
+            <input type="text" id="edit-second-person" placeholder="あなた ○○さん" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">MAIN IMAGE (.webp / URL)</label>
+            <input type="file" id="edit-image-file" accept="image/*,.webp" class="w-full mb-1.5 text-[11px] font-mono">
+            <input type="text" id="edit-image-url" placeholder="No.001.webp または https://..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono">
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SUB IMAGE (.webp / URL)</label>
+            <input type="file" id="edit-sub-image-file" accept="image/*,.webp" class="w-full mb-1.5 text-[11px] font-mono">
+            <input type="text" id="edit-sub-image-url" placeholder="No.001.webp または https://..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono">
+          </div>
+        </div>
+
+        <div>
+          <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SUMMARY / 基礎調査概要</label>
+          <textarea id="edit-summary" rows="3" placeholder="キャラクターの背景や特徴を入力..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-lab-border flex justify-end gap-3 font-mono">
+          <button type="button" onclick="closeEditorModal()" class="px-4 py-2 border border-lab-border text-lab-charcoal hover:bg-lab-bg">
+            CANCEL
+          </button>
+          <button type="submit" class="px-5 py-2 bg-lab-cobalt text-white hover:bg-lab-cobaltHover transition-colors">
+            SAVE RECORD
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="mt-16 border-t border-lab-border bg-white/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[10px] text-lab-muted">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 bg-lab-cobalt"></span>
+        <span>MEMORY STORAGE // 記憶保管庫 ARCHIVE SYSTEM</span>
+      </div>
+      <div>
+        <span>UNAUTHORIZED REPRODUCTION OF SUBJECT DATA IS PROHIBITED.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT：データベース構造・UI制御・クリップボードコピー・動的描画
+  ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * キャラクターデータベース配列（CHARACTERS_DATA）
+     * =========================================================================
+     */
+    const CHARACTERS_DATA = [
+      {
+        id: 'No.001',
+        status: 'ACTIVE',
+        affiliation: '観察課',
+        role: '代理/主席記録補佐官',
+        nameJp: '汐見 凪',
+        nameEn: 'NAGI SHIOMI',
+        catchphrase: '「もう少し詳しく聞かせていただけますか？」',
+        age: '20歳',
+        gender: '女性',
+        height: '164cm',
+        species: '人間(能力者)',
+        birthday: '12月14日',
+        bloodType: 'B型',
+        firstPerson: '私',
+        secondPerson: 'あなた ○○さん',
+        personality: '感情豊かで洞察力と好奇心に優れ穏やかで理性的ながらも茶目っ気があり、他人の記録を大切にする一方自分の過去には複雑な感情を抱いている',
+        likes: '未登録',
+        dislikes: '未登録',
+        recordedDate: '2026.12.14',
+        visualTheme: 'glass-prism',
+        imageUrl: 'No.001.webp',
+        subImageUrl: '',
+        memo: '愛された記録なし。',
+        tags: ['観察課・第一記録室', '適合性S', '管理対象A', '代理'],
+        summary: '記録保管庫の地下書庫に勤務する記録官。\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を視覚化する能力を持つ。',
+        summaryNote: '他人のことはよく覚えているのに自分のことはよく忘れる',
+        additionalRecords: [
+          {
+            key: 'SUBJECT_FILE',
+            label: 'SUBJECT FILE / 対象個体ファイル',
+            subCards: [
+              { code: '01 // BIRTHDAY / 誕生日', value: '12月14日' },
+              { code: '02 // BLOOD TYPE / 血液型', value: 'B型' },
+              { code: '03 // POST / 役職', value: '主席記録補佐官' },
+              { code: '04 // FIRST PERSON / 一人称', value: '私' },
+              { code: '05 // SECOND PERSON / 二人称', value: 'あなた ○○さん' }
+            ]
+          },
+          {
+            key: 'APPEARANCE',
+            label: 'APPEARANCE / 外見・プロンプト資料',
+            subCards: [
+              {
+                code: '01 // APPEARANCE / 外見',
+                tag: 'PORTRAIT PROMPT',
+                isPrompt: true,
+                value: '1girl, 20yo, solo, fair skin, medium breasts,\nwhite hair, medium hair, wolf cut, messy hair, bedhead, high half-up, loose hair, flipped hair ends, asymmetrical bangs, hair over left eye,\ngrey eyes, tareme, drooping eyes, long eyelashes, white eyelashes'
+              },
+              {
+                code: '02 // CLOTHING / 服装',
+                tag: 'ATTIRE PROMPT',
+                isPrompt: true,
+                value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, plain white collared shirt, no pocket on shirt, black turtleneck, layered clothes, black necktie,\ntucked in, black pencil skirt, tight skirt, black belt, gold buckle,\nblack pantyhose, semi-sheer pantyhose, 60 denier,\nblack loafers, shiny leather shoes, simple shoes'
+              }
+            ]
+          },
+          {
+            key: 'PERSONALITY',
+            label: 'PERSONALITY / 人格・感情表現',
+            subCards: [
+              {
+                code: '01 // PERSONALITY / 性格',
+                value: '穏やか/理性的/お茶目/自己犠牲的\n感情は豊かだが、表情や態度にはあまり出さず、常に穏やかで理性的。基本的に落ち着いた性格で、他人の些細な変化や感情にも敏感に気づく。好奇心旺盛で人の話を聞くことを好み、礼儀正しく接する一方、自分自身についてはあまり語ろうとしない。時折冗談を口にするなど、意外と茶目っ気のある一面も持つ。また、自分のことを後回しにしがちで、他人の記憶には強い関心を示す反面、自身の過去についてはどこか複雑な感情を抱いている。'
+              },
+              { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
+              {
+                code: '03 // EMOTIONAL EXPRESSION / 感情表現',
+                subItems: [
+                  { label: 'USEALLY / 通常', value: '穏やかな微笑み。落ち着いた口調' },
+                  { label: 'JOY / 喜び', value: '目元が緩み、柔らかく笑う' },
+                  { label: 'ANGER / 怒り', value: '表情を変えず、静かに注意する' },
+                  { label: 'RAGE / 激怒', value: '笑顔が消え、声が低くなる' },
+                  { label: 'FATIGUE / 疲労', value: '机に伏せる。返事が遅くなる' },
+                  { label: 'AGITATION / 動揺', value: '瞬きが増え、言葉に詰まる' },
+                  { label: 'DISBELIEF / 呆れ', value: '小さく息を吐き、苦笑する' },
+                  { label: 'SHYNESS / 照れ', value: '視線を逸らし、耳が赤くなる' }
+                ]
+              },
+              {
+                code: '04 // WEAKNESS / 弱点',
+                bulletItems: [
+                  '自分に向けられる純粋な好意',
+                  '自分の過去の話',
+                  '他人から心配されること',
+                  '自分自身の感情を言葉にすること'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'PRIVATE_LIFE',
+            label: 'PRIVATE LIFE / 私生活',
+            subCards: [
+              {
+                code: '01 // BACKGROUND / 出身',
+                value: '未登録'
+              },
+              {
+                code: '02 // SPECIAL SKILL / 特技',
+                bulletItems: [
+                  '古文書の解読',
+                  '整理整頓'
+                ]
+              },
+              {
+                code: '03 // DAILY ROUTINE / 日課',
+                bulletItems: [
+                  '観察',
+                  '記録の整理',
+                  '紅茶を淹れる',
+                  '押し花を作ること'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'ABILITY',
+            label: 'ABILITY / 特殊能力',
+            subCards: [
+              {
+                code: '01 // ABILITY / 能力',
+                value: '《残響知覚》\n遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を視覚化する能力。'
+              },
+              {
+                code: '02 // DISADVANTAGES / デメリット',
+                value: '能力を使いすぎると視界が白く霞んだり、自分の今の感情と他人の記憶が混ざってぼんやりしてしまうため、休息や甘い飲み物が欠かせない'
+              }
+            ]
+          },
+          {
+            key: 'HISTORY',
+            label: 'HISTORY / 過去・経歴',
+            subCards: [
+              {
+                code: '01 // HISTORY / 過去・経歴',
+                value: 'かつて大規模な集団記憶喪失が発生した沿岸都市の唯一の生存者。自身の幼少期の記憶を代償に「他者の記憶の残響を読み取る力」を得た後、記憶保管庫の創設者によって保護され、現在は主席記録官補佐として失われた歴史の復元に従事している。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'No.002',
+        status: 'ACTIVE',
+        affiliation: '観察課',
+        role: '観察課・記録照合官',
+        nameJp: '久遠 凪',
+        nameEn: 'NAGI KUON',
+        catchphrase: '「記録とは、未来へ向けて放つ静かな灯台のようなものだ。」',
+        age: '26歳',
+        gender: '男性',
+        height: '181cm',
+        species: '人間',
+        birthday: '9月4日',
+        bloodType: 'Ａ型',
+        firstPerson: '私',
+        secondPerson: 'あなた',
+        personality: '冷静沈着かつ丁寧な物腰。膨大な資料の整理を好む完璧主義者。',
+        likes: '深煎り珈琲、万年筆、深夜の書庫',
+        dislikes: '未整理の書類、非論理的な行動、湿気',
+        recordedDate: '2025.11.02',
+        visualTheme: 'astrolabe',
+        imageUrl: '',
+        subImageUrl: '',
+        memo: '記憶暗号の解読速度において施設内最高記録を保持。第一記録室の資料照合を担当。',
+        tags: ['観察課', '暗号解読班', '非能力者', '権限レベル4'],
+        summary: '記憶保管庫のアーカイブ体系を支える記録照合官。散逸した断片的な記憶データに識別番号と時系列を与え、正確な記録として編み直す役割を担う。',
+        additionalRecords: [
+          {
+            key: 'ABILITY',
+            label: 'ABILITY / 専門技能',
+            content: '古文書学・暗号解読・記憶媒体の修復技術において高い知識を持ち、観察課の調査記録を体系化する。'
+          },
+          {
+            key: 'HISTORY',
+            label: 'HISTORY / 過去・経歴',
+            content: '国立資料院のアーカイブ研究部門から記憶保管庫へ招かれた記録官。失われた都市記録の再構成に尽力している。'
+          }
+        ]
+      },
+      {
+        id: 'No.003',
+        status: 'RESTRICTED',
+        affiliation: '境界保全室',
+        role: '境界保全室・隔離担当官',
+        nameJp: '鴉羽 律',
+        nameEn: 'RITSU KARASUBA',
+        catchphrase: '「触れてはならない記憶もある。それを封じるのが俺の仕事だ。」',
+        age: '23歳',
+        gender: '男性',
+        height: '176cm',
+        species: '半人半影（境界適応体）',
+        birthday: '10月31日',
+        bloodType: 'Ｏ型',
+        firstPerson: '俺',
+        secondPerson: 'お前',
+        personality: '寡黙で警戒心が強い。皮肉屋な言動が目立つが、任務に対する忠誠心は高い。',
+        likes: '高い場所、黒茶、静寂、夜風',
+        dislikes: '人混み、過度な干渉、甘い菓子',
+        recordedDate: '2026.01.19',
+        visualTheme: 'eclipse',
+        imageUrl: '',
+        subImageUrl: '',
+        memo: '精神汚染を伴う危険記憶の回収・隔離任務を担当。定期的な状態検査を実施中。',
+        tags: ['境界保全室', '危険記憶回収', '境界適応体', '要定期検査'],
+        summary: '外部世界で不安定化した記憶残滓や精神干渉源を回収・隔離する保全担当官。左腕の拘束具によって記憶の侵食を制御している。',
+        additionalRecords: [
+          {
+            key: 'ABILITY',
+            label: 'ABILITY / 特殊能力',
+            content: '【忘却の帳】\n不安定化した記憶エネルギーを左腕の影へと吸収し、無害な結晶状態へと固定・隔離する。'
+          }
+        ]
+      },
+      {
+        id: 'No.004',
+        status: 'SEALED',
+        affiliation: '特例封印棟',
+        role: '特例封印棟・中枢接続体',
+        nameJp: 'セレスティア',
+        nameEn: 'CELESTIA // NO.00',
+        catchphrase: '「すべての記憶が還る場所……その夢の底で、私は待っています。」',
+        age: '不明',
+        gender: '女性型',
+        height: '162cm',
+        species: '自律記憶体',
+        birthday: '不明',
+        bloodType: '不明',
+        firstPerson: '私',
+        secondPerson: 'あなた',
+        personality: '浮世離れした穏やかさ。時折、時系列を超えたような静かな言葉を紡ぐ。',
+        likes: '星図、オルゴールの旋律、白い花',
+        dislikes: '忘却の完全消滅、閉ざされた扉',
+        recordedDate: '2024.08.30',
+        visualTheme: 'core-sphere',
+        imageUrl: '',
+        subImageUrl: '',
+        memo: '施設最深部にて半覚醒状態で保管。施設全体の記憶データベースと共鳴している。',
+        tags: ['特例封印棟・最深部', '自律記憶体', '中枢コア接続', '重要機密'],
+        summary: '記憶保管庫の建設以前から存在する自律記憶体。施設の記憶アーカイブ中枢と深く結びついており、保管庫の根幹を成す存在。',
+        additionalRecords: [
+          {
+            key: 'GALLERY',
+            label: 'GALLERY / 観測資料イメージ',
+            content: '最深部エリアの観測ログから再構成された概念図および共鳴波形データを保管。'
+          }
+        ]
+      }
+    ];
+
+    // 状態管理変数
+    let currentFilter = 'ALL';
+    let currentSearch = '';
+    let currentDossierIndex = 0;
+    let editorMode = 'create'; // 'create' | 'edit'
+    let uploadedMainDataUrl = '';
+    let uploadedSubDataUrl = '';
+
+    /**
+     * =========================================================================
+     * ① LOADING SCREEN 制御
+     * =========================================================================
+     */
+    let loadingInterval = null;
+
+    function startLoadingSequence() {
+      const screen = document.getElementById('loading-screen');
+      const bar = document.getElementById('loading-bar');
+      const percentEl = document.getElementById('loading-percent');
+      const statusEl = document.getElementById('loading-status-text');
+      const hexEl = document.getElementById('loading-hex');
+
+      screen.classList.remove('loading-hidden');
+      let progress = 0;
+
+      const messages = [
+        { at: 0, text: 'INITIALIZING ARCHIVE INDEX...' },
+        { at: 30, text: 'VERIFYING SECURITY CLEARANCE...' },
+        { at: 65, text: 'DECRYPTING SUBJECT RECORDS...' },
+        { at: 90, text: 'SYNCHRONIZING MEMORY STORAGE...' },
+        { at: 100, text: 'ACCESS GRANTED.' }
+      ];
+
+      clearInterval(loadingInterval);
+      loadingInterval = setInterval(() => {
+        progress += Math.floor(Math.random() * 14) + 6;
+        if (progress >= 100) progress = 100;
+
+        bar.style.width = `${progress}%`;
+        percentEl.textContent = `${String(progress).padStart(3, '0')}%`;
+        hexEl.textContent = `0x${Math.floor(Math.random() * 16777215).toString(16).toUpperCase().padStart(6, '0')}`;
+
+        const currentMsg = [...messages].reverse().find(m => progress >= m.at);
+        if (currentMsg) statusEl.textContent = currentMsg.text;
+
+        if (progress === 100) {
+          clearInterval(loadingInterval);
+          setTimeout(finishLoading, 420);
+        }
+      }, 95);
+    }
+
+    function finishLoading() {
+      clearInterval(loadingInterval);
+      const screen = document.getElementById('loading-screen');
+      screen.classList.add('loading-hidden');
+    }
+
+    function replayLoading() {
+      startLoadingSequence();
+    }
+
+    function updateClock() {
+      const clockEl = document.getElementById('loading-clock');
+      if (clockEl) {
+        const now = new Date();
+        clockEl.textContent = now.toISOString().split('T')[1].slice(0, 8) + ' UTC';
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /**
+     * =========================================================================
+     * クリップボードコピー処理（iFrame互換フォールバック付き）
+     * =========================================================================
+     */
+    function copyPromptText(encodedText, buttonId) {
+      const text = decodeURIComponent(encodedText);
+      const btn = document.getElementById(buttonId);
+
+      const onCopied = () => {
+        if (!btn) return;
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<span>✓ COPIED</span>';
+        btn.classList.remove('border-lab-cobalt', 'text-lab-cobalt', 'bg-white');
+        btn.classList.add('border-lab-cobalt', 'bg-lab-cobalt', 'text-white');
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.classList.remove('bg-lab-cobalt', 'text-white');
+          btn.classList.add('border-lab-cobalt', 'text-lab-cobalt', 'bg-white');
+        }, 1600);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+          fallbackCopy(text, onCopied);
+        });
+      } else {
+        fallbackCopy(text, onCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (callback) callback();
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 装飾SVG生成ユーティリティ（バーコード＆フォールバックアート）
+     * =========================================================================
+     */
+    function generateBarcodeSVG(seedStr, width = 96, height = 24) {
+      let bars = '';
+      let x = 2;
+      const weights = [1, 2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 2, 3, 1, 2, 1];
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash = seedStr.charCodeAt(i) + ((hash << 5) - hash);
+      }
+
+      let idx = 0;
+      while (x < width - 4) {
+        const w = weights[(Math.abs(hash + idx) % weights.length)];
+        if (idx % 2 === 0) {
+          bars += `<rect x="${x}" y="0" width="${w}" height="${height}" fill="#111318" />`;
+        }
+        x += w + 1.2;
+        idx++;
+      }
+      return `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full" preserveAspectRatio="none">${bars}</svg>`;
+    }
+
+    function generateVisualPlaceholderSVG(char, isSub = false) {
+      const theme = char.visualTheme || 'glass-prism';
+      const id = char.id;
+
+      if (isSub) {
+        return `
+          <svg viewBox="0 0 160 160" class="w-full h-full bg-[#F2F4F8]">
+            <defs>
+              <pattern id="grid-${id}" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#DCE2EC" stroke-width="0.6"/>
+              </pattern>
+            </defs>
+            <rect width="160" height="160" fill="url(#grid-${id})"/>
+            <circle cx="80" cy="80" r="46" fill="none" stroke="#1D4ED8" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <circle cx="80" cy="80" r="28" fill="rgba(29,78,216,0.06)" stroke="#111318" stroke-width="0.7"/>
+            <line x1="20" y1="80" x2="140" y2="80" stroke="#8891A0" stroke-width="0.6"/>
+            <line x1="80" y1="20" x2="80" y2="140" stroke="#8891A0" stroke-width="0.6"/>
+            <text x="80" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#4A505C">WAVEFORM // ${id}</text>
+          </svg>
+        `;
+      }
+
+      let motif = '';
+      if (theme === 'glass-prism') {
+        motif = `
+          <polygon points="150,72 208,165 150,258 92,165" fill="rgba(29,78,216,0.06)" stroke="#1D4ED8" stroke-width="1"/>
+          <circle cx="150" cy="142" r="28" fill="#E8EEF6" stroke="#111318" stroke-width="0.9"/>
+          <path d="M98,325 C98,238 202,238 202,325" fill="#DCE4F0" stroke="#111318" stroke-width="0.9"/>
+        `;
+      } else if (theme === 'astrolabe') {
+        motif = `
+          <circle cx="150" cy="185" r="95" fill="none" stroke="#1D4ED8" stroke-width="0.9"/>
+          <circle cx="150" cy="185" r="78" fill="none" stroke="#8891A0" stroke-width="0.7" stroke-dasharray="4 3"/>
+          <line x1="40" y1="185" x2="260" y2="185" stroke="#B8C2D1" stroke-width="0.7"/>
+          <circle cx="150" cy="138" r="30" fill="#E6EBF2" stroke="#111318" stroke-width="0.9"/>
+          <path d="M88,335 C88,235 212,235 212,335" fill="#DDE4EE" stroke="#111318" stroke-width="0.9"/>
+        `;
+      } else if (theme === 'eclipse') {
+        motif = `
+          <circle cx="150" cy="150" r="68" fill="rgba(17,19,24,0.06)" stroke="#111318" stroke-width="1"/>
+          <circle cx="166" cy="138" r="54" fill="#F4F6F9" stroke="#1D4ED8" stroke-width="0.9"/>
+          <circle cx="150" cy="145" r="30" fill="#DCE2EC" stroke="#111318" stroke-width="0.9"/>
+          <path d="M92,335 C92,240 208,240 208,335" fill="#CFD7E3" stroke="#111318" stroke-width="0.9"/>
+        `;
+      } else {
+        motif = `
+          <circle cx="150" cy="180" r="85" fill="rgba(29,78,216,0.05)" stroke="#1D4ED8" stroke-width="0.8"/>
+          <rect x="90" y="120" width="120" height="120" transform="rotate(45 150 180)" fill="none" stroke="#8891A0" stroke-width="0.75"/>
+          <circle cx="150" cy="145" r="29" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+          <path d="M96,335 C96,245 204,245 204,335" fill="#E8EEF6" stroke="#111318" stroke-width="0.9"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 300 400" class="w-full h-full bg-[#F4F6F9]" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="cardgrid-${id}" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E6EC" stroke-width="0.6"/>
+            </pattern>
+          </defs>
+          <rect width="300" height="400" fill="url(#cardgrid-${id})"/>
+          ${motif}
+          <g font-family="JetBrains Mono, monospace" font-size="8" fill="#8891A0">
+            <text x="16" y="24">SPECIMEN // ${id}</text>
+            <text x="16" y="384">VISUAL DATA ARCHIVE</text>
+            <text x="284" y="24" text-anchor="end" fill="#1D4ED8">OPTICAL_01</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderCharacterImageMarkup(char, imgClass = 'w-full h-full object-cover object-top') {
+      if (!char.imageUrl) {
+        return `<div class="w-full h-full">${generateVisualPlaceholderSVG(char)}</div>`;
+      }
+      return `
+        <img src="${char.imageUrl}" alt="${char.nameJp}" class="${imgClass}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char)}</div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * ② CHARACTER LIST レンダリング＆フィルター処理
+     * =========================================================================
+     */
+    function renderCharacterGrid() {
+      const grid = document.getElementById('character-grid');
+      const emptyState = document.getElementById('empty-state');
+      const headerCount = document.getElementById('header-count');
+      const showingLabel = document.getElementById('showing-count-label');
+
+      headerCount.textContent = String(CHARACTERS_DATA.length).padStart(2, '0');
+
+      const filtered = CHARACTERS_DATA.filter(char => {
+        const matchesAffiliation = currentFilter === 'ALL' || char.affiliation === currentFilter;
+        const q = currentSearch.toLowerCase();
+        const matchesSearch = !q ||
+          char.nameJp.toLowerCase().includes(q) ||
+          char.nameEn.toLowerCase().includes(q) ||
+          char.id.toLowerCase().includes(q) ||
+          char.species.toLowerCase().includes(q) ||
+          (char.role && char.role.toLowerCase().includes(q));
+        return matchesAffiliation && matchesSearch;
+      });
+
+      showingLabel.textContent = `DISPLAYING: ${filtered.length} / ${CHARACTERS_DATA.length} RECORDS`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((char) => {
+        const originalIndex = CHARACTERS_DATA.findIndex(c => c.id === char.id);
+        const statusColor = char.status === 'ACTIVE'
+          ? 'bg-lab-cobalt'
+          : (char.status === 'RESTRICTED' ? 'bg-amber-600' : 'bg-lab-charcoal');
+
+        const visualContent = renderCharacterImageMarkup(
+          char,
+          'w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105'
+        );
+
+        return `
+          <article
+            onclick="openDossier(${originalIndex})"
+            class="record-card group relative bg-white border border-lab-border hover:border-lab-cobalt transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-2xs hover:shadow-md"
+          >
+            <span class="corner-bracket cb-tl border-t-2 border-l-2 top-0 left-0"></span>
+            <span class="corner-bracket cb-tr border-t-2 border-r-2 top-0 right-0"></span>
+            <span class="corner-bracket cb-bl border-b-2 border-l-2 bottom-0 left-0"></span>
+            <span class="corner-bracket cb-br border-b-2 border-r-2 bottom-0 right-0"></span>
+
+            <!-- カード上部：識別番号＆ステータス灯 -->
+            <div class="px-3.5 py-2.5 border-b border-lab-border flex items-center justify-between bg-lab-bg/60">
+              <span class="font-mono text-[11px] font-medium text-lab-ink tracking-wider group-hover:text-lab-cobalt transition-colors">
+                ${char.id}
+              </span>
+              <div class="flex items-center gap-1.5 font-mono text-[9px] text-lab-charcoal">
+                <span class="w-1.5 h-1.5 rounded-full ${statusColor}"></span>
+                <span>${char.status}</span>
+              </div>
+            </div>
+
+            <!-- カード中央：縦長キャラクタービジュアル（アスペクト比 3:4） -->
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-lab-bg border-b border-lab-border">
+              ${visualContent}
+              <div class="card-scanner absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-lab-cobalt/15 to-transparent pointer-events-none opacity-0"></div>
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-white/90 backdrop-blur-xs border border-lab-border font-sansJp text-[10px] text-lab-charcoal">
+                ${char.affiliation}
+              </span>
+            </div>
+
+            <!-- カード下部：名前・役職/種族・装飾バーコード -->
+            <div class="p-4 flex flex-col justify-between flex-1">
+              <div>
+                <p class="font-display text-[11px] tracking-[0.2em] text-lab-cobalt uppercase truncate">
+                  ${char.nameEn}
+                </p>
+                <h3 class="font-serifJp text-lg text-lab-ink tracking-[0.12em] mt-0.5 group-hover:text-lab-cobalt transition-colors">
+                  ${char.nameJp}
+                </h3>
+                <p class="font-sansJp text-[11px] text-lab-charcoal mt-1 truncate">
+                  ${char.role || char.species}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-lab-border flex items-center justify-between gap-3">
+                <div class="w-24 h-4 opacity-75">
+                  ${generateBarcodeSVG(char.id + char.nameEn, 96, 16)}
+                </div>
+                <span class="font-mono text-[10px] text-lab-muted group-hover:text-lab-cobalt transition-colors">
+                  OPEN FILE →
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterCharacters() {
+      currentSearch = document.getElementById('search-input').value.trim();
+      renderCharacterGrid();
+    }
+
+    function setAffiliationFilter(affiliation) {
+      currentFilter = affiliation;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === affiliation) {
+          btn.classList.add('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
+          btn.classList.remove('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
+        } else {
+          btn.classList.remove('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
+          btn.classList.add('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
+        }
+      });
+      renderCharacterGrid();
+    }
+
+    function resetFilters() {
+      currentFilter = 'ALL';
+      currentSearch = '';
+      document.getElementById('search-input').value = '';
+      setAffiliationFilter('ALL');
+    }
+
+    /**
+     * =========================================================================
+     * ③ PERSONAL FILE & ④ ADDITIONAL RECORD（見開きカルテ遷移＆描画）
+     * =========================================================================
+     */
+    function openDossier(index) {
+      currentDossierIndex = index;
+      const char = CHARACTERS_DATA[index];
+      if (!char) return;
+
+      document.getElementById('list-view').classList.add('hidden');
+      const dossierView = document.getElementById('dossier-view');
+      dossierView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('dossier-top-id').textContent = `FILE ${char.id}`;
+      document.getElementById('dossier-file-code').textContent = `ID: ${char.id}`;
+      document.getElementById('dossier-status-badge').textContent = `● ${char.status}`;
+      document.getElementById('dossier-stamp').textContent = char.status === 'SEALED' ? 'TOP SECRET' : 'VERIFIED';
+
+      // 左ページ：VISUAL RECORD
+      const mainVisualEl = document.getElementById('dossier-main-visual');
+      mainVisualEl.innerHTML = renderCharacterImageMarkup(char, 'w-full h-full object-cover object-top');
+
+      const subVisualEl = document.getElementById('dossier-sub-visual');
+      subVisualEl.innerHTML = char.subImageUrl
+        ? `<img src="${char.subImageUrl}" alt="Detail" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>`
+        : generateVisualPlaceholderSVG(char, true);
+
+      document.getElementById('dossier-photo-caption').textContent = `FIG.01 - ${char.nameEn}`;
+      document.getElementById('dossier-photo-date').textContent = `RECORDED: ${char.recordedDate || '2026.12.16'}`;
+      document.getElementById('dossier-barcode').innerHTML = generateBarcodeSVG(char.id + char.recordedDate, 100, 24);
+      document.getElementById('dossier-memo-text').textContent = char.memo || '特記事項なし。';
+
+      const tagsContainer = document.getElementById('dossier-tags');
+      tagsContainer.innerHTML = (char.tags || [char.affiliation, char.species]).map(tag => `
+        <span class="px-2.5 py-1 bg-white border border-lab-borderDark font-sansJp text-[11px] text-lab-charcoal shadow-2xs">
+          # ${tag}
+        </span>
+      `).join('');
+
+      // 右ページ：PERSONAL DATA
+      document.getElementById('dossier-en-name').textContent = char.nameEn;
+      document.getElementById('dossier-role-badge').textContent = char.role || char.affiliation;
+      document.getElementById('dossier-jp-name').textContent = char.nameJp;
+      document.getElementById('dossier-catchphrase').textContent = char.catchphrase || '「記憶は静かに保管されている。」';
+      document.getElementById('spec-age').textContent = char.age || '-';
+      document.getElementById('spec-gender').textContent = char.gender || '-';
+      document.getElementById('spec-height').textContent = char.height || '-';
+      document.getElementById('spec-species').textContent = char.species || '-';
+      document.getElementById('spec-personality').textContent = char.personality || '-';
+      document.getElementById('spec-likes').textContent = char.likes || '未登録';
+      document.getElementById('spec-dislikes').textContent = char.dislikes || '未登録';
+      document.getElementById('spec-summary').textContent = char.summary || '-';
+
+      const summaryNoteWrapper = document.getElementById('spec-summary-note-wrapper');
+      const summaryNoteEl = document.getElementById('spec-summary-note');
+      if (char.summaryNote) {
+        summaryNoteEl.textContent = char.summaryNote;
+        summaryNoteWrapper.classList.remove('hidden');
+      } else {
+        summaryNoteEl.textContent = '';
+        summaryNoteWrapper.classList.add('hidden');
+      }
+
+      // ④ ADDITIONAL RECORD
+      renderAdditionalRecords(char);
+    }
+
+    function renderAdditionalRecords(char) {
+      const tabsEl = document.getElementById('additional-tabs');
+      const contentEl = document.getElementById('additional-content');
+      const records = char.additionalRecords || [];
+
+      if (records.length === 0) {
+        tabsEl.innerHTML = '';
+        contentEl.innerHTML = `
+          <p class="font-mono text-xs text-lab-muted py-6 text-center">
+            NO SUPPLEMENTARY RECORDS ATTACHED TO THIS SUBJECT.
+          </p>
+        `;
+        return;
+      }
+
+      const totalCardCount = records.reduce((sum, rec) => {
+        if (Array.isArray(rec.subCards) && rec.subCards.length > 0) {
+          return sum + rec.subCards.length;
+        }
+        return sum + 1;
+      }, 0);
+
+      tabsEl.innerHTML = `
+        <button onclick="selectAdditionalTab('ALL')" data-addtab="ALL" class="add-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 border border-lab-cobalt bg-lab-cobalt text-white transition-colors">
+          ALL SECTIONS (${totalCardCount})
+        </button>
+        ${records.map(rec => `
+          <button onclick="selectAdditionalTab('${rec.key}')" data-addtab="${rec.key}" class="add-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+            ${rec.key.replace(/_/g, ' ')}
+          </button>
+        `).join('')}
+      `;
+
+      renderAdditionalBlocks(records, 'ALL');
+    }
+
+    function selectAdditionalTab(key) {
+      const char = CHARACTERS_DATA[currentDossierIndex];
+      document.querySelectorAll('.add-tab-btn').forEach(btn => {
+        if (btn.dataset.addtab === key) {
+          btn.classList.add('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
+          btn.classList.remove('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
+        } else {
+          btn.classList.remove('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
+          btn.classList.add('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
+        }
+      });
+      renderAdditionalBlocks(char.additionalRecords || [], key);
+    }
+
+    function buildSingleAdditionalCardHtml(card, idx) {
+      const btnId = `copy-btn-${card.sectionKey}-${idx}`;
+      const encoded = card.isPrompt ? encodeURIComponent(card.value) : '';
+
+      const headerRight = card.isPrompt
+        ? `<div class="flex items-center gap-2.5 shrink-0">
+             <button
+               id="${btnId}"
+               type="button"
+               onclick="copyPromptText('${encoded}', '${btnId}')"
+               class="px-2.5 py-0.5 font-mono text-[10px] border border-lab-cobalt text-lab-cobalt bg-white hover:bg-lab-cobalt hover:text-white transition-colors"
+             >
+               <span>COPY</span>
+             </button>
+             <span class="font-mono text-[9px] text-lab-muted tracking-wider">DOC_REF</span>
+           </div>`
+        : `<span class="font-mono text-[9px] text-lab-muted tracking-wider shrink-0">DOC_REF</span>`;
+
+      let bodyHtml = '';
+      if (card.subItems && card.subItems.length > 0) {
+        bodyHtml = `
+          <div class="space-y-1.5 text-xs text-lab-charcoal">
+            ${card.subItems.map(item => `
+              <div class="flex items-baseline justify-between gap-3 py-1 border-b border-lab-border/50 last:border-b-0">
+                <span class="font-mono text-[10px] text-lab-cobalt shrink-0">${item.label}</span>
+                <span class="font-sansJp text-xs text-lab-charcoal text-right">${item.value}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (card.bulletItems && card.bulletItems.length > 0) {
+        bodyHtml = `
+          <ul class="space-y-1.5 text-xs sm:text-sm text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">
+            ${card.bulletItems.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        `;
+      } else if (card.isPrompt) {
+        bodyHtml = `
+          <p class="font-mono text-xs leading-relaxed text-lab-charcoal select-all break-words whitespace-pre-line">${card.value}</p>
+        `;
+      } else {
+        bodyHtml = `
+          <p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line">${card.value}</p>
+        `;
+      }
+
+      return `
+        <article class="bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#e2e8f0]">
+              <h4 class="font-mono text-xs sm:text-[13px] font-medium text-[#1d4ed8] tracking-wide">
+                ${card.title}
+              </h4>
+              ${headerRight}
+            </div>
+            ${bodyHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAdditionalBlocks(records, filterKey) {
+      const contentEl = document.getElementById('additional-content');
+      const targetRecords = filterKey === 'ALL'
+        ? records
+        : records.filter(r => r.key === filterKey);
+
+      const groupedSections = targetRecords.map((rec) => {
+        if (Array.isArray(rec.subCards) && rec.subCards.length > 0) {
+          return {
+            sectionKey: rec.key,
+            cards: rec.subCards.map((sc, sIdx) => ({
+              sectionKey: rec.key,
+              cardIndex: sIdx,
+              title: sc.code,
+              value: sc.value || '',
+              isPrompt: !!sc.isPrompt,
+              subItems: Array.isArray(sc.subItems) ? sc.subItems : null,
+              bulletItems: Array.isArray(sc.bulletItems) ? sc.bulletItems : null
+            }))
+          };
+        }
+        return {
+          sectionKey: rec.key,
+          cards: [{
+            sectionKey: rec.key,
+            cardIndex: 0,
+            title: rec.label,
+            value: rec.content || '',
+            isPrompt: false,
+            subItems: null,
+            bulletItems: null
+          }]
+        };
+      });
+
+      if (filterKey === 'ALL') {
+        let runningIdx = 0;
+        contentEl.innerHTML = `
+          <div class="space-y-4">
+            ${groupedSections.map((group) => {
+              const cardsHtml = group.cards.map((card) => {
+                const html = buildSingleAdditionalCardHtml(card, runningIdx);
+                runningIdx += 1;
+                return html;
+              }).join('');
+              return `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>`;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const flatCards = groupedSections.flatMap(g => g.cards);
+      contentEl.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${flatCards.map((card, idx) => buildSingleAdditionalCardHtml(card, idx)).join('')}
+        </div>
+      `;
+    }
+
+    function navigateDossier(direction) {
+      const total = CHARACTERS_DATA.length;
+      const nextIndex = (currentDossierIndex + direction + total) % total;
+      openDossier(nextIndex);
+    }
+
+    function closeDossier() {
+      document.getElementById('dossier-view').classList.add('hidden');
+      document.getElementById('list-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToList() {
+      closeDossier();
+    }
+
+    /**
+     * =========================================================================
+     * 新規登録・既存レコード編集モーダル制御
+     * =========================================================================
+     */
+    document.getElementById('edit-image-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById('edit-image-url').value = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedMainDataUrl = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('edit-sub-image-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById('edit-sub-image-url').value = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedSubDataUrl = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openEditorModal(mode) {
+      editorMode = mode;
+      const modal = document.getElementById('editor-modal');
+      const titleEl = document.getElementById('editor-modal-title');
+      uploadedMainDataUrl = '';
+      uploadedSubDataUrl = '';
+      document.getElementById('edit-image-file').value = '';
+      document.getElementById('edit-sub-image-file').value = '';
+
+      if (mode === 'edit') {
+        const char = CHARACTERS_DATA[currentDossierIndex];
+        titleEl.textContent = `被験体レコード編集 (${char.id} ${char.nameJp})`;
+        document.getElementById('edit-id').value = char.id;
+        document.getElementById('edit-affiliation').value = char.affiliation || '観察課';
+        document.getElementById('edit-role').value = char.role || '';
+        document.getElementById('edit-name-jp').value = char.nameJp || '';
+        document.getElementById('edit-name-en').value = char.nameEn || '';
+        document.getElementById('edit-age').value = char.age || '';
+        document.getElementById('edit-gender').value = char.gender || '';
+        document.getElementById('edit-height').value = char.height || '';
+        document.getElementById('edit-species').value = char.species || '';
+        document.getElementById('edit-birthday').value = char.birthday || '';
+        document.getElementById('edit-blood').value = char.bloodType || '';
+        document.getElementById('edit-first-person').value = char.firstPerson || '';
+        document.getElementById('edit-second-person').value = char.secondPerson || '';
+        document.getElementById('edit-image-url').value = char.imageUrl || '';
+        document.getElementById('edit-sub-image-url').value = char.subImageUrl || '';
+        document.getElementById('edit-summary').value = char.summary || '';
+      } else {
+        document.getElementById('character-editor-form').reset();
+        const nextNum = String(CHARACTERS_DATA.length + 1).padStart(3, '0');
+        titleEl.textContent = '新規被験体レコード登録';
+        document.getElementById('edit-id').value = `No.${nextNum}`;
+        document.getElementById('edit-role').value = '観察課・記録官';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById('editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveCharacter(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value.trim();
+      const affiliation = document.getElementById('edit-affiliation').value;
+      const role = document.getElementById('edit-role').value.trim();
+      const nameJp = document.getElementById('edit-name-jp').value.trim();
+      const nameEn = document.getElementById('edit-name-en').value.trim().toUpperCase();
+      const age = document.getElementById('edit-age').value.trim() || '不明';
+      const gender = document.getElementById('edit-gender').value.trim() || '不明';
+      const height = document.getElementById('edit-height').value.trim() || '-';
+      const species = document.getElementById('edit-species').value.trim() || '人間';
+      const birthday = document.getElementById('edit-birthday').value.trim() || '-';
+      const bloodType = document.getElementById('edit-blood').value.trim() || '-';
+      const firstPerson = document.getElementById('edit-first-person').value.trim() || '-';
+      const secondPerson = document.getElementById('edit-second-person').value.trim() || '-';
+      const imageUrl = uploadedMainDataUrl || document.getElementById('edit-image-url').value.trim();
+      const subImageUrl = uploadedSubDataUrl || document.getElementById('edit-sub-image-url').value.trim();
+      const summary = document.getElementById('edit-summary').value.trim() || '保管庫に登録された記録データ。';
+
+      if (editorMode === 'edit') {
+        const target = CHARACTERS_DATA[currentDossierIndex];
+        target.id = id;
+        target.affiliation = affiliation;
+        target.role = role;
+        target.nameJp = nameJp;
+        target.nameEn = nameEn;
+        target.age = age;
+        target.gender = gender;
+        target.height = height;
+        target.species = species;
+        target.birthday = birthday;
+        target.bloodType = bloodType;
+        target.firstPerson = firstPerson;
+        target.secondPerson = secondPerson;
+        target.imageUrl = imageUrl;
+        target.subImageUrl = subImageUrl;
+        target.summary = summary;
+        if (!target.tags.includes(affiliation)) {
+          target.tags = [affiliation, species, ...(role ? [role] : [])];
+        }
+        closeEditorModal();
+        renderCharacterGrid();
+        openDossier(currentDossierIndex);
+        return;
+      }
+
+      const themes = ['glass-prism', 'astrolabe', 'eclipse', 'core-sphere'];
+      const newChar = {
+        id,
+        status: 'ACTIVE',
+        affiliation,
+        role,
+        nameJp,
+        nameEn,
+        catchphrase: '「新たな記憶の断片が、保管庫の棚へ収められた。」',
+        age,
+        gender,
+        height,
+        species,
+        birthday,
+        bloodType,
+        firstPerson,
+        secondPerson,
+        personality: '調査記録に基づき順次追記予定。',
+        likes: '静かな書庫',
+        dislikes: '未記録',
+        recordedDate: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+        visualTheme: themes[CHARACTERS_DATA.length % themes.length],
+        imageUrl,
+        subImageUrl,
+        memo: 'データベース端末より新規登録された初期記録ファイル。',
+        tags: [affiliation, species, ...(role ? [role] : [])],
+        summary,
+        additionalRecords: [
+          {
+            key: 'INITIAL_LOG',
+            label: 'INITIAL LOG / 初期登録メモ',
+            content: summary
+          }
+        ]
+      };
+
+      CHARACTERS_DATA.push(newChar);
+      closeEditorModal();
+      renderCharacterGrid();
+      openDossier(CHARACTERS_DATA.length - 1);
+    }
+
+    // 初期化実行
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCharacterGrid();
+      startLoadingSequence();
+    });
+  </script>
+</body>
+</html>
