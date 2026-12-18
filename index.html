@@ -282,9 +282,20 @@
   <!-- =====================================================================
        ② CHARACTER LIST（キャラクター一覧・アーカイブ選択画面）
   ====================================================================== -->
-  <main id="list-view" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 transition-opacity duration-300">
+  <main id="list-view" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-8 py-6 sm:py-12 transition-opacity duration-300">
+    <!-- スマホでも3〜4個横並びになるクイック選択バー -->
+    <section class="mb-4 sm:mb-6 bg-white/90 border border-lab-border px-3 py-2.5 sm:px-5 sm:py-3">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-widest text-lab-cobalt">QUICK SELECT // 直接開く</span>
+        <span class="font-mono text-[9px] text-lab-muted">TAP TO OPEN FILE</span>
+      </div>
+      <div id="quick-select-bar" class="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2">
+        <!-- JSで動的生成（例：凪 / 陽向 / No.003 / No.004） -->
+      </div>
+    </section>
+
     <!-- アーカイブ導入・検索フィルターバー -->
-    <section class="mb-8 sm:mb-10 bg-white/85 border border-lab-border p-4 sm:p-6">
+    <section class="mb-6 sm:mb-10 bg-white/85 border border-lab-border p-4 sm:p-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-lab-border">
         <div>
           <div class="flex items-center gap-2 font-mono text-[11px] text-lab-cobalt tracking-widest">
@@ -312,17 +323,17 @@
             </svg>
           </div>
 
-          <div id="filter-tabs" class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-            <button onclick="setAffiliationFilter('ALL')" data-filter="ALL" class="filter-btn active px-2.5 py-1.5 border border-lab-cobalt bg-lab-cobalt text-white transition-colors">
+          <div id="filter-tabs" class="grid grid-cols-4 sm:flex sm:flex-wrap gap-1.5 font-mono text-[11px]">
+            <button onclick="setAffiliationFilter('ALL')" data-filter="ALL" class="filter-btn active px-2 py-1.5 border border-lab-cobalt bg-lab-cobalt text-white transition-colors">
               ALL
             </button>
-            <button onclick="setAffiliationFilter('観察課')" data-filter="観察課" class="filter-btn px-2.5 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+            <button onclick="setAffiliationFilter('観察課')" data-filter="観察課" class="filter-btn px-2 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
               観察課
             </button>
-            <button onclick="setAffiliationFilter('境界保全室')" data-filter="境界保全室" class="filter-btn px-2.5 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+            <button onclick="setAffiliationFilter('境界保全室')" data-filter="境界保全室" class="filter-btn px-2 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
               境界保全室
             </button>
-            <button onclick="setAffiliationFilter('特例封印棟')" data-filter="特例封印棟" class="filter-btn px-2.5 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+            <button onclick="setAffiliationFilter('特例封印棟')" data-filter="特例封印棟" class="filter-btn px-2 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
               特例封印棟
             </button>
           </div>
@@ -336,8 +347,8 @@
       </div>
     </section>
 
-    <!-- 縦長キャラクターカード グリッド -->
-    <section id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+    <!-- 縦長キャラクターカード グリッド（スマホ2列 / PC4列） -->
+    <section id="character-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7">
       <!-- JavaScriptによって動的にレンダリングされます -->
     </section>
 
@@ -356,7 +367,7 @@
   ====================================================================== -->
   <section id="dossier-view" class="hidden flex-1 max-w-[1380px] w-full mx-auto px-3 sm:px-8 py-6 sm:py-10">
     <!-- カルテ上部ナビゲーションバー -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white border border-lab-border px-4 py-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-white border border-lab-border px-4 py-3">
       <button onclick="closeDossier()" class="flex items-center gap-2 font-mono text-xs text-lab-charcoal hover:text-lab-cobalt transition-colors">
         <span>← RETURN TO ARCHIVE LIST</span>
         <span class="hidden sm:inline text-lab-muted">/ 一覧へ戻る</span>
@@ -376,41 +387,35 @@
       </div>
     </div>
 
+    <!-- カルテ内でも3〜4個横並びで切替できるバー -->
+    <div id="dossier-quick-bar" class="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2 mb-6 bg-white/90 border border-lab-border p-2.5">
+      <!-- JSで動的生成 -->
+    </div>
+
     <!-- 見開きカルテ本体（左右2カラム見開き） -->
     <div class="grid grid-cols-1 lg:grid-cols-2 border border-lab-borderDark bg-white shadow-sm relative">
       <!-- 中央綴じ目ライン（デスクトップ表示） -->
       <div class="hidden lg:block absolute inset-y-0 left-1/2 w-[1px] bg-lab-borderDark z-10"></div>
 
-      <!-- ===============================================================
-           左ページ：VISUAL RECORD（スクラップブック風ビジュアル資料）
-      ================================================================ -->
+      <!-- 左ページ：VISUAL RECORD -->
       <div class="paper-sheet dossier-spine-left p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 relative overflow-hidden">
-        <!-- 左ページヘッダー -->
         <div class="flex justify-between items-start border-b border-lab-border pb-3 mb-6">
           <div>
             <span class="font-mono text-[10px] tracking-[0.25em] text-lab-cobalt block">PAGE 01 // VISUAL RECORD</span>
             <h3 class="font-display text-lg tracking-[0.15em] text-lab-ink mt-0.5">SUBJECT PHOTOGRAPHY & TAGS</h3>
           </div>
-          <!-- 保管スタンプ -->
           <div id="dossier-stamp" class="archive-stamp px-2.5 py-1 font-mono text-[10px] font-medium select-none">
             VERIFIED
           </div>
         </div>
 
-        <!-- スクラップブックエリア：クリップ留めメイン写真 ＋ ピン留めサブ写真 ＋ メモ片 -->
         <div class="relative py-2">
-          <!-- メイン写真フレーム（金属クリップ装飾付き） -->
           <div class="relative max-w-[340px] mx-auto bg-white p-3 pb-8 border border-lab-borderDark shadow-md transform -rotate-1 transition-transform hover:rotate-0">
-            <!-- 金属クリップ -->
             <div class="metal-clip absolute -top-4 left-7 z-20 transform -rotate-6"></div>
             <div class="metal-clip absolute -top-4 right-10 z-20 transform rotate-3"></div>
 
-            <!-- 画像表示枠 -->
-            <div id="dossier-main-visual" class="aspect-[3/4] w-full bg-lab-bg border border-lab-border overflow-hidden relative flex items-center justify-center">
-              <!-- JSでSVGアートまたは登録画像を挿入 -->
-            </div>
+            <div id="dossier-main-visual" class="aspect-[3/4] w-full bg-lab-bg border border-lab-border overflow-hidden relative flex items-center justify-center"></div>
 
-            <!-- 写真下部キャプション＆識別バーコード -->
             <div class="mt-3 flex items-center justify-between gap-2">
               <div>
                 <p id="dossier-photo-caption" class="font-mono text-[10px] text-lab-charcoal tracking-wider">FIG.01 - PRIMARY SPECIMEN</p>
@@ -420,9 +425,7 @@
             </div>
           </div>
 
-          <!-- 右下に重ねるサブ資料＆ピン留めサブ写真 -->
           <div class="mt-6 sm:mt-0 sm:relative sm:-mt-14 flex flex-row items-end justify-between gap-2.5 sm:gap-4 z-10 pointer-events-auto">
-            <!-- アンティークメモ片（調査官所見） -->
             <div class="w-[46%] sm:w-56 shrink-0 bg-[#F4F3EE] border border-[#DCD9CE] p-2.5 sm:p-3.5 shadow-sm transform -rotate-1 sm:rotate-1 relative">
               <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
               <p class="font-mono text-[8px] sm:text-[9px] text-lab-cobalt tracking-widest mb-1">FIELD NOTE // MEMO</p>
@@ -431,32 +434,23 @@
               </p>
             </div>
 
-            <!-- サブ写真ポラロイド風 -->
             <div class="w-[50%] sm:w-40 max-w-[168px] shrink-0 bg-white p-1.5 sm:p-2 pb-3 sm:pb-4 border border-lab-borderDark shadow-md transform rotate-2 relative">
               <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-3"></div>
-              <div id="dossier-sub-visual" class="aspect-square w-full bg-lab-panel border border-lab-border overflow-hidden flex items-center justify-center">
-                <!-- サブ画像/ディテール -->
-              </div>
+              <div id="dossier-sub-visual" class="aspect-square w-full bg-lab-panel border border-lab-border overflow-hidden flex items-center justify-center"></div>
               <p class="font-mono text-[8px] text-lab-muted mt-1 sm:mt-1.5 text-right tracking-wider">FIG.02 // DETAIL</p>
             </div>
           </div>
         </div>
 
-        <!-- 左ページ下部：所属・種族・状態ラベルタグ群 -->
         <div class="mt-8 pt-4 border-t border-dashed border-lab-borderDark">
           <p class="font-mono text-[10px] text-lab-muted tracking-widest mb-2.5">CLASSIFICATION TAGS // 分類ラベル</p>
-          <div id="dossier-tags" class="flex flex-wrap gap-2">
-            <!-- JSで動的生成 -->
-          </div>
+          <div id="dossier-tags" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
-      <!-- ===============================================================
-           右ページ：PERSONAL DATA（精密電子カルテ・基本データ表）
-      ================================================================ -->
+      <!-- 右ページ：PERSONAL DATA -->
       <div class="bg-white dossier-spine-right p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
         <div>
-          <!-- 右ページヘッダー -->
           <div class="flex justify-between items-start border-b border-lab-border pb-3 mb-6">
             <div>
               <span class="font-mono text-[10px] tracking-[0.25em] text-lab-cobalt block">PAGE 02 // PERSONAL DATA</span>
@@ -468,7 +462,6 @@
             </div>
           </div>
 
-          <!-- キャラクター名＆英字表記＆役職 -->
           <div class="mb-6 pb-5 border-b border-lab-border">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p id="dossier-en-name" class="font-display text-sm sm:text-base tracking-[0.25em] text-lab-cobalt uppercase">
@@ -486,7 +479,6 @@
             </p>
           </div>
 
-          <!-- 基本スペック精密グリッドテーブル -->
           <div class="grid grid-cols-2 border-t border-l border-lab-border text-xs sm:text-sm">
             <div class="p-3 border-r border-b border-lab-border bg-lab-bg/50">
               <span class="font-mono text-[10px] text-lab-muted block">AGE / 年齢</span>
@@ -518,16 +510,12 @@
             </div>
           </div>
 
-          <!-- 基礎調査概要 -->
           <div class="mt-5">
             <span class="font-mono text-[10px] text-lab-muted tracking-widest block mb-2">SUMMARY // 基礎調査概要</span>
-            <div id="spec-summary" class="space-y-2.5">
-              -
-            </div>
+            <div id="spec-summary" class="space-y-2.5">-</div>
           </div>
         </div>
 
-        <!-- 右ページ下部：インデックス署名 -->
         <div class="mt-6 pt-3 border-t border-lab-border flex justify-between items-center font-mono text-[10px] text-lab-muted">
           <span>EXAMINER: ARCHIVE TERMINAL 09</span>
           <span>CLEARANCE: APPROVED</span>
@@ -535,9 +523,7 @@
       </div>
     </div>
 
-    <!-- =================================================================
-         ④ ADDITIONAL RECORD（キャラクターごとに可変の追加資料セクション）
-    ================================================================== -->
+    <!-- ④ ADDITIONAL RECORD -->
     <div class="mt-8 bg-white border border-lab-border p-5 sm:p-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-lab-border min-w-0">
         <div class="shrink-0">
@@ -546,134 +532,13 @@
             ADDITIONAL RECORD <span class="font-serifJp text-xs sm:text-sm text-lab-charcoal tracking-normal ml-2">/ 詳細追加記録</span>
           </h3>
         </div>
-        <!-- セクションタブ（横スクロール1列表示） -->
-        <div id="additional-tabs" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 max-w-full sm:max-w-[62%] font-mono text-[11px]">
-          <!-- JSで動的生成 -->
-        </div>
+        <div id="additional-tabs" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 max-w-full sm:max-w-[62%] font-mono text-[11px]"></div>
       </div>
-
-      <!-- 可変レコードコンテンツ表示エリア -->
-      <div id="additional-content" class="mt-6">
-        <!-- JSで動的生成 -->
-      </div>
+      <div id="additional-content" class="mt-6"></div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       MODAL：新規登録・既存レコード編集モーダル（公開版では非表示維持）
-  ====================================================================== -->
-  <div id="editor-modal" class="fixed inset-0 z-50 bg-lab-ink/40 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white border border-lab-borderDark max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-xl">
-      <div class="flex justify-between items-start border-b border-lab-border pb-4 mb-5">
-        <div>
-          <span class="font-mono text-[10px] text-lab-cobalt tracking-widest">DATABASE ENTRY MANAGER</span>
-          <h3 id="editor-modal-title" class="font-serifJp text-lg text-lab-ink mt-0.5">新規被験体レコード登録</h3>
-        </div>
-        <button onclick="closeEditorModal()" class="font-mono text-sm text-lab-muted hover:text-lab-ink px-2 py-1">✕</button>
-      </div>
-
-      <form id="character-editor-form" onsubmit="handleSaveCharacter(event)" class="space-y-4 text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">FILE ID</label>
-            <input type="text" id="edit-id" required class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono text-lab-cobalt focus:border-lab-cobalt focus:outline-none">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">AFFILIATION / 所属部署</label>
-            <select id="edit-affiliation" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
-              <option value="観察課">観察課</option>
-              <option value="境界保全室">境界保全室</option>
-              <option value="特例封印棟">特例封印棟</option>
-            </select>
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">ROLE / 役職・肩書き</label>
-            <input type="text" id="edit-role" placeholder="例：代理/主席記録補佐官" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">NAME (JP) / 氏名 *</label>
-            <input type="text" id="edit-name-jp" required placeholder="例：汐見 凪" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">NAME (EN) / 英字表記 *</label>
-            <input type="text" id="edit-name-en" required placeholder="例：NAGI SHIOMI" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none font-mono">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">AGE / 年齢</label>
-            <input type="text" id="edit-age" placeholder="20歳" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">GENDER / 性別</label>
-            <input type="text" id="edit-gender" placeholder="女性" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">HEIGHT / 身長</label>
-            <input type="text" id="edit-height" placeholder="164cm" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SPECIES / 種族</label>
-            <input type="text" id="edit-species" placeholder="人間(能力者)" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">BIRTHDAY / 誕生日</label>
-            <input type="text" id="edit-birthday" placeholder="12月14日" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">BLOOD / 血液型</label>
-            <input type="text" id="edit-blood" placeholder="B型" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">FIRST PERSON / 一人称</label>
-            <input type="text" id="edit-first-person" placeholder="私" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SECOND PERSON / 二人称</label>
-            <input type="text" id="edit-second-person" placeholder="あなた ○○さん" class="w-full px-3 py-2 bg-lab-bg border border-lab-border">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">MAIN IMAGE (.webp / URL)</label>
-            <input type="file" id="edit-image-file" accept="image/*,.webp" class="w-full mb-1.5 text-[11px] font-mono">
-            <input type="text" id="edit-image-url" placeholder="No.001.webp または https://..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono">
-          </div>
-          <div>
-            <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SUB IMAGE (.webp / URL)</label>
-            <input type="file" id="edit-sub-image-file" accept="image/*,.webp" class="w-full mb-1.5 text-[11px] font-mono">
-            <input type="text" id="edit-sub-image-url" placeholder="No.001 2.webp または https://..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono">
-          </div>
-        </div>
-
-        <div>
-          <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SUMMARY / 基礎調査概要</label>
-          <textarea id="edit-summary" rows="3" placeholder="キャラクターの背景や特徴を入力..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none"></textarea>
-        </div>
-
-        <div class="pt-3 border-t border-lab-border flex justify-end gap-3 font-mono">
-          <button type="button" onclick="closeEditorModal()" class="px-4 py-2 border border-lab-border text-lab-charcoal hover:bg-lab-bg">
-            CANCEL
-          </button>
-          <button type="submit" class="px-5 py-2 bg-lab-cobalt text-white hover:bg-lab-cobaltHover transition-colors">
-            SAVE RECORD
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       FOOTER
-  ====================================================================== -->
+  <!-- FOOTER -->
   <footer class="mt-16 border-t border-lab-border bg-white/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[10px] text-lab-muted">
       <div class="flex items-center gap-3">
@@ -686,18 +551,11 @@
     </div>
   </footer>
 
-  <!-- =====================================================================
-       JAVASCRIPT：データベース構造・UI制御・クリップボードコピー・動的描画
-  ====================================================================== -->
   <script>
-    /**
-     * =========================================================================
-     * キャラクターデータベース配列（CHARACTERS_DATA）
-     * =========================================================================
-     */
     const CHARACTERS_DATA = [
       {
         id: 'No.001',
+        shortName: '凪',
         status: 'ACTIVE',
         affiliation: '観察課',
         role: '代理/主席記録補佐官',
@@ -712,7 +570,7 @@
         bloodType: 'B型',
         firstPerson: '私',
         secondPerson: 'あなた ○○さん',
-        personality: '穏やかな微笑みの裏に鋭い観察眼と底知れない好奇心を秘めている',
+        personality: '穏やかな微笑みの裏に鋭い観察眼と底知れない好奇心を秘めている。',
         likes: 'アールグレイティー\n古文書\n押し花\n静かな書庫\n人間観察\n雨音\n整理整頓\n人間の矛盾',
         dislikes: '騒がしい場所\n急かされること\n無意味な戦い\n不正確な情報\n根拠のない決めつけ',
         recordedDate: '2026.12.14',
@@ -721,7 +579,7 @@
         subImageUrl: 'No.001 2.webp',
         memo: '愛された記録なし。\n能力との適合性S',
         tags: ['観察課・第一記録室', '適合性S', '管理対象A', '代理'],
-        summary: '記録保管庫の地下書庫に勤務する記録官。\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を\n"視覚化"する能力を持つ。\n\n他人のことはよく覚えているのに自分のことはよく忘れる\n\n昔は黒髪だったがストレスにより白髪になった\n\n幼少期の記録がほとんど存在しない',
+        summary: '記録保管庫の地下書庫に勤務する記録官。遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を"視覚化"する能力を持つ。\n\n他人のことはよく覚えているのに自分のことはよく忘れる。\n\n昔は黒髪だったが、ストレスにより白髪になった。\n\n幼少期の記録がほとんど存在しない。',
         additionalRecords: [
           {
             key: 'SUBJECT_FILE',
@@ -758,27 +616,27 @@
             subCards: [
               {
                 code: '01 // PERSONALITY / 性格',
-                value: 'マイペース/温厚/理知的/探求心\nマイペースでいつも柔らかな笑みを浮かべている穏やかな人物。\n物腰は丁寧で、誰に対しても落ち着いた態度を崩さない。\n一見すると人当たりがよく、何事にも動じないように見えるが\nその内面では他人の表情や声色、些細な反応を常に冷静に観察している。\n人の言葉そのものよりも、その裏に隠された感情や意図に\n興味を持つ傾向があり、時折「ふーん、面白いですね」と微笑みながら\n相手の核心を突くような一言をさらりと口にする。\n少々底の読めない腹黒さを持つが、本人に悪意があるとは限らない。\n他人の記憶や人生には強い関心を示す一方\n自分自身のことには驚くほど無頓着。\n自らの感情や過去について語ることも少なく\n他人からどう思われているかにもあまり関心がない。'
+                value: 'マイペース/温厚/理知的/探求心\nマイペースでいつも柔らかな笑みを浮かべている穏やかな人物。物腰は丁寧で、誰に対しても落ち着いた態度を崩さない。\n一見すると人当たりがよく、何事にも動じないように見えるが、その内面では他人の表情や声色、些細な反応を常に冷静に観察している。人の言葉そのものよりも、その裏に隠された感情や意図に興味を持つ傾向があり、時折「ふーん、面白いですね」と微笑みながら、相手の核心を突くような一言をさらりと口にする。少々底の読めない腹黒さを持つが、本人に悪意があるとは限らない。\n他人の記憶や人生には強い関心を示す一方、自分自身のことには驚くほど無頓着。自らの感情や過去について語ることも少なく、他人からどう思われているかにもあまり関心がない。'
               },
               { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
               {
                 code: '03 // EMOTIONAL EXPRESSION / 感情表現',
                 subItems: [
-                  { label: 'USEALLY / 通常', value: '穏やかな微笑み。落ち着いた口調' },
+                  { label: 'USUALLY / 通常', value: '穏やかな微笑み。落ち着いた口調' },
                   { label: 'JOY / 喜び', value: '柔らかな笑み。弾むような声色' },
                   { label: 'ANGER / 怒り', value: '微笑み。冷ややかな眼差し' },
                   { label: 'RAGE / 激怒', value: '無表情。感情のない静かな口調' },
                   { label: 'FATIGUE / 疲労', value: '気の抜けた笑み。気怠げな口調' },
                   { label: 'AGITATION / 動揺', value: 'わずかに見開かれた目。珍しく言葉に詰まる。' },
                   { label: 'DISBELIEF / 呆れ', value: '困ったような微笑み。小さな溜息' },
-                  { label: 'SHYNESS / 照れ', value: '控えめな苦笑い。ひそかに視線を逸らされる' }
+                  { label: 'SHYNESS / 照れ', value: '控えめな苦笑い。ひそかに視線を逸らす' }
                 ]
               },
               {
                 code: '04 // WEAKNESS / 弱点',
                 bulletItems: [
                   '自分の感情を理解するのは苦手',
-                  '自分に向けられた純粋な好意や新設への対応に困る',
+                  '自分に向けられた純粋な好意や親切への対応に困る',
                   '自己分析が苦手',
                   '他人に深入りされること',
                   '予想外の出来事'
@@ -790,10 +648,7 @@
             key: 'PRIVATE_LIFE',
             label: 'PRIVATE LIFE / 私生活',
             subCards: [
-              {
-                code: '01 // BACKGROUND / 出身',
-                value: '未登録'
-              },
+              { code: '01 // BACKGROUND / 出身', value: '未登録' },
               {
                 code: '02 // SPECIAL SKILL / 特技',
                 bulletItems: [
@@ -809,7 +664,7 @@
                   '相手の何気ない行動や会話の観察',
                   '出来事の記録',
                   '読書',
-                  '就寝前にその日であった人物について思い返す'
+                  '就寝前にその日出会った人物について思い返す'
                 ]
               }
             ]
@@ -820,11 +675,11 @@
             subCards: [
               {
                 code: '01 // ABILITY / 能力',
-                value: '《残響知覚》\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を\n視覚化する能力。'
+                value: '《残響知覚》\n遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を視覚化する能力。'
               },
               {
                 code: '02 // DETAIL / 詳細',
-                value: '持ち主が目にした情景だけでなく\nその瞬間に抱いていた感情や周囲の音、空気感なども断片的に知覚できる。\n同じ人物に由来する複数の物品から記憶を読み取ることで\n断片を繋ぎ合わせ、過去の出来事をより鮮明に辿ることも可能。'
+                value: '持ち主が目にした情景だけでなく、その瞬間に抱いていた感情や周囲の音、空気感なども断片的に知覚できる。同じ人物に由来する複数の物品から記憶を読み取ることで、断片を繋ぎ合わせ、過去の出来事をより鮮明に辿ることも可能。'
               },
               {
                 code: '03 // DISADVANTAGES / デメリット',
@@ -832,8 +687,8 @@
                   '知覚した記憶や感情が、自身のものと混同することがある。',
                   '長時間の使用により、視界に白い靄がかかる。',
                   '他人の感情に引きずられ、一時的に精神が不安定になることがある。',
-                  '知覚できるのは持ち主の主観的な記憶であり必ずしも客観的な事実とは限らない。',
-                  '記憶に存在しない情報や、本人も知らない事実は読み取れない'
+                  '知覚できるのは持ち主の主観的な記憶であり、必ずしも客観的な事実とは限らない。',
+                  '記憶に存在しない情報や、本人も知らない事実は読み取れない。'
                 ]
               }
             ]
@@ -844,15 +699,15 @@
             subCards: [
               {
                 code: '01 // THE CITY OF OBLIVION / 忘却の街',
-                value: 'ある日突然、街そのものが世界から忘れ去られた。\n\n地図や歴史、他者の記憶から街の存在が消失し\nそこに暮らしていた人々もまた、自分の名前や生い立ち\n家族との関係など、自分が何者であるのかを理解できなくなっていった。\n\nやがて人々は自己を見失い、精神的な崩壊を引き起こす。\n街の秩序は失われ、かつての生活の痕跡も徐々に崩壊していった。\n\n凪もまた例外ではなかった。\n彼女も自分が何者なのか分からなくなり、精神的に壊れかけていた。'
+                value: 'ある日突然、街そのものが世界から忘れ去られた。\n\n地図や歴史、他者の記憶から街の存在が消失し、そこに暮らしていた人々もまた、自分の名前や生い立ち、家族との関係など、自分が何者であるのかを理解できなくなっていった。\n\nやがて人々は自己を見失い、精神的な崩壊を引き起こす。街の秩序は失われ、かつての生活の痕跡も徐々に崩壊していった。\n\n凪もまた例外ではなかった。彼女も自分が何者なのか分からなくなり、精神的に壊れかけていた。'
               },
               {
                 code: '02 // RECORDS ARCHIVE / 記録保管庫',
-                value: '崩壊していく街に現れたのは、人々の存在や人生、失われた出来事など\nあらゆる記録を保管する施設「記録保管庫」だった。\n\n創設者は、街に残された唯一の生存者である凪を保護する。\n精神的に限界を迎えつつあった彼女を救うため創設者は凪の\n幼少期の記憶を消去した。\n\nその対価として、凪は他者の記憶の残響を読み取る能力\n《残響知覚》を授かることとなった。'
+                value: '崩壊していく街に現れたのは、人々の存在や人生、失われた出来事など、あらゆる記録を保管する施設「記録保管庫」だった。\n\n創設者は、街に残された唯一の生存者である凪を保護する。精神的に限界を迎えつつあった彼女を救うため、創設者は凪の幼少期の記憶を消去した。\n\nその対価として、凪は他者の記憶の残響を読み取る能力《残響知覚》を授かることとなった。'
               },
               {
                 code: '03 // THE CURRENT / 現在',
-                value: '保護された後、凪は記録保管庫で生活するようになる。\nやがて記録の整理や管理に携わるようになり\n現在は主席記録官の補佐として勤務している。\n\n記録保管庫が存在する目的は\n忘れ去られた人々や出来事を後世に残すこと。\nそして、世界から消失した存在を収集・保管することにある。\n\n凪がここで働き続けている理由に、特別な使命感や恩義はない。\nただ、ほかに行く場所がないから。それだけだった。\n\n自身の過去については、記憶を失った事実こそ理解しているものの\n取り戻したいという欲求はほとんどない。\n\n他人の記録を丁寧に扱い、失われた記憶の断片を追い続ける彼女自身には\nもう辿るべき過去が残されていない。'
+                value: '保護された後、凪は記録保管庫で生活するようになる。やがて記録の整理や管理に携わるようになり、現在は主席記録官の補佐として勤務している。\n\n記録保管庫が存在する目的は、忘れ去られた人々や出来事を後世に残すこと。そして、世界から消失した存在を収集・保管することにある。\n\n凪がここで働き続けている理由に、特別な使命感や恩義はない。ただ、ほかに行く場所がないから。それだけだった。\n\n自身の過去については、記憶を失った事実こそ理解しているものの、取り戻したいという欲求はほとんどない。\n\n他人の記録を丁寧に扱い、失われた記憶の断片を追い続ける彼女自身には、もう辿るべき過去が残されていない。'
               }
             ]
           }
@@ -860,6 +715,7 @@
       },
       {
         id: 'No.002',
+        shortName: '陽向',
         status: 'ACTIVE',
         affiliation: '観察課',
         role: 'OC/記録官',
@@ -874,7 +730,7 @@
         bloodType: 'O型',
         firstPerson: '俺',
         secondPerson: '君 あなた 苗字＋さん 呼び捨て',
-        personality: '明るく人懐っこい世話焼きで感情表現が豊か。\n短気な一面もあるが根は素直で面倒見がいい。',
+        personality: '明るく人懐っこい世話焼きで、感情表現が豊か。短気な一面もあるが、根は素直で面倒見がいい。',
         likes: 'カフェオレ\n動物\n褒められること\n人と話すこと\n甘いパン\n散歩\n映画鑑賞',
         dislikes: '苦い野菜\n辛いもの\n早起き\n静かすぎる空間\n陰口\n曖昧な指示',
         recordedDate: '2026.12.18',
@@ -883,7 +739,7 @@
         subImageUrl: 'No.002 2.webp',
         memo: '凪の過去を忘れられない',
         tags: ['観察課・第一記録室', '適合性A', '被検体A', 'OC'],
-        summary: '記録保管庫の地下書庫に勤務する記録官。\n世界から忘れ去られた人物や記録上から消失した存在を\n"認識し続ける"能力を持つ\n\n記録保管庫の創設者に保護され幼少期から施設で生活していた被検体A\n\n忘却の街の結末を最後まで見た唯一の同行者\n\n街や過去について他者に説明しようとすると原因不明の頭痛が生じる',
+        summary: '記録保管庫の地下書庫に勤務する記録官。世界から忘れ去られた人物や、記録上から消失した存在を"認識し続ける"能力を持つ。\n\n記録保管庫の創設者に保護され、幼少期から施設で生活していた被検体A。\n\n忘却の街の結末を最後まで見た唯一の同行者。\n\n街や過去について他者に説明しようとすると、原因不明の頭痛が生じる。',
         additionalRecords: [
           {
             key: 'SUBJECT_FILE',
@@ -920,13 +776,13 @@
             subCards: [
               {
                 code: '01 // PERSONALITY / 性格',
-                value: '天真爛漫/世話焼き/短気/二面性\n感情豊かで、明るく人懐っこい性格。\n表情や声色の変化が分かりやすく、嬉しいときは素直に喜び\n納得できないことがあればすぐに顔や言葉に出てしまう。\n裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる\n発言で周囲を驚かせることもある。\n基本的には面倒見がよく、困っている人を見かけると\n放っておけない世話焼きな一面を持つ。\n相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや\n納得のいかないことにはつい反応してしまう。\n普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え\n静かで冷ややかな態度に変わる。\nその落差は普段の陽気な姿からは想像しにくく\n周囲を驚かせることも少なくない。'
+                value: '天真爛漫/世話焼き/短気/二面性\n感情豊かで、明るく人懐っこい性格。表情や声色の変化が分かりやすく、嬉しいときは素直に喜び、納得できないことがあればすぐに顔や言葉に出てしまう。裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる発言で周囲を驚かせることもある。基本的には面倒見がよく、困っている人を見かけると放っておけない世話焼きな一面を持つ。相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや納得のいかないことにはつい反応してしまう。普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え、静かで冷ややかな態度に変わる。その落差は普段の陽気な姿からは想像しにくく、周囲を驚かせることも少なくない。'
               },
               { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
               {
                 code: '03 // EMOTIONAL EXPRESSION / 感情表現',
                 subItems: [
-                  { label: 'USEALLY / 通常', value: '人懐っこい笑顔。明るく親しみやすい口調' },
+                  { label: 'USUALLY / 通常', value: '人懐っこい笑顔。明るく親しみやすい口調' },
                   { label: 'JOY / 喜び', value: '満面の笑み。弾んだ声で素直に喜ぶ' },
                   { label: 'ANGER / 怒り', value: '眉を寄せた不満顔。少し早口で不満を口にする。' },
                   { label: 'RAGE / 激怒', value: '表情が消えた真顔。低く静かな声で話す。' },
@@ -943,7 +799,7 @@
                   '褒められると調子が狂う',
                   '静かすぎると落ち着かない',
                   '頼られると断れない',
-                  '１人で抱え込む癖がある'
+                  '1人で抱え込む癖がある'
                 ]
               }
             ]
@@ -954,7 +810,7 @@
             subCards: [
               {
                 code: '01 // BACKGROUND / 出身',
-                value: '幼少期以前の記録はほとんど残されておらず\nある時期を境に記録保管庫の保護下に入った。\n現在は施設の職員として勤務している。'
+                value: '幼少期以前の記録はほとんど残されておらず、ある時期を境に記録保管庫の保護下に入った。現在は施設の職員として勤務している。'
               },
               {
                 code: '02 // SPECIAL SKILL / 特技',
@@ -983,20 +839,20 @@
             subCards: [
               {
                 code: '01 // ABILITY / 能力',
-                value: '《存在認識》\n世界から忘れられた人物や記録上から消失した存在を認識し続ける能力。'
+                value: '《存在認識》\n世界から忘れられた人物や、記録上から消失した存在を認識し続ける能力。'
               },
               {
                 code: '02 // DETAIL / 詳細',
-                value: '他者の記憶や記録から完全に失われた存在であっても\nその存在を認識し続けることができる。\n忘却の街で起きた現象や、街に暮らしていた人々についても鮮明に\n覚えており、他者が認識できなくなった存在を唯一認識できる場合がある。'
+                value: '他者の記憶や記録から完全に失われた存在であっても、その存在を認識し続けることができる。忘却の街で起きた現象や、街に暮らしていた人々についても鮮明に覚えており、他者が認識できなくなった存在を唯一認識できる場合がある。'
               },
               {
                 code: '03 // DISADVANTAGES / デメリット',
                 bulletItems: [
-                  '存在を認識できてもその詳細や事情まですべて把握できるわけではない',
-                  '消失した記録や他者の記憶を元に戻すことはできない。',
+                  '存在を認識できても、その詳細や事情まですべて把握できるわけではない。',
+                  '消失した記録や、他者の記憶を元に戻すことはできない。',
                   '他者に説明しようとすると、原因不明の頭痛が生じる。',
                   '忘れ去られた存在を認識し続けることで、精神的な負担が蓄積する。',
-                  '一度認識した存在を、自分の意思で忘れることが難しい'
+                  '一度認識した存在を、自分の意思で忘れることが難しい。'
                 ]
               }
             ]
@@ -1007,15 +863,15 @@
             subCards: [
               {
                 code: '01 // PROTECTED ENTITY / 保護対象',
-                value: '幼少期以前の記録はほとんど残されておらず\nある時期を境に記録保管庫の保護下に入った。\n\n以降は施設内で生活し、被検体Aとして管理されていた。\n\n本人も保護される以前のことについては、ほとんど語らない。'
+                value: '幼少期以前の記録はほとんど残されておらず、ある時期を境に記録保管庫の保護下に入った。\n\n以降は施設内で生活し、被検体Aとして管理されていた。\n\n本人も保護される以前のことについては、ほとんど語らない。'
               },
               {
                 code: '02 // THE CITY OF OBLIVION / 忘却の街',
-                value: 'ある日、記録保管庫の創設者とともに忘却の街を訪れる。\n\nそこは人々が穏やかに暮らす、ごく普通の美しい街だった。\n\nしかし、突如として住人たちの様子に異変が生じ\n街そのものが世界から忘れ去られていく。\n\n陽向はその一連の出来事を目の当たりにしながらも\n街の存在や住人たちの記憶を失わなかった。\n\n彼だけが、忘却された街のすべてを覚えていた。'
+                value: 'ある日、記録保管庫の創設者とともに忘却の街を訪れる。\n\nそこは人々が穏やかに暮らす、ごく普通の美しい街だった。\n\nしかし、突如として住人たちの様子に異変が生じ、街そのものが世界から忘れ去られていく。\n\n陽向はその一連の出来事を目の当たりにしながらも、街の存在や住人たちの記憶を失わなかった。\n\n彼だけが、忘却された街のすべてを覚えていた。'
               },
               {
                 code: '03 // THE CURRENT / 現在',
-                value: 'その後、記録保管庫にて正式に職員として勤務するようになる。\n\n現在は観察課・第一記録室に所属する記録官として\n日々の記録業務に携わっている。\n\n忘却の街で起きた出来事や、そこに暮らしていた人々について\n今も鮮明に覚えている。\n\nしかし、それらを他者に説明しようとすると、原因不明の頭痛に襲われる。\n\n特に、同じ街で過去を失った汐見凪については\n本人が覚えていない過去まで知っている。'
+                value: 'その後、記録保管庫にて正式に職員として勤務するようになる。\n\n現在は観察課・第一記録室に所属する記録官として、日々の記録業務に携わっている。\n\n忘却の街で起きた出来事や、そこに暮らしていた人々について、今も鮮明に覚えている。\n\nしかし、それらを他者に説明しようとすると、原因不明の頭痛に襲われる。\n\n特に、同じ街で過去を失った汐見凪については、本人が覚えていない過去まで知っている。'
               }
             ]
           }
@@ -1023,19 +879,9 @@
       }
     ];
 
-    // 状態管理変数
     let currentFilter = 'ALL';
     let currentSearch = '';
     let currentDossierIndex = 0;
-    let editorMode = 'create'; // 'create' | 'edit'
-    let uploadedMainDataUrl = '';
-    let uploadedSubDataUrl = '';
-
-    /**
-     * =========================================================================
-     * ① LOADING SCREEN 制御
-     * =========================================================================
-     */
     let loadingInterval = null;
 
     function startLoadingSequence() {
@@ -1047,7 +893,6 @@
 
       screen.classList.remove('loading-hidden');
       let progress = 0;
-
       const messages = [
         { at: 0, text: 'INITIALIZING ARCHIVE INDEX...' },
         { at: 30, text: 'VERIFYING SECURITY CLEARANCE...' },
@@ -1058,16 +903,12 @@
 
       clearInterval(loadingInterval);
       loadingInterval = setInterval(() => {
-        progress += Math.floor(Math.random() * 14) + 6;
-        if (progress >= 100) progress = 100;
-
+        progress = Math.min(100, progress + Math.floor(Math.random() * 14) + 6);
         bar.style.width = `${progress}%`;
         percentEl.textContent = `${String(progress).padStart(3, '0')}%`;
         hexEl.textContent = `0x${Math.floor(Math.random() * 16777215).toString(16).toUpperCase().padStart(6, '0')}`;
-
-        const currentMsg = [...messages].reverse().find(m => progress >= m.at);
-        if (currentMsg) statusEl.textContent = currentMsg.text;
-
+        const msg = [...messages].reverse().find(m => progress >= m.at);
+        if (msg) statusEl.textContent = msg.text;
         if (progress === 100) {
           clearInterval(loadingInterval);
           setTimeout(finishLoading, 420);
@@ -1077,8 +918,7 @@
 
     function finishLoading() {
       clearInterval(loadingInterval);
-      const screen = document.getElementById('loading-screen');
-      screen.classList.add('loading-hidden');
+      document.getElementById('loading-screen').classList.add('loading-hidden');
     }
 
     function replayLoading() {
@@ -1086,83 +926,63 @@
     }
 
     function updateClock() {
-      const clockEl = document.getElementById('loading-clock');
-      if (clockEl) {
-        const now = new Date();
-        clockEl.textContent = now.toISOString().split('T')[1].slice(0, 8) + ' UTC';
-      }
+      const el = document.getElementById('loading-clock');
+      if (el) el.textContent = new Date().toISOString().split('T')[1].slice(0, 8) + ' UTC';
     }
     setInterval(updateClock, 1000);
     updateClock();
 
-    /**
-     * =========================================================================
-     * クリップボードコピー処理（iFrame互換フォールバック付き）
-     * =========================================================================
-     */
     function copyPromptText(encodedText, buttonId) {
       const text = decodeURIComponent(encodedText);
       const btn = document.getElementById(buttonId);
-
       const onCopied = () => {
         if (!btn) return;
-        const originalHtml = btn.innerHTML;
+        const original = btn.innerHTML;
         btn.innerHTML = '<span>✓ COPIED</span>';
-        btn.classList.remove('border-lab-cobalt', 'text-lab-cobalt', 'bg-white');
-        btn.classList.add('border-lab-cobalt', 'bg-lab-cobalt', 'text-white');
+        btn.classList.add('bg-lab-cobalt', 'text-white');
         setTimeout(() => {
-          btn.innerHTML = originalHtml;
+          btn.innerHTML = original;
           btn.classList.remove('bg-lab-cobalt', 'text-white');
-          btn.classList.add('border-lab-cobalt', 'text-lab-cobalt', 'bg-white');
         }, 1600);
       };
-
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(onCopied).catch(() => {
-          fallbackCopy(text, onCopied);
-        });
+        navigator.clipboard.writeText(text).then(onCopied).catch(() => fallbackCopy(text, onCopied));
       } else {
         fallbackCopy(text, onCopied);
       }
     }
 
-    function fallbackCopy(text, callback) {
-      try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        if (callback) callback();
-      } catch (err) {
-        console.error('Copy failed:', err);
-      }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
     }
 
-    /**
-     * =========================================================================
-     * 装飾SVG生成ユーティリティ（バーコード＆フォールバックアート）
-     * =========================================================================
-     */
+    function getStatusDotClass(status) {
+      if (status === 'ACTIVE') return 'bg-lab-cobalt';
+      if (status === 'MONITORING') return 'bg-emerald-600';
+      if (status === 'RESTRICTED') return 'bg-red-600';
+      if (status === 'LOST') return 'bg-neutral-900';
+      return 'bg-lab-charcoal';
+    }
+
     function generateBarcodeSVG(seedStr, width = 96, height = 24) {
       let bars = '';
       let x = 2;
       const weights = [1, 2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 2, 3, 1, 2, 1];
       let hash = 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        hash = seedStr.charCodeAt(i) + ((hash << 5) - hash);
-      }
-
+      for (let i = 0; i < seedStr.length; i++) hash = seedStr.charCodeAt(i) + ((hash << 5) - hash);
       let idx = 0;
       while (x < width - 4) {
-        const w = weights[(Math.abs(hash + idx) % weights.length)];
-        if (idx % 2 === 0) {
-          bars += `<rect x="${x}" y="0" width="${w}" height="${height}" fill="#111318" />`;
-        }
+        const w = weights[Math.abs(hash + idx) % weights.length];
+        if (idx % 2 === 0) bars += `<rect x="${x}" y="0" width="${w}" height="${height}" fill="#111318" />`;
         x += w + 1.2;
         idx++;
       }
@@ -1170,92 +990,48 @@
     }
 
     function generateVisualPlaceholderSVG(char, isSub = false) {
-      const theme = char.visualTheme || 'glass-prism';
       const id = char.id;
-
       if (isSub) {
-        return `
-          <svg viewBox="0 0 160 160" class="w-full h-full bg-[#F2F4F8]">
-            <defs>
-              <pattern id="grid-${id}" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#DCE2EC" stroke-width="0.6"/>
-              </pattern>
-            </defs>
-            <rect width="160" height="160" fill="url(#grid-${id})"/>
-            <circle cx="80" cy="80" r="46" fill="none" stroke="#1D4ED8" stroke-width="0.8" stroke-dasharray="3 3"/>
-            <circle cx="80" cy="80" r="28" fill="rgba(29,78,216,0.06)" stroke="#111318" stroke-width="0.7"/>
-            <line x1="20" y1="80" x2="140" y2="80" stroke="#8891A0" stroke-width="0.6"/>
-            <line x1="80" y1="20" x2="80" y2="140" stroke="#8891A0" stroke-width="0.6"/>
-            <text x="80" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#4A505C">WAVEFORM // ${id}</text>
-          </svg>
-        `;
+        return `<svg viewBox="0 0 160 160" class="w-full h-full bg-[#F2F4F8]"><circle cx="80" cy="80" r="46" fill="none" stroke="#1D4ED8" stroke-width="0.8" stroke-dasharray="3 3"/><text x="80" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#4A505C">WAVEFORM // ${id}</text></svg>`;
       }
-
-      let motif = '';
-      if (theme === 'glass-prism') {
-        motif = `
-          <polygon points="150,72 208,165 150,258 92,165" fill="rgba(29,78,216,0.06)" stroke="#1D4ED8" stroke-width="1"/>
-          <circle cx="150" cy="142" r="28" fill="#E8EEF6" stroke="#111318" stroke-width="0.9"/>
-          <path d="M98,325 C98,238 202,238 202,325" fill="#DCE4F0" stroke="#111318" stroke-width="0.9"/>
-        `;
-      } else if (theme === 'astrolabe') {
-        motif = `
-          <circle cx="150" cy="185" r="95" fill="none" stroke="#1D4ED8" stroke-width="0.9"/>
-          <circle cx="150" cy="185" r="78" fill="none" stroke="#8891A0" stroke-width="0.7" stroke-dasharray="4 3"/>
-          <line x1="40" y1="185" x2="260" y2="185" stroke="#B8C2D1" stroke-width="0.7"/>
-          <circle cx="150" cy="138" r="30" fill="#E6EBF2" stroke="#111318" stroke-width="0.9"/>
-          <path d="M88,335 C88,235 212,235 212,335" fill="#DDE4EE" stroke="#111318" stroke-width="0.9"/>
-        `;
-      } else if (theme === 'eclipse') {
-        motif = `
-          <circle cx="150" cy="150" r="68" fill="rgba(17,19,24,0.06)" stroke="#111318" stroke-width="1"/>
-          <circle cx="166" cy="138" r="54" fill="#F4F6F9" stroke="#1D4ED8" stroke-width="0.9"/>
-          <circle cx="150" cy="145" r="30" fill="#DCE2EC" stroke="#111318" stroke-width="0.9"/>
-          <path d="M92,335 C92,240 208,240 208,335" fill="#CFD7E3" stroke="#111318" stroke-width="0.9"/>
-        `;
-      } else {
-        motif = `
-          <circle cx="150" cy="180" r="85" fill="rgba(29,78,216,0.05)" stroke="#1D4ED8" stroke-width="0.8"/>
-          <rect x="90" y="120" width="120" height="120" transform="rotate(45 150 180)" fill="none" stroke="#8891A0" stroke-width="0.75"/>
-          <circle cx="150" cy="145" r="29" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
-          <path d="M96,335 C96,245 204,245 204,335" fill="#E8EEF6" stroke="#111318" stroke-width="0.9"/>
-        `;
-      }
-
-      return `
-        <svg viewBox="0 0 300 400" class="w-full h-full bg-[#F4F6F9]" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <pattern id="cardgrid-${id}" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E6EC" stroke-width="0.6"/>
-            </pattern>
-          </defs>
-          <rect width="300" height="400" fill="url(#cardgrid-${id})"/>
-          ${motif}
-          <g font-family="JetBrains Mono, monospace" font-size="8" fill="#8891A0">
-            <text x="16" y="24">SPECIMEN // ${id}</text>
-            <text x="16" y="384">VISUAL DATA ARCHIVE</text>
-            <text x="284" y="24" text-anchor="end" fill="#1D4ED8">OPTICAL_01</text>
-          </g>
-        </svg>
-      `;
+      return `<svg viewBox="0 0 300 400" class="w-full h-full bg-[#F4F6F9]"><polygon points="150,72 208,165 150,258 92,165" fill="rgba(29,78,216,0.06)" stroke="#1D4ED8" stroke-width="1"/><text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="8" fill="#8891A0">SPECIMEN // ${id}</text></svg>`;
     }
 
     function renderCharacterImageMarkup(char, imgClass = 'w-full h-full object-cover object-top') {
-      if (!char.imageUrl) {
-        return `<div class="w-full h-full">${generateVisualPlaceholderSVG(char)}</div>`;
-      }
+      if (!char.imageUrl) return `<div class="w-full h-full">${generateVisualPlaceholderSVG(char)}</div>`;
       return `
         <img src="${char.imageUrl}" alt="${char.nameJp}" class="${imgClass}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char)}</div>
       `;
     }
 
-    /**
-     * =========================================================================
-     * ② CHARACTER LIST レンダリング＆フィルター処理
-     * =========================================================================
-     */
+    function renderQuickSelectBars() {
+      const listBar = document.getElementById('quick-select-bar');
+      const dossierBar = document.getElementById('dossier-quick-bar');
+
+      const buildBtn = (char, index, isDossier) => {
+        const label = char.shortName || char.id;
+        const activeStyle = isDossier && index === currentDossierIndex
+          ? 'border-lab-cobalt bg-lab-cobalt text-white'
+          : 'border-lab-border bg-lab-bg text-lab-ink hover:border-lab-cobalt hover:text-lab-cobalt';
+        return `
+          <button
+            type="button"
+            onclick="openDossier(${index})"
+            class="px-2.5 py-1.5 border ${activeStyle} font-sansJp text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-colors truncate"
+          >
+            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${getStatusDotClass(char.status)}"></span>
+            <span class="truncate">${label}</span>
+          </button>
+        `;
+      };
+
+      listBar.innerHTML = CHARACTERS_DATA.map((c, i) => buildBtn(c, i, false)).join('');
+      dossierBar.innerHTML = CHARACTERS_DATA.map((c, i) => buildBtn(c, i, true)).join('');
+    }
+
     function renderCharacterGrid() {
+      renderQuickSelectBars();
       const grid = document.getElementById('character-grid');
       const emptyState = document.getElementById('empty-state');
       const headerCount = document.getElementById('header-count');
@@ -1286,10 +1062,6 @@
       emptyState.classList.add('hidden');
       grid.innerHTML = filtered.map((char) => {
         const originalIndex = CHARACTERS_DATA.findIndex(c => c.id === char.id);
-        const statusColor = char.status === 'ACTIVE'
-          ? 'bg-lab-cobalt'
-          : (char.status === 'RESTRICTED' ? 'bg-amber-600' : 'bg-lab-charcoal');
-
         const visualContent = renderCharacterImageMarkup(
           char,
           'w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105'
@@ -1305,46 +1077,43 @@
             <span class="corner-bracket cb-bl border-b-2 border-l-2 bottom-0 left-0"></span>
             <span class="corner-bracket cb-br border-b-2 border-r-2 bottom-0 right-0"></span>
 
-            <!-- カード上部：識別番号＆ステータス灯 -->
-            <div class="px-3.5 py-2.5 border-b border-lab-border flex items-center justify-between bg-lab-bg/60">
-              <span class="font-mono text-[11px] font-medium text-lab-ink tracking-wider group-hover:text-lab-cobalt transition-colors">
+            <div class="px-2.5 sm:px-3.5 py-2 border-b border-lab-border flex items-center justify-between bg-lab-bg/60">
+              <span class="font-mono text-[10px] sm:text-[11px] font-medium text-lab-ink tracking-wider group-hover:text-lab-cobalt transition-colors">
                 ${char.id}
               </span>
-              <div class="flex items-center gap-1.5 font-mono text-[9px] text-lab-charcoal">
-                <span class="w-1.5 h-1.5 rounded-full ${statusColor}"></span>
+              <div class="flex items-center gap-1 font-mono text-[9px] text-lab-charcoal">
+                <span class="w-1.5 h-1.5 rounded-full ${getStatusDotClass(char.status)}"></span>
                 <span>${char.status}</span>
               </div>
             </div>
 
-            <!-- カード中央：縦長キャラクタービジュアル（アスペクト比 3:4） -->
             <div class="relative aspect-[3/4] w-full overflow-hidden bg-lab-bg border-b border-lab-border">
               ${visualContent}
               <div class="card-scanner absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-lab-cobalt/15 to-transparent pointer-events-none opacity-0"></div>
-              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-white/90 backdrop-blur-xs border border-lab-border font-sansJp text-[10px] text-lab-charcoal">
+              <span class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-white/90 backdrop-blur-xs border border-lab-border font-sansJp text-[9px] sm:text-[10px] text-lab-charcoal">
                 ${char.affiliation}
               </span>
             </div>
 
-            <!-- カード下部：名前・役職/種族・装飾バーコード -->
-            <div class="p-4 flex flex-col justify-between flex-1">
+            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1">
               <div>
-                <p class="font-display text-[11px] tracking-[0.2em] text-lab-cobalt uppercase truncate">
+                <p class="font-display text-[10px] sm:text-[11px] tracking-[0.16em] text-lab-cobalt uppercase truncate">
                   ${char.nameEn}
                 </p>
-                <h3 class="font-serifJp text-lg text-lab-ink tracking-[0.12em] mt-0.5 group-hover:text-lab-cobalt transition-colors">
+                <h3 class="font-serifJp text-sm sm:text-lg text-lab-ink tracking-[0.1em] mt-0.5 group-hover:text-lab-cobalt transition-colors">
                   ${char.nameJp}
                 </h3>
-                <p class="font-sansJp text-[11px] text-lab-charcoal mt-1 truncate">
+                <p class="font-sansJp text-[10px] sm:text-[11px] text-lab-charcoal mt-1 truncate">
                   ${char.role || char.species}
                 </p>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-lab-border flex items-center justify-between gap-3">
-                <div class="w-24 h-4 opacity-75">
+              <div class="mt-3 pt-2.5 border-t border-lab-border flex items-center justify-between gap-2">
+                <div class="w-16 sm:w-24 h-3.5 sm:h-4 opacity-75">
                   ${generateBarcodeSVG(char.id + char.nameEn, 96, 16)}
                 </div>
-                <span class="font-mono text-[10px] text-lab-muted group-hover:text-lab-cobalt transition-colors">
-                  OPEN FILE →
+                <span class="font-mono text-[9px] sm:text-[10px] text-lab-muted group-hover:text-lab-cobalt transition-colors">
+                  OPEN →
                 </span>
               </div>
             </div>
@@ -1379,26 +1148,13 @@
       setAffiliationFilter('ALL');
     }
 
-    /**
-     * =========================================================================
-     * ③ PERSONAL FILE & ④ ADDITIONAL RECORD（見開きカルテ遷移＆描画）
-     * =========================================================================
-     */
     function renderBlueBulletList(rawText) {
       const trimmed = (rawText || '').trim();
       if (!trimmed || trimmed === '-' || trimmed === '未登録') {
         return `<span class="text-lab-charcoal">${trimmed || '未登録'}</span>`;
       }
-
-      const items = trimmed
-        .split(/\r?\n/)
-        .map(line => line.replace(/^[・•\-*]\s*/, '').trim())
-        .filter(Boolean);
-
-      if (items.length === 0) {
-        return `<span class="text-lab-charcoal">未登録</span>`;
-      }
-
+      const items = trimmed.split(/\r?\n/).map(l => l.replace(/^[・•\-*]\s*/, '').trim()).filter(Boolean);
+      if (items.length === 0) return `<span class="text-lab-charcoal">未登録</span>`;
       return `
         <ul class="space-y-1 text-xs text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">
           ${items.map(item => `<li>${item}</li>`).join('')}
@@ -1411,16 +1167,7 @@
       if (!raw || raw === '-') {
         return `<div class="min-h-[52px] flex items-center bg-white border border-[#e2e8f0] px-3.5 py-2 font-sansJp text-xs sm:text-sm text-lab-charcoal">-</div>`;
       }
-
-      const blocks = raw
-        .split(/\n\s*\n/)
-        .map(b => b.trim())
-        .filter(Boolean);
-
-      if (blocks.length === 0) {
-        return `<div class="min-h-[52px] flex items-center bg-white border border-[#e2e8f0] px-3.5 py-2 font-sansJp text-xs sm:text-sm text-lab-charcoal whitespace-pre-line">${raw}</div>`;
-      }
-
+      const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
       return blocks.map(block => `
         <div class="min-h-[52px] flex items-center bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors px-3.5 py-2 font-sansJp text-xs sm:text-sm text-lab-charcoal leading-normal whitespace-pre-line">
           <span>${block}</span>
@@ -1433,22 +1180,18 @@
       const char = CHARACTERS_DATA[index];
       if (!char) return;
 
+      renderQuickSelectBars();
       document.getElementById('list-view').classList.add('hidden');
-      const dossierView = document.getElementById('dossier-view');
-      dossierView.classList.remove('hidden');
+      document.getElementById('dossier-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       document.getElementById('dossier-top-id').textContent = `FILE ${char.id}`;
       document.getElementById('dossier-file-code').textContent = `ID: ${char.id}`;
       document.getElementById('dossier-status-badge').textContent = `● ${char.status}`;
-      document.getElementById('dossier-stamp').textContent = char.status === 'SEALED' ? 'TOP SECRET' : 'VERIFIED';
+      document.getElementById('dossier-stamp').textContent = char.status === 'LOST' ? 'LOST RECORD' : (char.status === 'RESTRICTED' ? 'RESTRICTED' : 'VERIFIED');
 
-      // 左ページ：VISUAL RECORD
-      const mainVisualEl = document.getElementById('dossier-main-visual');
-      mainVisualEl.innerHTML = renderCharacterImageMarkup(char, 'w-full h-full object-cover object-top');
-
-      const subVisualEl = document.getElementById('dossier-sub-visual');
-      subVisualEl.innerHTML = char.subImageUrl
+      document.getElementById('dossier-main-visual').innerHTML = renderCharacterImageMarkup(char, 'w-full h-full object-cover object-top');
+      document.getElementById('dossier-sub-visual').innerHTML = char.subImageUrl
         ? `<img src="${char.subImageUrl}" alt="Detail" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>`
         : generateVisualPlaceholderSVG(char, true);
 
@@ -1457,14 +1200,10 @@
       document.getElementById('dossier-barcode').innerHTML = generateBarcodeSVG(char.id + char.recordedDate, 100, 24);
       document.getElementById('dossier-memo-text').textContent = char.memo || '特記事項なし。';
 
-      const tagsContainer = document.getElementById('dossier-tags');
-      tagsContainer.innerHTML = (char.tags || [char.affiliation, char.species]).map(tag => `
-        <span class="px-2.5 py-1 bg-white border border-lab-borderDark font-sansJp text-[11px] text-lab-charcoal shadow-2xs">
-          # ${tag}
-        </span>
+      document.getElementById('dossier-tags').innerHTML = (char.tags || [char.affiliation, char.species]).map(tag => `
+        <span class="px-2.5 py-1 bg-white border border-lab-borderDark font-sansJp text-[11px] text-lab-charcoal shadow-2xs"># ${tag}</span>
       `).join('');
 
-      // 右ページ：PERSONAL DATA
       document.getElementById('dossier-en-name').textContent = char.nameEn;
       document.getElementById('dossier-role-badge').textContent = char.role || char.affiliation;
       document.getElementById('dossier-jp-name').textContent = char.nameJp;
@@ -1478,7 +1217,6 @@
       document.getElementById('spec-dislikes').innerHTML = renderBlueBulletList(char.dislikes);
       document.getElementById('spec-summary').innerHTML = renderSummaryBoxes(char.summary);
 
-      // ④ ADDITIONAL RECORD
       renderAdditionalRecords(char);
     }
 
@@ -1487,22 +1225,7 @@
       const contentEl = document.getElementById('additional-content');
       const records = char.additionalRecords || [];
 
-      if (records.length === 0) {
-        tabsEl.innerHTML = '';
-        contentEl.innerHTML = `
-          <p class="font-mono text-xs text-lab-muted py-6 text-center">
-            NO SUPPLEMENTARY RECORDS ATTACHED TO THIS SUBJECT.
-          </p>
-        `;
-        return;
-      }
-
-      const totalCardCount = records.reduce((sum, rec) => {
-        if (Array.isArray(rec.subCards) && rec.subCards.length > 0) {
-          return sum + rec.subCards.length;
-        }
-        return sum + 1;
-      }, 0);
+      const totalCardCount = records.reduce((sum, rec) => sum + (Array.isArray(rec.subCards) && rec.subCards.length ? rec.subCards.length : 1), 0);
 
       tabsEl.innerHTML = `
         <button onclick="selectAdditionalTab('ALL')" data-addtab="ALL" class="add-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 border border-lab-cobalt bg-lab-cobalt text-white transition-colors">
@@ -1535,15 +1258,9 @@
     function buildSingleAdditionalCardHtml(card, idx) {
       const btnId = `copy-btn-${card.sectionKey}-${idx}`;
       const encoded = card.isPrompt ? encodeURIComponent(card.value) : '';
-
       const headerRight = card.isPrompt
         ? `<div class="flex items-center gap-2.5 shrink-0">
-             <button
-               id="${btnId}"
-               type="button"
-               onclick="copyPromptText('${encoded}', '${btnId}')"
-               class="px-2.5 py-0.5 font-mono text-[10px] border border-lab-cobalt text-lab-cobalt bg-white hover:bg-lab-cobalt hover:text-white transition-colors"
-             >
+             <button id="${btnId}" type="button" onclick="copyPromptText('${encoded}', '${btnId}')" class="px-2.5 py-0.5 font-mono text-[10px] border border-lab-cobalt text-lab-cobalt bg-white hover:bg-lab-cobalt hover:text-white transition-colors">
                <span>COPY</span>
              </button>
              <span class="font-mono text-[9px] text-lab-muted tracking-wider">DOC_REF</span>
@@ -1552,39 +1269,25 @@
 
       let bodyHtml = '';
       if (card.subItems && card.subItems.length > 0) {
-        bodyHtml = `
-          <div class="space-y-1.5 text-xs text-lab-charcoal">
-            ${card.subItems.map(item => `
-              <div class="flex items-baseline justify-between gap-3 py-1 border-b border-lab-border/50 last:border-b-0">
-                <span class="font-mono text-[10px] text-lab-cobalt shrink-0">${item.label}</span>
-                <span class="font-sansJp text-xs text-lab-charcoal text-right">${item.value}</span>
-              </div>
-            `).join('')}
+        bodyHtml = `<div class="space-y-1.5 text-xs text-lab-charcoal">${card.subItems.map(item => `
+          <div class="flex items-baseline justify-between gap-3 py-1 border-b border-lab-border/50 last:border-b-0">
+            <span class="font-mono text-[10px] text-lab-cobalt shrink-0">${item.label}</span>
+            <span class="font-sansJp text-xs text-lab-charcoal text-right">${item.value}</span>
           </div>
-        `;
+        `).join('')}</div>`;
       } else if (card.bulletItems && card.bulletItems.length > 0) {
-        bodyHtml = `
-          <ul class="space-y-1.5 text-xs sm:text-sm text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">
-            ${card.bulletItems.map(item => `<li>${item}</li>`).join('')}
-          </ul>
-        `;
+        bodyHtml = `<ul class="space-y-1.5 text-xs sm:text-sm text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">${card.bulletItems.map(item => `<li>${item}</li>`).join('')}</ul>`;
       } else if (card.isPrompt) {
-        bodyHtml = `
-          <p class="font-mono text-xs leading-relaxed text-lab-charcoal select-all break-words whitespace-pre-line">${card.value}</p>
-        `;
+        bodyHtml = `<p class="font-mono text-xs leading-relaxed text-lab-charcoal select-all break-words whitespace-pre-line">${card.value}</p>`;
       } else {
-        bodyHtml = `
-          <p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line">${card.value}</p>
-        `;
+        bodyHtml = `<p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line">${card.value}</p>`;
       }
 
       return `
         <article class="bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#e2e8f0]">
-              <h4 class="font-mono text-xs sm:text-[13px] font-medium text-[#1d4ed8] tracking-wide">
-                ${card.title}
-              </h4>
+              <h4 class="font-mono text-xs sm:text-[13px] font-medium text-[#1d4ed8] tracking-wide">${card.title}</h4>
               ${headerRight}
             </div>
             ${bodyHtml}
@@ -1595,68 +1298,29 @@
 
     function renderAdditionalBlocks(records, filterKey) {
       const contentEl = document.getElementById('additional-content');
-      const targetRecords = filterKey === 'ALL'
-        ? records
-        : records.filter(r => r.key === filterKey);
-
-      const groupedSections = targetRecords.map((rec) => {
-        if (Array.isArray(rec.subCards) && rec.subCards.length > 0) {
-          return {
-            sectionKey: rec.key,
-            cards: rec.subCards.map((sc, sIdx) => ({
-              sectionKey: rec.key,
-              cardIndex: sIdx,
-              title: sc.code,
-              value: sc.value || '',
-              isPrompt: !!sc.isPrompt,
-              subItems: Array.isArray(sc.subItems) ? sc.subItems : null,
-              bulletItems: Array.isArray(sc.bulletItems) ? sc.bulletItems : null
+      const targetRecords = filterKey === 'ALL' ? records : records.filter(r => r.key === filterKey);
+      const grouped = targetRecords.map(rec => ({
+        sectionKey: rec.key,
+        cards: Array.isArray(rec.subCards) && rec.subCards.length
+          ? rec.subCards.map((sc, sIdx) => ({
+              sectionKey: rec.key, cardIndex: sIdx, title: sc.code, value: sc.value || '',
+              isPrompt: !!sc.isPrompt, subItems: sc.subItems || null, bulletItems: sc.bulletItems || null
             }))
-          };
-        }
-        return {
-          sectionKey: rec.key,
-          cards: [{
-            sectionKey: rec.key,
-            cardIndex: 0,
-            title: rec.label,
-            value: rec.content || '',
-            isPrompt: false,
-            subItems: null,
-            bulletItems: null
-          }]
-        };
-      });
+          : [{ sectionKey: rec.key, cardIndex: 0, title: rec.label, value: rec.content || '', isPrompt: false, subItems: null, bulletItems: null }]
+      }));
 
       if (filterKey === 'ALL') {
         let runningIdx = 0;
-        contentEl.innerHTML = `
-          <div class="space-y-4">
-            ${groupedSections.map((group) => {
-              const cardsHtml = group.cards.map((card) => {
-                const html = buildSingleAdditionalCardHtml(card, runningIdx);
-                runningIdx += 1;
-                return html;
-              }).join('');
-              return `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>`;
-            }).join('')}
-          </div>
-        `;
+        contentEl.innerHTML = `<div class="space-y-4">${grouped.map(g => `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${g.cards.map(c => buildSingleAdditionalCardHtml(c, runningIdx++)).join('')}</div>`).join('')}</div>`;
         return;
       }
-
-      const flatCards = groupedSections.flatMap(g => g.cards);
-      contentEl.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${flatCards.map((card, idx) => buildSingleAdditionalCardHtml(card, idx)).join('')}
-        </div>
-      `;
+      const flatCards = grouped.flatMap(g => g.cards);
+      contentEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${flatCards.map((c, i) => buildSingleAdditionalCardHtml(c, i)).join('')}</div>`;
     }
 
     function navigateDossier(direction) {
       const total = CHARACTERS_DATA.length;
-      const nextIndex = (currentDossierIndex + direction + total) % total;
-      openDossier(nextIndex);
+      openDossier((currentDossierIndex + direction + total) % total);
     }
 
     function closeDossier() {
@@ -1669,168 +1333,6 @@
       closeDossier();
     }
 
-    /**
-     * =========================================================================
-     * 新規登録・既存レコード編集モーダル制御
-     * =========================================================================
-     */
-    document.getElementById('edit-image-file').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      document.getElementById('edit-image-url').value = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedMainDataUrl = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('edit-sub-image-file').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      document.getElementById('edit-sub-image-url').value = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedSubDataUrl = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function openEditorModal(mode) {
-      editorMode = mode;
-      const modal = document.getElementById('editor-modal');
-      const titleEl = document.getElementById('editor-modal-title');
-      uploadedMainDataUrl = '';
-      uploadedSubDataUrl = '';
-      document.getElementById('edit-image-file').value = '';
-      document.getElementById('edit-sub-image-file').value = '';
-
-      if (mode === 'edit') {
-        const char = CHARACTERS_DATA[currentDossierIndex];
-        titleEl.textContent = `被験体レコード編集 (${char.id} ${char.nameJp})`;
-        document.getElementById('edit-id').value = char.id;
-        document.getElementById('edit-affiliation').value = char.affiliation || '観察課';
-        document.getElementById('edit-role').value = char.role || '';
-        document.getElementById('edit-name-jp').value = char.nameJp || '';
-        document.getElementById('edit-name-en').value = char.nameEn || '';
-        document.getElementById('edit-age').value = char.age || '';
-        document.getElementById('edit-gender').value = char.gender || '';
-        document.getElementById('edit-height').value = char.height || '';
-        document.getElementById('edit-species').value = char.species || '';
-        document.getElementById('edit-birthday').value = char.birthday || '';
-        document.getElementById('edit-blood').value = char.bloodType || '';
-        document.getElementById('edit-first-person').value = char.firstPerson || '';
-        document.getElementById('edit-second-person').value = char.secondPerson || '';
-        document.getElementById('edit-image-url').value = char.imageUrl || '';
-        document.getElementById('edit-sub-image-url').value = char.subImageUrl || '';
-        document.getElementById('edit-summary').value = char.summary || '';
-      } else {
-        document.getElementById('character-editor-form').reset();
-        const nextNum = String(CHARACTERS_DATA.length + 1).padStart(3, '0');
-        titleEl.textContent = '新規被験体レコード登録';
-        document.getElementById('edit-id').value = `No.${nextNum}`;
-        document.getElementById('edit-role').value = '観察課・記録官';
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEditorModal() {
-      const modal = document.getElementById('editor-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleSaveCharacter(e) {
-      e.preventDefault();
-      const id = document.getElementById('edit-id').value.trim();
-      const affiliation = document.getElementById('edit-affiliation').value;
-      const role = document.getElementById('edit-role').value.trim();
-      const nameJp = document.getElementById('edit-name-jp').value.trim();
-      const nameEn = document.getElementById('edit-name-en').value.trim().toUpperCase();
-      const age = document.getElementById('edit-age').value.trim() || '不明';
-      const gender = document.getElementById('edit-gender').value.trim() || '不明';
-      const height = document.getElementById('edit-height').value.trim() || '-';
-      const species = document.getElementById('edit-species').value.trim() || '人間';
-      const birthday = document.getElementById('edit-birthday').value.trim() || '-';
-      const bloodType = document.getElementById('edit-blood').value.trim() || '-';
-      const firstPerson = document.getElementById('edit-first-person').value.trim() || '-';
-      const secondPerson = document.getElementById('edit-second-person').value.trim() || '-';
-      const imageUrl = uploadedMainDataUrl || document.getElementById('edit-image-url').value.trim();
-      const subImageUrl = uploadedSubDataUrl || document.getElementById('edit-sub-image-url').value.trim();
-      const summary = document.getElementById('edit-summary').value.trim() || '保管庫に登録された記録データ。';
-
-      if (editorMode === 'edit') {
-        const target = CHARACTERS_DATA[currentDossierIndex];
-        target.id = id;
-        target.affiliation = affiliation;
-        target.role = role;
-        target.nameJp = nameJp;
-        target.nameEn = nameEn;
-        target.age = age;
-        target.gender = gender;
-        target.height = height;
-        target.species = species;
-        target.birthday = birthday;
-        target.bloodType = bloodType;
-        target.firstPerson = firstPerson;
-        target.secondPerson = secondPerson;
-        target.imageUrl = imageUrl;
-        target.subImageUrl = subImageUrl;
-        target.summary = summary;
-        if (!target.tags.includes(affiliation)) {
-          target.tags = [affiliation, species, ...(role ? [role] : [])];
-        }
-        closeEditorModal();
-        renderCharacterGrid();
-        openDossier(currentDossierIndex);
-        return;
-      }
-
-      const themes = ['glass-prism', 'astrolabe', 'eclipse', 'core-sphere'];
-      const newChar = {
-        id,
-        status: 'ACTIVE',
-        affiliation,
-        role,
-        nameJp,
-        nameEn,
-        catchphrase: '「新たな記憶の断片が、保管庫の棚へ収められた。」',
-        age,
-        gender,
-        height,
-        species,
-        birthday,
-        bloodType,
-        firstPerson,
-        secondPerson,
-        personality: '調査記録に基づき順次追記予定。',
-        likes: '静かな書庫',
-        dislikes: '未記録',
-        recordedDate: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
-        visualTheme: themes[CHARACTERS_DATA.length % themes.length],
-        imageUrl,
-        subImageUrl,
-        memo: 'データベース端末より新規登録された初期記録ファイル。',
-        tags: [affiliation, species, ...(role ? [role] : [])],
-        summary,
-        additionalRecords: [
-          {
-            key: 'INITIAL_LOG',
-            label: 'INITIAL LOG / 初期登録メモ',
-            content: summary
-          }
-        ]
-      };
-
-      CHARACTERS_DATA.push(newChar);
-      closeEditorModal();
-      renderCharacterGrid();
-      openDossier(CHARACTERS_DATA.length - 1);
-    }
-
-    // 初期化実行
     window.addEventListener('DOMContentLoaded', () => {
       renderCharacterGrid();
       startLoadingSequence();
