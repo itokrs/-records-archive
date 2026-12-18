@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>記憶保管庫</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 繊細なセリフ体・日本語明朝/ゴシック・精密等幅フォント -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
@@ -44,7 +42,6 @@
   </script>
 
   <style>
-    /* 基本設定と精密グリッド背景 */
     :root {
       --cobalt: #1D4ED8;
       --grid-line: rgba(184, 194, 209, 0.28);
@@ -62,7 +59,6 @@
       overflow-x: hidden;
     }
 
-    /* スクロールバーのカスタマイズ */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -77,7 +73,6 @@
       background: #1D4ED8;
     }
 
-    /* アンティーク紙質感オーバーレイ */
     .paper-sheet {
       background-color: #FCFBF9;
       background-image: radial-gradient(rgba(17, 19, 24, 0.03) 1px, transparent 0);
@@ -87,7 +82,6 @@
         0 12px 32px -8px rgba(17, 19, 24, 0.08);
     }
 
-    /* クリップ・ピン装飾 */
     .metal-clip {
       width: 14px;
       height: 36px;
@@ -105,7 +99,6 @@
       box-shadow: 0 3px 5px rgba(29, 78, 216, 0.3), inset 0 1px 1px rgba(255,255,255,0.65);
     }
 
-    /* カードホバー時の照準コーナー */
     .corner-bracket {
       position: absolute;
       width: 10px;
@@ -123,7 +116,6 @@
     .record-card:hover .cb-bl { bottom: -4px; left: -4px; }
     .record-card:hover .cb-br { bottom: -4px; right: -4px; }
 
-    /* スキャンライン微細アニメーション */
     @keyframes scanline {
       0% { transform: translateY(-100%); opacity: 0; }
       40% { opacity: 0.45; }
@@ -133,14 +125,12 @@
       animation: scanline 1.6s ease-in-out infinite;
     }
 
-    /* ローディングフェード */
     .loading-hidden {
       opacity: 0;
       pointer-events: none;
       visibility: hidden;
     }
 
-    /* スタンプ印字風 */
     .archive-stamp {
       border: 1.5px solid rgba(29, 78, 216, 0.55);
       color: rgba(29, 78, 216, 0.8);
@@ -148,7 +138,6 @@
       letter-spacing: 0.14em;
     }
 
-    /* 見開き中央の綴じ影 */
     @media (min-width: 1024px) {
       .dossier-spine-left {
         background-image: linear-gradient(to left, rgba(17, 19, 24, 0.045) 0%, rgba(17, 19, 24, 0.01) 4%, transparent 12%);
@@ -161,11 +150,8 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-lab-cobalt selection:text-white">
 
-  <!-- =====================================================================
-       ① LOADING SCREEN（起動画面）
-  ====================================================================== -->
+  <!-- ① LOADING SCREEN -->
   <div id="loading-screen" class="fixed inset-0 z-50 bg-[#F9FAFB] flex flex-col justify-between p-6 sm:p-10 transition-all duration-700">
-    <!-- 上部メタデータ -->
     <div class="flex justify-between items-start font-mono text-[10px] sm:text-xs text-lab-muted tracking-widest">
       <div>
         <p>TERMINAL // ARCHIVE_NODE_09</p>
@@ -177,9 +163,7 @@
       </div>
     </div>
 
-    <!-- 中央ロゴ＆プログレス -->
     <div class="max-w-md w-full mx-auto text-center my-auto">
-      <!-- 幾何学エンブレムSVG -->
       <div class="w-16 h-16 mx-auto mb-6 relative flex items-center justify-center">
         <svg viewBox="0 0 80 80" class="w-full h-full">
           <circle cx="40" cy="40" r="36" fill="none" stroke="#D6DCE5" stroke-width="0.75" stroke-dasharray="2 3"/>
@@ -203,7 +187,6 @@
         記憶保管庫
       </p>
 
-      <!-- プログレスバー -->
       <div class="mt-10">
         <div class="flex justify-between items-end font-mono text-[11px] mb-2">
           <span id="loading-status-text" class="text-lab-charcoal">INITIALIZING ARCHIVE INDEX...</span>
@@ -219,7 +202,6 @@
       </div>
     </div>
 
-    <!-- 下部フッター＆スキップ -->
     <div class="flex justify-between items-center font-mono text-[10px] text-lab-muted border-t border-lab-border pt-4">
       <span>© MEMORY STORAGE ARCHIVE FACILITY</span>
       <button onclick="finishLoading()" class="text-lab-charcoal hover:text-lab-cobalt transition-colors tracking-widest uppercase underline underline-offset-4">
@@ -228,12 +210,9 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       HEADER（共通システムヘッダー）
-  ====================================================================== -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-lab-border">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- ロゴエリア -->
       <div class="flex items-center gap-4">
         <button onclick="returnToList()" class="group text-left flex items-center gap-3.5 focus:outline-none">
           <div class="w-9 h-9 border border-lab-borderDark group-hover:border-lab-cobalt flex items-center justify-center bg-lab-bg transition-colors relative">
@@ -256,20 +235,17 @@
         </button>
       </div>
 
-      <!-- 右：システムステータス＆コントロール -->
       <div class="flex items-center gap-2.5 sm:gap-5">
-        <!-- 稼働ステータス（デスクトップ） -->
         <div class="hidden lg:flex items-center gap-5 font-mono text-[11px] text-lab-charcoal border-r border-lab-border pr-6">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-lab-cobalt animate-pulse"></span>
             <span>ARCHIVE STATUS: <strong class="font-medium text-lab-ink">ONLINE</strong></span>
           </div>
           <div>
-            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">02</strong></span>
+            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">03</strong></span>
           </div>
         </div>
 
-        <!-- 起動画面リプレイボタン -->
         <button onclick="replayLoading()" title="起動画面を再再生" class="p-2 text-lab-charcoal hover:text-lab-cobalt border border-lab-border hover:border-lab-cobalt bg-lab-bg transition-colors rounded-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
@@ -279,22 +255,16 @@
     </div>
   </header>
 
-  <!-- =====================================================================
-       ② CHARACTER LIST（キャラクター一覧・アーカイブ選択画面）
-  ====================================================================== -->
+  <!-- ② CHARACTER LIST -->
   <main id="list-view" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-8 py-6 sm:py-12 transition-opacity duration-300">
-    <!-- スマホでも3〜4個横並びになるクイック選択バー -->
     <section class="mb-4 sm:mb-6 bg-white/90 border border-lab-border px-3 py-2.5 sm:px-5 sm:py-3">
       <div class="flex items-center justify-between gap-2 mb-2">
         <span class="font-mono text-[10px] tracking-widest text-lab-cobalt">QUICK SELECT // 直接開く</span>
         <span class="font-mono text-[9px] text-lab-muted">TAP TO OPEN FILE</span>
       </div>
-      <div id="quick-select-bar" class="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2">
-        <!-- JSで動的生成（例：凪 / 陽向 / No.003 / No.004） -->
-      </div>
+      <div id="quick-select-bar" class="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2"></div>
     </section>
 
-    <!-- アーカイブ導入・検索フィルターバー -->
     <section class="mb-6 sm:mb-10 bg-white/85 border border-lab-border p-4 sm:p-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-lab-border">
         <div>
@@ -308,7 +278,6 @@
           </h2>
         </div>
 
-        <!-- 検索＆カテゴリー絞り込み -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div class="relative">
             <input
@@ -340,19 +309,14 @@
         </div>
       </div>
 
-      <!-- 施設案内メタテキスト -->
       <div class="pt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-lab-muted">
         <p>※ 各ファイルカードを選択すると、該当被験体の個人電子カルテおよび付随資料（見開き閲覧モード）が開きます。</p>
-        <p id="showing-count-label">DISPLAYING: 2 / 2 RECORDS</p>
+        <p id="showing-count-label">DISPLAYING: 3 / 3 RECORDS</p>
       </div>
     </section>
 
-    <!-- 縦長キャラクターカード グリッド（スマホ2列 / PC4列） -->
-    <section id="character-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7">
-      <!-- JavaScriptによって動的にレンダリングされます -->
-    </section>
+    <section id="character-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7"></section>
 
-    <!-- 検索結果0件時の表示 -->
     <div id="empty-state" class="hidden py-20 text-center bg-white/80 border border-lab-border">
       <p class="font-mono text-xs text-lab-cobalt tracking-widest mb-2">NO MATCHING RECORDS FOUND</p>
       <p class="font-serifJp text-sm text-lab-charcoal">該当する記憶記録は保管庫内に見つかりませんでした。</p>
@@ -362,11 +326,8 @@
     </div>
   </main>
 
-  <!-- =====================================================================
-       ③ PERSONAL FILE & ④ ADDITIONAL RECORD（見開き電子カルテビュー）
-  ====================================================================== -->
+  <!-- ③ PERSONAL FILE & ④ ADDITIONAL RECORD -->
   <section id="dossier-view" class="hidden flex-1 max-w-[1380px] w-full mx-auto px-3 sm:px-8 py-6 sm:py-10">
-    <!-- カルテ上部ナビゲーションバー -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-white border border-lab-border px-4 py-3">
       <button onclick="closeDossier()" class="flex items-center gap-2 font-mono text-xs text-lab-charcoal hover:text-lab-cobalt transition-colors">
         <span>← RETURN TO ARCHIVE LIST</span>
@@ -387,17 +348,11 @@
       </div>
     </div>
 
-    <!-- カルテ内でも3〜4個横並びで切替できるバー -->
-    <div id="dossier-quick-bar" class="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2 mb-6 bg-white/90 border border-lab-border p-2.5">
-      <!-- JSで動的生成 -->
-    </div>
+    <div id="dossier-quick-bar" class="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2 mb-6 bg-white/90 border border-lab-border p-2.5"></div>
 
-    <!-- 見開きカルテ本体（左右2カラム見開き） -->
     <div class="grid grid-cols-1 lg:grid-cols-2 border border-lab-borderDark bg-white shadow-sm relative">
-      <!-- 中央綴じ目ライン（デスクトップ表示） -->
       <div class="hidden lg:block absolute inset-y-0 left-1/2 w-[1px] bg-lab-borderDark z-10"></div>
 
-      <!-- 左ページ：VISUAL RECORD -->
       <div class="paper-sheet dossier-spine-left p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 relative overflow-hidden">
         <div class="flex justify-between items-start border-b border-lab-border pb-3 mb-6">
           <div>
@@ -426,12 +381,10 @@
           </div>
 
           <div class="mt-6 sm:mt-0 sm:relative sm:-mt-14 flex flex-row items-end justify-between gap-2.5 sm:gap-4 z-10 pointer-events-auto">
-            <div class="w-[46%] sm:w-56 shrink-0 bg-[#F4F3EE] border border-[#DCD9CE] p-2.5 sm:p-3.5 shadow-sm transform -rotate-1 sm:rotate-1 relative">
+            <div id="dossier-memo-box" class="w-[46%] sm:w-56 shrink-0 bg-[#F4F3EE] border border-[#DCD9CE] p-2.5 sm:p-3.5 shadow-sm transform -rotate-1 sm:rotate-1 relative">
               <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
               <p class="font-mono text-[8px] sm:text-[9px] text-lab-cobalt tracking-widest mb-1">FIELD NOTE // MEMO</p>
-              <p id="dossier-memo-text" class="font-serifJp text-[11px] sm:text-xs leading-relaxed text-lab-charcoal whitespace-pre-line">
-                観測記録メモがここに入ります。
-              </p>
+              <p id="dossier-memo-text" class="font-serifJp text-[11px] sm:text-xs leading-relaxed text-lab-charcoal whitespace-pre-line"></p>
             </div>
 
             <div class="w-[50%] sm:w-40 max-w-[168px] shrink-0 bg-white p-1.5 sm:p-2 pb-3 sm:pb-4 border border-lab-borderDark shadow-md transform rotate-2 relative">
@@ -448,7 +401,6 @@
         </div>
       </div>
 
-      <!-- 右ページ：PERSONAL DATA -->
       <div class="bg-white dossier-spine-right p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-start border-b border-lab-border pb-3 mb-6">
@@ -523,7 +475,6 @@
       </div>
     </div>
 
-    <!-- ④ ADDITIONAL RECORD -->
     <div class="mt-8 bg-white border border-lab-border p-5 sm:p-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-lab-border min-w-0">
         <div class="shrink-0">
@@ -538,7 +489,6 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="mt-16 border-t border-lab-border bg-white/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[10px] text-lab-muted">
       <div class="flex items-center gap-3">
@@ -618,7 +568,19 @@
                 code: '01 // PERSONALITY / 性格',
                 value: 'マイペース/温厚/理知的/探求心\nマイペースでいつも柔らかな笑みを浮かべている穏やかな人物。物腰は丁寧で、誰に対しても落ち着いた態度を崩さない。\n一見すると人当たりがよく、何事にも動じないように見えるが、その内面では他人の表情や声色、些細な反応を常に冷静に観察している。人の言葉そのものよりも、その裏に隠された感情や意図に興味を持つ傾向があり、時折「ふーん、面白いですね」と微笑みながら、相手の核心を突くような一言をさらりと口にする。少々底の読めない腹黒さを持つが、本人に悪意があるとは限らない。\n他人の記憶や人生には強い関心を示す一方、自分自身のことには驚くほど無頓着。自らの感情や過去について語ることも少なく、他人からどう思われているかにもあまり関心がない。'
               },
-              { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
+              {
+                code: '02 // RELATIONSHIP / 人間関係',
+                subItems: [
+                  {
+                    label: '▶ No.002',
+                    value: '同じ部署で働く同僚。明るく世話焼きな性格で、何かと自分の世話を焼いてくる人物。小言を言われることも多いが、特に気に留めてはいない。感情表現が豊かで反応が分かりやすく、時折その様子を面白がっている。'
+                  },
+                  {
+                    label: '▶ No.003',
+                    value: '直属の上司であり、記録保管庫の創設者。無邪気で人懐っこい一方、底の読めない人物として興味を持っている。立場に関係なく、他の職員と変わらない態度で接しており、必要以上に敬ったり遠慮したりすることはない。'
+                  }
+                ]
+              },
               {
                 code: '03 // EMOTIONAL EXPRESSION / 感情表現',
                 subItems: [
@@ -778,7 +740,19 @@
                 code: '01 // PERSONALITY / 性格',
                 value: '天真爛漫/世話焼き/短気/二面性\n感情豊かで、明るく人懐っこい性格。表情や声色の変化が分かりやすく、嬉しいときは素直に喜び、納得できないことがあればすぐに顔や言葉に出てしまう。裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる発言で周囲を驚かせることもある。基本的には面倒見がよく、困っている人を見かけると放っておけない世話焼きな一面を持つ。相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや納得のいかないことにはつい反応してしまう。普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え、静かで冷ややかな態度に変わる。その落差は普段の陽気な姿からは想像しにくく、周囲を驚かせることも少なくない。'
               },
-              { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
+              {
+                code: '02 // RELATIONSHIP / 人間関係',
+                subItems: [
+                  {
+                    label: '▶ No.001',
+                    value: '同じ部署で働く同僚。マイペースで少々抜けているところがあり、何かと世話を焼いている。仕事中も自分のペースを崩さない凪に振り回されることが多く、日常的に小言やツッコミを入れている。仕事と私情は別と考えており、同僚としてきちんと業務をこなしてほしいと思っている。'
+                  },
+                  {
+                    label: '▶ No.003',
+                    value: '幼少期から保護してくれた恩人であり、現在の上司。感謝と信頼を寄せている一方、子供扱いされることには不満を抱いている。突拍子もない行動や無茶振りに振り回されることも多く、遠慮なくツッコミを入れられる相手でもある。'
+                  }
+                ]
+              },
               {
                 code: '03 // EMOTIONAL EXPRESSION / 感情表現',
                 subItems: [
@@ -862,7 +836,7 @@
             label: 'HISTORY / 過去・経歴',
             subCards: [
               {
-                code: '01 // PROTECTED ENTITY / 保護対象',
+                code: '01 // PROTECTED ENTITY/保護対象',
                 value: '幼少期以前の記録はほとんど残されておらず、ある時期を境に記録保管庫の保護下に入った。\n\n以降は施設内で生活し、被検体Aとして管理されていた。\n\n本人も保護される以前のことについては、ほとんど語らない。'
               },
               {
@@ -870,8 +844,189 @@
                 value: 'ある日、記録保管庫の創設者とともに忘却の街を訪れる。\n\nそこは人々が穏やかに暮らす、ごく普通の美しい街だった。\n\nしかし、突如として住人たちの様子に異変が生じ、街そのものが世界から忘れ去られていく。\n\n陽向はその一連の出来事を目の当たりにしながらも、街の存在や住人たちの記憶を失わなかった。\n\n彼だけが、忘却された街のすべてを覚えていた。'
               },
               {
-                code: '03 // THE CURRENT / 現在',
+                code: '03 // THE CURRENT/現在',
                 value: 'その後、記録保管庫にて正式に職員として勤務するようになる。\n\n現在は観察課・第一記録室に所属する記録官として、日々の記録業務に携わっている。\n\n忘却の街で起きた出来事や、そこに暮らしていた人々について、今も鮮明に覚えている。\n\nしかし、それらを他者に説明しようとすると、原因不明の頭痛に襲われる。\n\n特に、同じ街で過去を失った汐見凪については、本人が覚えていない過去まで知っている。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'No.003',
+        shortName: '千歳',
+        status: 'ACTIVE',
+        affiliation: '観察課',
+        role: 'OC/主席記録官/記録保管庫創設者',
+        nameJp: '御影 千歳',
+        nameEn: 'CHITOSE MIKAGE',
+        catchphrase: '「忘れられたからって、なかったことにはならないでしょ？」',
+        age: '37歳',
+        gender: '男性',
+        height: '148cm',
+        species: '人間',
+        birthday: '6月6日',
+        bloodType: 'A型',
+        firstPerson: 'ぼく',
+        secondPerson: '君 あなた ○○くん ○○さん',
+        personality: '無邪気で人懐っこく、飄々と他者を操る策士。',
+        likes: '甘いお菓子\n紅茶\n新しい発見\n人との会話\n悪戯や冗談\n予想外の出来事\n人間観察',
+        dislikes: '退屈な時間\n嘘を見抜かれること\n無意味な争い\n過度な干渉\n記録の改ざんや隠蔽',
+        recordedDate: '2026.12.18',
+        visualTheme: 'core-sphere',
+        imageUrl: 'No.003.webp',
+        subImageUrl: 'No.003 2.webp',
+        memo: '記録はすべて僕のもの',
+        tags: ['適合性S＋', '主席記録官', '創設者', 'OC'],
+        summary: '記録保管庫の創設者であり、現主席記録官。施設の設立から運営まで担い、記録の管理や職員の監督に加え、独自の能力を想像し、他者へ付与する権限をもつ唯一の人物。\n\n能力を得る対価として肉体年齢を差し出しており、現在の身体は少年相当。\n\n本人はこの外見を特に気にしていない。むしろ面白がっている。',
+        additionalRecords: [
+          {
+            key: 'SUBJECT_FILE',
+            label: 'SUBJECT FILE / 対象個体ファイル',
+            subCards: [
+              { code: '01 // BIRTHDAY / 誕生日', value: '6月6日' },
+              { code: '02 // BLOOD TYPE / 血液型', value: 'A型' },
+              { code: '03 // POST / 役職', value: '主席記録官 記録保管庫創設者' },
+              { code: '04 // FIRST PERSON / 一人称', value: 'ぼく' },
+              { code: '05 // SECOND PERSON / 二人称', value: '君 あなた ○○くん ○○さん' }
+            ]
+          },
+          {
+            key: 'APPEARANCE',
+            label: 'APPEARANCE / 外見・プロンプト資料',
+            subCards: [
+              {
+                code: '01 // APPEARANCE / 外見',
+                tag: 'PORTRAIT PROMPT',
+                isPrompt: true,
+                value: '1boy, solo, fair skin, slender, slim build, androgynous, feminine face,\nmilk beige hair, light beige hair, (straight bob cut:1.3), (chin-length hair:1.2), straight hair, (flat bangs:1.2), (blunt bangs:1.2), hair framing face, sleek hair,\nlarge eyes, tareme, drooping eyes, teal eyes, blue-green eyes, gradient eyes, light blue gradient, sparkling eyes, jewel-like eyes, long eyelashes, white eyelashes,\nround glasses, circular glasses, black-rimmed glasses, black eyewear'
+              },
+              {
+                code: '02 // CLOTHING / 服装',
+                tag: 'ATTIRE PROMPT',
+                isPrompt: true,
+                value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, white V-neck sweater vest, cable knit sweater, white sweater with navy striped trim, ribbed trim, school sweater,\nwhite collared shirt, black necktie,\nuntucked, untucked shirt, black tailored shorts, short slacks,\nblack crew socks,\nblack loafers, shiny leather loafers'
+              }
+            ]
+          },
+          {
+            key: 'PERSONALITY',
+            label: 'PERSONALITY / 人格・感情表現',
+            subCards: [
+              {
+                code: '01 // PERSONALITY / 性格',
+                value: '天真爛漫 / 温厚 / 好奇心旺盛 / 人たらし / 策士\n穏やかで人懐っこく、子供のように無邪気で好奇心旺盛な性格。誰に対しても分け隔てなく接し、自然と相手の懐に入り込む人たらし。冗談や悪戯を好み、周囲を振り回すこともしばしば。一方で、他人の感情や思考を読み取ることに長けており、会話や状況を巧みに利用して相手を自分の望む方向へ誘導する策略家でもある。目的のためなら他者を利用することにも躊躇しないが、その振る舞いに悪意を感じさせないほど自然である。'
+              },
+              {
+                code: '02 // RELATIONSHIP / 人間関係',
+                subItems: [
+                  {
+                    label: '▶ No.001',
+                    value: '自ら保護した元保護対象であり、現在は主席記録補佐官として勤務する職員。独特の観察眼と能力に興味を持っている。自身に対しても他の職員と変わらない態度で接する凪を面白がっており、時折その反応を楽しんでいる。'
+                  },
+                  {
+                    label: '▶ No.002',
+                    value: '幼少期から保護してきた元被検体Aであり、現在は記録官として勤務する職員。素直で世話焼きな性格を気に入っており、何かと気にかけている。子供扱いしては本人に不満を言われることもあるが、その反応すら楽しんでいる節がある。'
+                  }
+                ]
+              },
+              {
+                code: '03 // EMOTIONAL EXPRESSION / 感情表現',
+                subItems: [
+                  { label: 'USUALLY / 通常', value: '無邪気な微笑み。柔らかな口調。' },
+                  { label: 'JOY / 喜び', value: '満面の笑み。弾むような声。' },
+                  { label: 'ANGER / 怒り', value: '深まる笑顔。穏やかで少し低い声。' },
+                  { label: 'RAGE / 激怒', value: '張り付いたような満面の笑み。静かで冷淡な口調。' },
+                  { label: 'FATIGUE / 疲労', value: '気の抜けた笑顔。間延びした口調。' },
+                  { label: 'AGITATION / 動揺', value: '笑顔がわずかに強張る。言葉が詰まる。' },
+                  { label: 'DISBELIEF / 呆れ', value: '困ったような笑み。小さな溜息。' },
+                  { label: 'SHYNESS / 照れ', value: 'はにかんだ笑顔。楽しげに笑って誤魔化す。' }
+                ]
+              },
+              {
+                code: '04 // WEAKNESS / 弱点',
+                bulletItems: [
+                  '自分の感情に鈍感',
+                  '周囲をよく振り回しがち',
+                  '長時間の運動',
+                  '真正面から頼ること',
+                  '無条件の善意には反応に困る',
+                  '少年相当の身体による不便さ'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'PRIVATE_LIFE',
+            label: 'PRIVATE LIFE / 私生活',
+            subCards: [
+              {
+                code: '01 // BACKGROUND / 出身',
+                value: 'ごく一般的な家庭に生まれ、両親から十分な愛情を受けて育つ。幼少期から好奇心旺盛で、興味を持ったことにはとことん熱中する性格だった。成長後は自立し、一般社会で生活していたが、記録や記憶、忘却という現象への興味をきっかけに記録保管庫を創設する。\n\nその後、施設の設立を終えたある日、突然《存在記録》を獲得。対価として肉体年齢が少年相当まで若返ることとなった。'
+              },
+              {
+                code: '02 // SPECIAL SKILL / 特技',
+                bulletItems: [
+                  '相手の感情や思考の変化を読むこと',
+                  '一度見聞きした情報や人の特徴はよく覚えている',
+                  '会話の流れをつかむ交渉術',
+                  '情報整理',
+                  '予想外の出来事にも柔軟な対応ができること'
+                ]
+              },
+              {
+                code: '03 // DAILY ROUTINE / 日課',
+                bulletItems: [
+                  '甘いお菓子を楽しみながらその日の記録に目を通す',
+                  '職員たちに雑談やちょっとした悪戯',
+                  '記録保管庫全体の管理状況の確認',
+                  '施設内の散歩'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'ABILITY',
+            label: 'ABILITY / 特殊能力',
+            subCards: [
+              {
+                code: '01 // ABILITY / 能力',
+                value: '《存在記録（アーカイブ）》\n人間・物体・出来事など、あらゆる存在を「記録」として登録し、その情報を閲覧・編集・保管する能力。'
+              },
+              {
+                code: '02 // DETAIL / 詳細',
+                value: '登録された対象の記録に干渉することで、一定の条件下に限り、現実にも変化を及ぼすことができる。記録の内容が十分に揃っていなければ現実への干渉は成立せず、改変の規模に応じた対価を支払う必要がある。'
+              },
+              {
+                code: '03 // DISADVANTAGES / デメリット',
+                bulletItems: [
+                  '対象に関する情報が不十分な場合、現実への干渉は成立しない。',
+                  '現実への干渉には、改変の内容や規模に応じた対価が必要となる。',
+                  '対価の種類や量は一定ではなく、肉体・寿命・身体機能など、その時々で異なる。',
+                  '要求される対価は発動時まで判明せず、本人にも予測できない。',
+                  '対価を支払えない場合、現実への干渉は成立しない。'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'HISTORY',
+            label: 'HISTORY / 過去・経歴',
+            subCards: [
+              {
+                code: '01 // CHILDHOOD / 幼少期',
+                value: '現実世界の日本に生まれる。ごく一般的な家庭で、両親から愛情を受けながら育った。幼い頃から好奇心旺盛で、興味を持ったものには積極的に触れ、疑問があれば納得するまで調べる性格だった。特別な事情もなく、穏やかで平凡な日々を過ごしていた。'
+              },
+              {
+                code: '02 // CONCEPT / 構想',
+                value: '25歳頃、様々な人々の人生や記録に触れる中で、それぞれが持つ経験や記憶、誰かにとって大切な出来事に強い興味を抱くようになる。人の数だけ異なる人生があり、その一つひとつに残す価値があると考えた千歳は、それらを自らの意思で収集・保管するための施設を構想し始める。純粋な好奇心と、あらゆる存在の記録を手元に残したいという欲求が、記録保管庫設立の原点となった。'
+              },
+              {
+                code: '03 // FOUNDING / 創設・能力獲得',
+                value: '27歳の頃、構想を形にし、記録保管庫を正式に設立する。その直後、ある日突然目を覚ますと、自身の身体が少年相当まで若返っていることに気づく。さらに調べを進めるうち、自身が《存在記録》という能力を獲得していること、肉体の変化がその対価であったことを知る。突然の出来事に驚きはしたものの、やがてその変化すら面白がるようになった。'
+              },
+              {
+                code: '04 // THE CURRENT / 現在',
+                value: '現在は記録保管庫の創設者であり、主席記録官として施設全体を管理している。記録の収集・保管・管理をはじめ、職員の監督や能力の創造・付与も担う。穏やかで無邪気な振る舞いが目立つ一方、施設の運営や記録の管理に関しては抜かりがなく、その判断には一切の妥協がない。'
               }
             ]
           }
@@ -1196,9 +1351,17 @@
         : generateVisualPlaceholderSVG(char, true);
 
       document.getElementById('dossier-photo-caption').textContent = `FIG.01 - ${char.nameEn}`;
-      document.getElementById('dossier-photo-date').textContent = `RECORDED: ${char.recordedDate || '2026.12.14'}`;
+      document.getElementById('dossier-photo-date').textContent = `RECORDED: ${char.recordedDate || '2026.12.18'}`;
       document.getElementById('dossier-barcode').innerHTML = generateBarcodeSVG(char.id + char.recordedDate, 100, 24);
-      document.getElementById('dossier-memo-text').textContent = char.memo || '特記事項なし。';
+
+      const memoBox = document.getElementById('dossier-memo-box');
+      const memoText = (char.memo || '').trim();
+      if (memoText) {
+        memoBox.classList.remove('hidden');
+        document.getElementById('dossier-memo-text').textContent = memoText;
+      } else {
+        memoBox.classList.add('hidden');
+      }
 
       document.getElementById('dossier-tags').innerHTML = (char.tags || [char.affiliation, char.species]).map(tag => `
         <span class="px-2.5 py-1 bg-white border border-lab-borderDark font-sansJp text-[11px] text-lab-charcoal shadow-2xs"># ${tag}</span>
@@ -1269,10 +1432,10 @@
 
       let bodyHtml = '';
       if (card.subItems && card.subItems.length > 0) {
-        bodyHtml = `<div class="space-y-1.5 text-xs text-lab-charcoal">${card.subItems.map(item => `
-          <div class="flex items-baseline justify-between gap-3 py-1 border-b border-lab-border/50 last:border-b-0">
-            <span class="font-mono text-[10px] text-lab-cobalt shrink-0">${item.label}</span>
-            <span class="font-sansJp text-xs text-lab-charcoal text-right">${item.value}</span>
+        bodyHtml = `<div class="space-y-3 text-xs text-lab-charcoal">${card.subItems.map(item => `
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-3 py-2 border-b border-lab-border/50 last:border-b-0">
+            <span class="font-mono text-[11px] font-medium text-lab-cobalt shrink-0">${item.label}</span>
+            <span class="font-sansJp text-xs leading-relaxed text-lab-charcoal sm:text-right">${item.value}</span>
           </div>
         `).join('')}</div>`;
       } else if (card.bulletItems && card.bulletItems.length > 0) {
