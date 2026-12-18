@@ -422,7 +422,7 @@
             <div class="mt-3 flex items-center justify-between gap-2">
               <div>
                 <p id="dossier-photo-caption" class="font-mono text-[10px] text-lab-charcoal tracking-wider">FIG.01 - PRIMARY SPECIMEN</p>
-                <p id="dossier-photo-date" class="font-mono text-[9px] text-lab-muted">RECORDED: 2026.12.16</p>
+                <p id="dossier-photo-date" class="font-mono text-[9px] text-lab-muted">RECORDED: 2026.12.14</p>
               </div>
               <div id="dossier-barcode" class="h-6 opacity-80"></div>
             </div>
@@ -434,7 +434,7 @@
             <div class="w-full sm:w-56 bg-[#F4F3EE] border border-[#DCD9CE] p-3.5 shadow-sm transform rotate-1 relative">
               <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
               <p class="font-mono text-[9px] text-lab-cobalt tracking-widest mb-1">FIELD NOTE // MEMO</p>
-              <p id="dossier-memo-text" class="font-serifJp text-xs leading-relaxed text-lab-charcoal">
+              <p id="dossier-memo-text" class="font-serifJp text-xs leading-relaxed text-lab-charcoal whitespace-pre-line">
                 観測記録メモがここに入ります。
               </p>
             </div>
@@ -514,30 +514,24 @@
             </div>
             <div class="p-3 border-r border-b border-lab-border col-span-2 bg-lab-bg/50">
               <span class="font-mono text-[10px] text-lab-muted block">PERSONALITY / 性格傾向</span>
-              <span id="spec-personality" class="font-sansJp text-lab-ink mt-0.5 block leading-relaxed">-</span>
+              <span id="spec-personality" class="font-sansJp text-lab-ink mt-0.5 block leading-relaxed whitespace-pre-line">-</span>
             </div>
             <div class="p-3 border-r border-b border-lab-border">
-              <span class="font-mono text-[10px] text-lab-cobalt block">LIKES / 嗜好・好きなもの</span>
-              <span id="spec-likes" class="font-sansJp text-lab-charcoal text-xs mt-1 block leading-relaxed">-</span>
+              <span class="font-mono text-[10px] text-lab-cobalt block mb-1.5">LIKES / 嗜好・好きなもの</span>
+              <div id="spec-likes" class="font-sansJp text-lab-charcoal text-xs">-</div>
             </div>
             <div class="p-3 border-r border-b border-lab-border">
-              <span class="font-mono text-[10px] text-lab-muted block">DISLIKES / 忌避・嫌いなもの</span>
-              <span id="spec-dislikes" class="font-sansJp text-lab-charcoal text-xs mt-1 block leading-relaxed">-</span>
+              <span class="font-mono text-[10px] text-lab-muted block mb-1.5">DISLIKES / 忌避・嫌いなもの</span>
+              <div id="spec-dislikes" class="font-sansJp text-lab-charcoal text-xs">-</div>
             </div>
           </div>
 
           <!-- 基礎調査概要 -->
           <div class="mt-5">
-            <span class="font-mono text-[10px] text-lab-muted tracking-widest block mb-1.5">SUMMARY // 基礎調査概要</span>
-            <p id="spec-summary" class="font-sansJp text-xs sm:text-sm text-lab-charcoal leading-7 bg-lab-bg/70 p-3.5 border border-lab-border whitespace-pre-line">
+            <span class="font-mono text-[10px] text-lab-muted tracking-widest block mb-2">SUMMARY // 基礎調査概要</span>
+            <div id="spec-summary" class="space-y-2.5">
               -
-            </p>
-          </div>
-
-          <!-- 備考・独立メモ枠（summaryNote が設定されている場合のみ表示） -->
-          <div id="spec-summary-note-wrapper" class="hidden mt-3 bg-white border border-lab-border border-l-2 border-l-lab-cobalt p-3.5">
-            <span class="font-mono text-[9px] text-lab-cobalt tracking-widest block mb-1">OBSERVATION NOTE / 備考</span>
-            <p id="spec-summary-note" class="font-sansJp text-xs sm:text-sm text-lab-ink leading-relaxed"></p>
+            </div>
           </div>
         </div>
 
@@ -602,7 +596,7 @@
           </div>
           <div>
             <label class="font-mono text-[10px] text-lab-charcoal block mb-1">ROLE / 役職・肩書き</label>
-            <input type="text" id="edit-role" placeholder="例：代理/観察課/主席記録官補佐" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
+            <input type="text" id="edit-role" placeholder="例：代理/主席記録補佐官" class="w-full px-3 py-2 bg-lab-bg border border-lab-border focus:border-lab-cobalt focus:outline-none">
           </div>
         </div>
 
@@ -726,17 +720,16 @@
         bloodType: 'B型',
         firstPerson: '私',
         secondPerson: 'あなた ○○さん',
-        personality: '感情豊かで洞察力と好奇心に優れ穏やかで理性的ながらも茶目っ気があり、他人の記録を大切にする一方自分の過去には複雑な感情を抱いている',
-        likes: '未登録',
-        dislikes: '未登録',
+        personality: '穏やかな微笑みの裏に鋭い観察眼と底知れない好奇心を秘めている',
+        likes: 'アールグレイティー\n古文書\n押し花\n静かな書庫\n人間観察\n雨音\n整理整頓\n人間の矛盾',
+        dislikes: '騒がしい場所\n急かされること\n無意味な戦い\n不正確な情報\n根拠のない決めつけ',
         recordedDate: '2026.12.14',
         visualTheme: 'glass-prism',
         imageUrl: 'No.001.webp',
         subImageUrl: '',
-        memo: '愛された記録なし。',
+        memo: '愛された記録なし。\n能力との適合性S',
         tags: ['観察課・第一記録室', '適合性S', '管理対象A', '代理'],
-        summary: '記録保管庫の地下書庫に勤務する記録官。\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を視覚化する能力を持つ。',
-        summaryNote: '他人のことはよく覚えているのに自分のことはよく忘れる',
+        summary: '記録保管庫の地下書庫に勤務する記録官。\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を\n"視覚化"する能力を持つ。\n\n他人のことはよく覚えているのに自分のことはよく忘れる\n\n昔は黒髪だったがストレスにより白髪になった\n\n幼少期の記録がほとんど存在しない',
         additionalRecords: [
           {
             key: 'SUBJECT_FILE',
@@ -773,29 +766,30 @@
             subCards: [
               {
                 code: '01 // PERSONALITY / 性格',
-                value: '穏やか/理性的/お茶目/自己犠牲的\n感情は豊かだが、表情や態度にはあまり出さず、常に穏やかで理性的。基本的に落ち着いた性格で、他人の些細な変化や感情にも敏感に気づく。好奇心旺盛で人の話を聞くことを好み、礼儀正しく接する一方、自分自身についてはあまり語ろうとしない。時折冗談を口にするなど、意外と茶目っ気のある一面も持つ。また、自分のことを後回しにしがちで、他人の記憶には強い関心を示す反面、自身の過去についてはどこか複雑な感情を抱いている。'
+                value: 'マイペース/温厚/理知的/探求心\nマイペースでいつも柔らかな笑みを浮かべている穏やかな人物。\n物腰は丁寧で、誰に対しても落ち着いた態度を崩さない。\n一見すると人当たりがよく、何事にも動じないように見えるが\nその内面では他人の表情や声色、些細な反応を常に冷静に観察している。\n人の言葉そのものよりも、その裏に隠された感情や意図に\n興味を持つ傾向があり、時折「ふーん、面白いですね」と微笑みながら\n相手の核心を突くような一言をさらりと口にする。\n少々底の読めない腹黒さを持つが、本人に悪意があるとは限らない。\n他人の記憶や人生には強い関心を示す一方\n自分自身のことには驚くほど無頓着。\n自らの感情や過去について語ることも少なく\n他人からどう思われているかにもあまり関心がない。'
               },
               { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
               {
                 code: '03 // EMOTIONAL EXPRESSION / 感情表現',
                 subItems: [
                   { label: 'USEALLY / 通常', value: '穏やかな微笑み。落ち着いた口調' },
-                  { label: 'JOY / 喜び', value: '目元が緩み、柔らかく笑う' },
-                  { label: 'ANGER / 怒り', value: '表情を変えず、静かに注意する' },
-                  { label: 'RAGE / 激怒', value: '笑顔が消え、声が低くなる' },
-                  { label: 'FATIGUE / 疲労', value: '机に伏せる。返事が遅くなる' },
-                  { label: 'AGITATION / 動揺', value: '瞬きが増え、言葉に詰まる' },
-                  { label: 'DISBELIEF / 呆れ', value: '小さく息を吐き、苦笑する' },
-                  { label: 'SHYNESS / 照れ', value: '視線を逸らし、耳が赤くなる' }
+                  { label: 'JOY / 喜び', value: '柔らかな笑み。弾むような声色' },
+                  { label: 'ANGER / 怒り', value: '微笑み。冷ややかな眼差し' },
+                  { label: 'RAGE / 激怒', value: '無表情。感情のない静かな口調' },
+                  { label: 'FATIGUE / 疲労', value: '気の抜けた笑み。気怠げな口調' },
+                  { label: 'AGITATION / 動揺', value: 'わずかに見開かれた目。珍しく言葉に詰まる。' },
+                  { label: 'DISBELIEF / 呆れ', value: '困ったような微笑み。小さな溜息' },
+                  { label: 'SHYNESS / 照れ', value: '控えめな苦笑い。ひそかに視線を逸らされる' }
                 ]
               },
               {
                 code: '04 // WEAKNESS / 弱点',
                 bulletItems: [
-                  '自分に向けられる純粋な好意',
-                  '自分の過去の話',
-                  '他人から心配されること',
-                  '自分自身の感情を言葉にすること'
+                  '自分の感情を理解するのは苦手',
+                  '自分に向けられた純粋な好意や新設への対応に困る',
+                  '自己分析が苦手',
+                  '他人に深入りされること',
+                  '予想外の出来事'
                 ]
               }
             ]
@@ -811,17 +805,19 @@
               {
                 code: '02 // SPECIAL SKILL / 特技',
                 bulletItems: [
-                  '古文書の解読',
-                  '整理整頓'
+                  '相手の心理を読み取る',
+                  '人の些細な変化に気づく',
+                  '記憶力/情報整理',
+                  '警戒心を緩ませること'
                 ]
               },
               {
                 code: '03 // DAILY ROUTINE / 日課',
                 bulletItems: [
-                  '観察',
-                  '記録の整理',
-                  '紅茶を淹れる',
-                  '押し花を作ること'
+                  '相手の何気ない行動や会話の観察',
+                  '出来事の記録',
+                  '読書',
+                  '就寝前にその日であった人物について思い返す'
                 ]
               }
             ]
@@ -832,11 +828,11 @@
             subCards: [
               {
                 code: '01 // ABILITY / 能力',
-                value: '《残響知覚》\n遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を視覚化する能力。'
+                value: '《残響知覚》\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を\n視覚化する能力。'
               },
               {
                 code: '02 // DISADVANTAGES / デメリット',
-                value: '能力を使いすぎると視界が白く霞んだり、自分の今の感情と他人の記憶が混ざってぼんやりしてしまうため、休息や甘い飲み物が欠かせない'
+                value: '能力を使いすぎると視界が白く霞んだり、自分の今の感情と他人の記憶が\n混ざってぼんやりしてしまうため休息が欠かせない'
               }
             ]
           },
@@ -845,8 +841,16 @@
             label: 'HISTORY / 過去・経歴',
             subCards: [
               {
-                code: '01 // HISTORY / 過去・経歴',
-                value: 'かつて大規模な集団記憶喪失が発生した沿岸都市の唯一の生存者。自身の幼少期の記憶を代償に「他者の記憶の残響を読み取る力」を得た後、記憶保管庫の創設者によって保護され、現在は主席記録官補佐として失われた歴史の復元に従事している。'
+                code: '01 // THE CITY OF OBLIVION / 忘却の街',
+                value: 'ある日突然、街そのものが世界から忘れ去られた。\n\n地図や歴史、他者の記憶から街の存在が消失し\nそこに暮らしていた人々もまた、自分の名前や生い立ち\n家族との関係など、自分が何者であるのかを理解できなくなっていった。\n\nやがて人々は自己を見失い、精神的な崩壊を引き起こす。\n街の秩序は失われ、かつての生活の痕跡も徐々に崩壊していった。\n\n凪もまた例外ではなかった。\n彼女も自分が何者なのか分からなくなり、精神的に壊れかけていた。'
+              },
+              {
+                code: '02 // RECORDS ARCHIVE / 記録保管庫',
+                value: '崩壊していく街に現れたのは、人々の存在や人生、失われた出来事など\nあらゆる記録を保管する施設「記録保管庫」だった。\n\n創設者は、街に残された唯一の生存者である凪を保護する。\n精神的に限界を迎えつつあった彼女を救うため創設者は凪の\n幼少期の記憶を消去した。\n\nその対価として、凪は他者の記憶の残響を読み取る能力\n《残響知覚》を授かることとなった。'
+              },
+              {
+                code: '03 // THE CURRENT / 現在',
+                value: '保護された後、凪は記録保管庫で生活するようになる。\nやがて記録の整理や管理に携わるようになり\n現在は主席記録官の補佐として勤務している。\n\n記録保管庫が存在する目的は\n忘れ去られた人々や出来事を後世に残すこと。\nそして、世界から消失した存在を収集・保管することにある。\n\n凪がここで働き続けている理由に、特別な使命感や恩義はない。\nただ、ほかに行く場所がないから。それだけだった。\n\n自身の過去については、記憶を失った事実こそ理解しているものの\n取り戻したいという欲求はほとんどない。\n\n他人の記録を丁寧に扱い、失われた記憶の断片を追い続ける彼女自身には\nもう辿るべき過去が残されていない。'
               }
             ]
           }
@@ -1215,6 +1219,50 @@
      * ③ PERSONAL FILE & ④ ADDITIONAL RECORD（見開きカルテ遷移＆描画）
      * =========================================================================
      */
+    function renderBlueBulletList(rawText) {
+      const trimmed = (rawText || '').trim();
+      if (!trimmed || trimmed === '-' || trimmed === '未登録') {
+        return `<span class="text-lab-charcoal">${trimmed || '未登録'}</span>`;
+      }
+
+      const items = trimmed
+        .split(/\r?\n/)
+        .map(line => line.replace(/^[・•\-*]\s*/, '').trim())
+        .filter(Boolean);
+
+      if (items.length === 0) {
+        return `<span class="text-lab-charcoal">未登録</span>`;
+      }
+
+      return `
+        <ul class="space-y-1 text-xs text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">
+          ${items.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function renderSummaryBoxes(summaryText) {
+      const raw = (summaryText || '').trim();
+      if (!raw || raw === '-') {
+        return `<div class="min-h-[52px] flex items-center bg-white border border-[#e2e8f0] px-3.5 py-2 font-sansJp text-xs sm:text-sm text-lab-charcoal">-</div>`;
+      }
+
+      const blocks = raw
+        .split(/\n\s*\n/)
+        .map(b => b.trim())
+        .filter(Boolean);
+
+      if (blocks.length === 0) {
+        return `<div class="min-h-[52px] flex items-center bg-white border border-[#e2e8f0] px-3.5 py-2 font-sansJp text-xs sm:text-sm text-lab-charcoal whitespace-pre-line">${raw}</div>`;
+      }
+
+      return blocks.map(block => `
+        <div class="min-h-[52px] flex items-center bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors px-3.5 py-2 font-sansJp text-xs sm:text-sm text-lab-charcoal leading-normal whitespace-pre-line">
+          <span>${block}</span>
+        </div>
+      `).join('');
+    }
+
     function openDossier(index) {
       currentDossierIndex = index;
       const char = CHARACTERS_DATA[index];
@@ -1240,7 +1288,7 @@
         : generateVisualPlaceholderSVG(char, true);
 
       document.getElementById('dossier-photo-caption').textContent = `FIG.01 - ${char.nameEn}`;
-      document.getElementById('dossier-photo-date').textContent = `RECORDED: ${char.recordedDate || '2026.12.16'}`;
+      document.getElementById('dossier-photo-date').textContent = `RECORDED: ${char.recordedDate || '2026.12.14'}`;
       document.getElementById('dossier-barcode').innerHTML = generateBarcodeSVG(char.id + char.recordedDate, 100, 24);
       document.getElementById('dossier-memo-text').textContent = char.memo || '特記事項なし。';
 
@@ -1261,19 +1309,9 @@
       document.getElementById('spec-height').textContent = char.height || '-';
       document.getElementById('spec-species').textContent = char.species || '-';
       document.getElementById('spec-personality').textContent = char.personality || '-';
-      document.getElementById('spec-likes').textContent = char.likes || '未登録';
-      document.getElementById('spec-dislikes').textContent = char.dislikes || '未登録';
-      document.getElementById('spec-summary').textContent = char.summary || '-';
-
-      const summaryNoteWrapper = document.getElementById('spec-summary-note-wrapper');
-      const summaryNoteEl = document.getElementById('spec-summary-note');
-      if (char.summaryNote) {
-        summaryNoteEl.textContent = char.summaryNote;
-        summaryNoteWrapper.classList.remove('hidden');
-      } else {
-        summaryNoteEl.textContent = '';
-        summaryNoteWrapper.classList.add('hidden');
-      }
+      document.getElementById('spec-likes').innerHTML = renderBlueBulletList(char.likes);
+      document.getElementById('spec-dislikes').innerHTML = renderBlueBulletList(char.dislikes);
+      document.getElementById('spec-summary').innerHTML = renderSummaryBoxes(char.summary);
 
       // ④ ADDITIONAL RECORD
       renderAdditionalRecords(char);
