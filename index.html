@@ -658,7 +658,7 @@
           <div>
             <label class="font-mono text-[10px] text-lab-charcoal block mb-1">SUB IMAGE (.webp / URL)</label>
             <input type="file" id="edit-sub-image-file" accept="image/*,.webp" class="w-full mb-1.5 text-[11px] font-mono">
-            <input type="text" id="edit-sub-image-url" placeholder="No.001.webp または https://..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono">
+            <input type="text" id="edit-sub-image-url" placeholder="No.001 2.webp または https://..." class="w-full px-3 py-2 bg-lab-bg border border-lab-border font-mono">
           </div>
         </div>
 
@@ -726,7 +726,7 @@
         recordedDate: '2026.12.14',
         visualTheme: 'glass-prism',
         imageUrl: 'No.001.webp',
-        subImageUrl: '',
+        subImageUrl: 'No.001 2.webp',
         memo: '愛された記録なし。\n能力との適合性S',
         tags: ['観察課・第一記録室', '適合性S', '管理対象A', '代理'],
         summary: '記録保管庫の地下書庫に勤務する記録官。\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を\n"視覚化"する能力を持つ。\n\n他人のことはよく覚えているのに自分のことはよく忘れる\n\n昔は黒髪だったがストレスにより白髪になった\n\n幼少期の記録がほとんど存在しない',
@@ -750,7 +750,7 @@
                 code: '01 // APPEARANCE / 外見',
                 tag: 'PORTRAIT PROMPT',
                 isPrompt: true,
-                value: '1girl, 20yo, solo, fair skin, medium breasts,\nwhite hair, medium hair, wolf cut, messy hair, bedhead, high half-up, loose hair, flipped hair ends, asymmetrical bangs, hair over left eye,\ngrey eyes, tareme, drooping eyes, long eyelashes, white eyelashes'
+                value: '1girl, child, 8yo, solo, fair skin,\n(black hair transitioning to white hair:1.2), gradient hair, messy hair, asymmetrical bangs, (hair over right eye:1.2),\ngrey eyes, tareme, drooping eyes, long eyelashes, teary eyes, confused expression, slightly parted lips,\n(from below:1.2), low angle, looking up,\nsimple worn-out white dress, wrapped in a large black coat,\nfloating glowing particles, shattering glass fragments, fading memory fragments, blinding white light from above, dark misty background, ethereal atmosphere'
               },
               {
                 code: '02 // CLOTHING / 服装',
@@ -1284,7 +1284,7 @@
 
       const subVisualEl = document.getElementById('dossier-sub-visual');
       subVisualEl.innerHTML = char.subImageUrl
-        ? `<img src="${char.subImageUrl}" alt="Detail" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>`
+        ? `<img src="${char.subImageUrl}" alt="Detail" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>`
         : generateVisualPlaceholderSVG(char, true);
 
       document.getElementById('dossier-photo-caption').textContent = `FIG.01 - ${char.nameEn}`;
