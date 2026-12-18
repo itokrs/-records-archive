@@ -246,7 +246,7 @@
                 MEMORY STORAGE
               </span>
               <span class="hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 border border-lab-border text-lab-muted">
-                ver.2.5
+                ver.2.6
               </span>
             </div>
             <p class="font-serifJp text-[11px] sm:text-xs tracking-[0.32em] text-lab-charcoal">
@@ -265,7 +265,7 @@
             <span>ARCHIVE STATUS: <strong class="font-medium text-lab-ink">ONLINE</strong></span>
           </div>
           <div>
-            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">01</strong></span>
+            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">02</strong></span>
           </div>
         </div>
 
@@ -337,7 +337,7 @@
       <!-- 施設案内メタテキスト -->
       <div class="pt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-lab-muted">
         <p>※ 各ファイルカードを選択すると、該当被験体の個人電子カルテおよび付随資料（見開き閲覧モード）が開きます。</p>
-        <p id="showing-count-label">DISPLAYING: 1 / 1 RECORDS</p>
+        <p id="showing-count-label">DISPLAYING: 2 / 2 RECORDS</p>
       </div>
     </section>
 
@@ -746,7 +746,7 @@
             key: 'APPEARANCE',
             label: 'APPEARANCE / 外見・プロンプト資料',
             subCards: [
-                           {
+              {
                 code: '01 // APPEARANCE / 外見',
                 tag: 'PORTRAIT PROMPT',
                 isPrompt: true,
@@ -831,8 +831,18 @@
                 value: '《残響知覚》\n遺失物や古い手記に触れることで持ち主が最後に抱いていた情景の断片を\n視覚化する能力。'
               },
               {
-                code: '02 // DISADVANTAGES / デメリット',
-                value: '能力を使いすぎると視界が白く霞んだり、自分の今の感情と他人の記憶が\n混ざってぼんやりしてしまうため休息が欠かせない'
+                code: '02 // DETAIL / 詳細',
+                value: '持ち主が目にした情景だけでなく\nその瞬間に抱いていた感情や周囲の音、空気感なども断片的に知覚できる。\n同じ人物に由来する複数の物品から記憶を読み取ることで\n断片を繋ぎ合わせ、過去の出来事をより鮮明に辿ることも可能。'
+              },
+              {
+                code: '03 // DISADVANTAGES / デメリット',
+                bulletItems: [
+                  '知覚した記憶や感情が、自身のものと混同することがある。',
+                  '長時間の使用により、視界に白い靄がかかる。',
+                  '他人の感情に引きずられ、一時的に精神が不安定になることがある。',
+                  '知覚できるのは持ち主の主観的な記憶であり必ずしも客観的な事実とは限らない。',
+                  '記憶に存在しない情報や、本人も知らない事実は読み取れない'
+                ]
               }
             ]
           },
@@ -851,6 +861,170 @@
               {
                 code: '03 // THE CURRENT / 現在',
                 value: '保護された後、凪は記録保管庫で生活するようになる。\nやがて記録の整理や管理に携わるようになり\n現在は主席記録官の補佐として勤務している。\n\n記録保管庫が存在する目的は\n忘れ去られた人々や出来事を後世に残すこと。\nそして、世界から消失した存在を収集・保管することにある。\n\n凪がここで働き続けている理由に、特別な使命感や恩義はない。\nただ、ほかに行く場所がないから。それだけだった。\n\n自身の過去については、記憶を失った事実こそ理解しているものの\n取り戻したいという欲求はほとんどない。\n\n他人の記録を丁寧に扱い、失われた記憶の断片を追い続ける彼女自身には\nもう辿るべき過去が残されていない。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'No.002',
+        status: 'ACTIVE',
+        affiliation: '観察課',
+        role: 'OC/記録官',
+        nameJp: '朝比奈 陽向',
+        nameEn: 'HINATA ASAHINA',
+        catchphrase: '「忘却の街の結末を、俺だけは全部覚えている。」',
+        age: '23歳',
+        gender: '男性',
+        height: '178cm',
+        species: '人間(能力者)',
+        birthday: '4月15日',
+        bloodType: 'O型',
+        firstPerson: '俺',
+        secondPerson: '君 あなた 苗字＋さん 呼び捨て',
+        personality: '明るく人懐っこい世話焼きで感情表現が豊か。\n短気な一面もあるが根は素直で面倒見がいい。',
+        likes: 'カフェオレ\n動物\n褒められること\n人と話すこと\n甘いパン\n散歩\n映画鑑賞',
+        dislikes: '苦い野菜\n辛いもの\n早起き\n静かすぎる空間\n陰口\n曖昧な指示',
+        recordedDate: '2026.12.18',
+        visualTheme: 'astrolabe',
+        imageUrl: 'No.002.webp',
+        subImageUrl: 'No.002 2.webp',
+        memo: '凪の過去を忘れられない',
+        tags: ['観察課・第一記録室', '適合性A', '被検体A', 'OC'],
+        summary: '記録保管庫の地下書庫に勤務する記録官。\n世界から忘れ去られた人物や記録上から消失した存在を\n"認識し続ける"能力を持つ\n\n記録保管庫の創設者に保護され幼少期から施設で生活していた被検体A\n\n忘却の街の結末を最後まで見た勇逸の同行者\n\n街や過去について他者に説明しようとすると原因不明の頭痛が生じる',
+        additionalRecords: [
+          {
+            key: 'SUBJECT_FILE',
+            label: 'SUBJECT FILE / 対象個体ファイル',
+            subCards: [
+              { code: '01 // BIRTHDAY / 誕生日', value: '4月15日' },
+              { code: '02 // BLOOD TYPE / 血液型', value: 'O型' },
+              { code: '03 // POST / 役職', value: '記録官' },
+              { code: '04 // FIRST PERSON / 一人称', value: '俺' },
+              { code: '05 // SECOND PERSON / 二人称', value: '君 あなた 苗字＋さん 呼び捨て' }
+            ]
+          },
+          {
+            key: 'APPEARANCE',
+            label: 'APPEARANCE / 外見・プロンプト資料',
+            subCards: [
+              {
+                code: '01 // APPEARANCE / 外見',
+                tag: 'PORTRAIT PROMPT',
+                isPrompt: true,
+                value: '1boy, 23yo, solo, fair skin, lean muscular, toned body,\nbrown hair, short hair, messy short hair, fluffy hair, short nape, low ponytail, tiny ponytail, parted bangs, center part, wispy bangs, hair strands between eyes,\narc-shaped closed eyes, curved closed eyes, smiling closed eyes, happy eyes, :3, cat mouth, gentle smile, warm expression'
+              },
+              {
+                code: '02 // CLOTHING / 服装',
+                tag: 'ATTIRE PROMPT',
+                isPrompt: true,
+                value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, white collared shirt, unbuttoned top button, loose black necktie, no pocket on shirt,\ntucked in, black slacks, black belt, silver buckle,\nblack crew socks, simple black socks,\nblack dress shoes, shiny leather shoes'
+              }
+            ]
+          },
+          {
+            key: 'PERSONALITY',
+            label: 'PERSONALITY / 人格・感情表現',
+            subCards: [
+              {
+                                code: '01 // PERSONALITY / 性格',
+                value: '天真爛漫/世話焼き/短期/二面性\n感情豊かで、明るく人懐っこい性格。\n表情や声色の変化が分かりやすく、嬉しいときは素直に喜び\n納得できないことがあればすぐに顔や言葉に出てしまう。\n裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる\n発言で周囲を驚かせることもある。\n基本的には面倒見がよく、困っている人を見かけると\n放っておけない世話焼きな一面を持つ。\n相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや\n納得のいかないことにはつい反応してしまう。\n普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え\n静かで冷ややかな態度に変わる。\nその落差は普段の陽気な姿からは想像しにくく\n周囲を驚かせることも少なくない。'
+
+              },
+              { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
+              {
+                code: '03 // EMOTIONAL EXPRESSION / 感情表現',
+                subItems: [
+                  { label: 'USEALLY / 通常', value: '人懐っこい笑顔。明るく親しみやすい口調' },
+                  { label: 'JOY / 喜び', value: '満面の笑み。弾んだ声で素直に喜ぶ' },
+                  { label: 'ANGER / 怒り', value: '眉を寄せた不満顔。少し早口で不満を口にする。' },
+                  { label: 'RAGE / 激怒', value: '表情が消えた真顔。低く静かな声で話す。' },
+                  { label: 'FATIGUE / 疲労', value: '力の抜けた笑顔。気怠げで覇気のない口調。' },
+                  { label: 'AGITATION / 動揺', value: '目を見開いた困惑顔。言葉に詰まり、視線が泳ぐ。' },
+                  { label: 'DISBELIEF / 呆れ', value: '眉を下げた苦笑い。深いため息をつく。' },
+                  { label: 'SHYNESS / 照れ', value: '頬を赤らめたはにかみ顔。ごまかすように笑う。' }
+                ]
+              },
+              {
+                code: '04 // WEAKNESS / 弱点',
+                bulletItems: [
+                  '隠し事',
+                  '褒められると調子が狂う',
+                  '静かすぎると落ち着かない',
+                  '頼られると断れない',
+                  '１人で抱え込む癖がある'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'PRIVATE_LIFE',
+            label: 'PRIVATE LIFE / 私生活',
+            subCards: [
+              {
+                code: '01 // BACKGROUND / 出身',
+                value: '幼少期以前の記録はほとんど残されておらず\nある時期を境に記録保管庫の保護下に入った。\n現在は施設の職員として勤務している。'
+              },
+              {
+                code: '02 // SPECIAL SKILL / 特技',
+                bulletItems: [
+                  '人の顔と名前を覚えること',
+                  '気配り',
+                  '料理',
+                  '聞き役'
+                ]
+              },
+              {
+                code: '03 // DAILY ROUTINE / 日課',
+                bulletItems: [
+                  '施設内の散歩',
+                  '出勤前にコーヒーを買う',
+                  '同僚への挨拶',
+                  '担当資料の整理と確認',
+                  'その日あった出来事を振り返る'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'ABILITY',
+            label: 'ABILITY / 特殊能力',
+            subCards: [
+              {
+                code: '01 // ABILITY / 能力',
+                value: '《存在認識》\n世界から忘れられた人物や記録上から消失した存在を認識し続ける能力。'
+              },
+              {
+                code: '02 // DETAIL / 詳細',
+                value: '他者の記憶や記録から完全に失われた存在であっても\nその存在を認識し続けることができる。\n忘却の街で起きた現象や、街に暮らしていた人々についても鮮明に\n覚えており、他者が認識できなくなった存在を唯一認識できる場合がある。'
+              },
+              {
+                code: '03 // DISADVANTAGES / デメリット',
+                bulletItems: [
+                  '存在を認識できてもその詳細や事情まですべて把握できるわけではない',
+                  '消失した記録や他者の記憶を元に戻すことはできない。',
+                  '他者に説明しようとすると、原因不明の頭痛が生じる。',
+                  '忘れ去られた存在を認識し続けることで、精神的な負担が蓄積する。',
+                  '一度認識した存在を、自分の意思で忘れることが難しい'
+                ]
+              }
+            ]
+          },
+          {
+            key: 'HISTORY',
+            label: 'HISTORY / 過去・経歴',
+            subCards: [
+              {
+                code: '01 // PROTECTED ENTITY / 保護対象',
+                value: '幼少期以前の記録はほとんど残されておらず\nある時期を境に記録保管庫の保護下に入った。\n\n以降は施設内で生活し、被検体Aとして管理されていた。\n\n本人も保護される以前のことについては、ほとんど語らない。'
+              },
+              {
+                code: '02 // THE CITY OF OBLIVION / 忘却の街',
+                value: 'ある日、記録保管庫の創設者とともに忘却の街を訪れる。\n\nそこは人々が穏やかに暮らす、ごく普通の美しい街だった。\n\nしかし、突如として住人たちの様子に異変が生じ\n街そのものが世界から忘れ去られていく。\n\n陽向はその一連の出来事を目の当たりにしながらも\n街の存在や住人たちの記憶を失わなかった。\n\n彼だけが、忘却された街のすべてを覚えていた。'
+              },
+              {
+                code: '03 // THE CURRENT / 現在',
+                value: 'その後、記録保管庫にて正式に職員として勤務するようになる。\n\n現在は観察課・第一記録室に所属する記録官として\n日々の記録業務に携わっている。\n\n忘却の街で起きた出来事や、そこに暮らしていた人々について\n今も鮮明に覚えている。\n\nしかし、それらを他者に説明しようとすると、原因不明の頭痛に襲われる。\n\n特に、同じ街で過去を失った汐見凪については\n本人が覚えていない過去まで知っている。'
               }
             ]
           }
@@ -1673,3 +1847,4 @@
   </script>
 </body>
 </html>
+S
