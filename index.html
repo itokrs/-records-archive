@@ -269,11 +269,6 @@
           </div>
         </div>
 
-        <!-- 新規エントリー追加ボタン -->
-        <button onclick="openEditorModal('create')" class="flex items-center gap-1.5 px-3 py-2 text-xs font-mono border border-lab-cobalt text-lab-cobalt hover:bg-lab-cobalt hover:text-white transition-colors rounded-sm">
-          <span>+ NEW ENTRY</span>
-        </button>
-
         <!-- 起動画面リプレイボタン -->
         <button onclick="replayLoading()" title="起動画面を再再生" class="p-2 text-lab-charcoal hover:text-lab-cobalt border border-lab-border hover:border-lab-cobalt bg-lab-bg transition-colors rounded-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -369,9 +364,6 @@
 
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono text-xs">
         <span id="dossier-top-id" class="text-lab-cobalt font-medium">FILE No.001</span>
-        <button onclick="openEditorModal('edit')" class="px-2.5 py-1 border border-lab-border hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors text-[11px]">
-          ✎ EDIT RECORD
-        </button>
         <span class="text-lab-border hidden sm:inline">|</span>
         <div class="flex items-center gap-1">
           <button onclick="navigateDossier(-1)" class="px-2.5 py-1 border border-lab-border hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors" title="前のファイル">
@@ -568,7 +560,7 @@
   </section>
 
   <!-- =====================================================================
-       MODAL：新規登録・既存レコード編集モーダル
+       MODAL：新規登録・既存レコード編集モーダル（公開版では非表示維持）
   ====================================================================== -->
   <div id="editor-modal" class="fixed inset-0 z-50 bg-lab-ink/40 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white border border-lab-borderDark max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-xl">
@@ -927,9 +919,8 @@
             label: 'PERSONALITY / 人格・感情表現',
             subCards: [
               {
-                                code: '01 // PERSONALITY / 性格',
+                code: '01 // PERSONALITY / 性格',
                 value: '天真爛漫/世話焼き/短気/二面性\n感情豊かで、明るく人懐っこい性格。\n表情や声色の変化が分かりやすく、嬉しいときは素直に喜び\n納得できないことがあればすぐに顔や言葉に出てしまう。\n裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる\n発言で周囲を驚かせることもある。\n基本的には面倒見がよく、困っている人を見かけると\n放っておけない世話焼きな一面を持つ。\n相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや\n納得のいかないことにはつい反応してしまう。\n普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え\n静かで冷ややかな態度に変わる。\nその落差は普段の陽気な姿からは想像しにくく\n周囲を驚かせることも少なくない。'
-
               },
               { code: '02 // RELATIONSHIP / 人間関係', value: '未登録' },
               {
