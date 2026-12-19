@@ -527,7 +527,7 @@
         visualTheme: 'glass-prism',
         imageUrl: 'No.001.webp',
         subImageUrl: 'No.001 2.webp',
-        memo: 'NGなし代理ちゃんです♪\nご自由に攫ってくださいっ!!',
+        memo: '愛された記憶がない。\n適合性S、使い道があるようだ',
         tags: ['観察課', '適合性S', 'A区分', '代理'],
         summary: '記憶保管庫の地下書庫に勤務する記録官。遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を"視覚化"する能力を持つ。\n\n他人のことはよく覚えているのに自分のことはよく忘れる。\n\n昔は黒髪だったが、ストレスにより白髪になった。\n\n幼少期の記録がほとんど存在しない。',
         additionalRecords: [
@@ -713,7 +713,7 @@
         visualTheme: 'astrolabe',
         imageUrl: 'No.002.webp',
         subImageUrl: 'No.002 2.webp',
-        memo: '糸目っていいっすよね\nこやつも攫いやがれください',
+        memo: '凪の過去を忘れられない',
         tags: ['観察課', '適合性A', 'A区分', 'OC'],
         summary: '記憶保管庫の地下書庫に勤務する記録官。世界から忘れ去られた人物や、記録上から消失した存在を"認識し続ける"能力を持つ。\n\n街や過去について他者に説明しようとすると、原因不明の頭痛が生じる。',
         additionalRecords: [
@@ -899,9 +899,9 @@
         visualTheme: 'core-sphere',
         imageUrl: 'No.003.webp',
         subImageUrl: 'No.003 2.webp',
-        memo: '見た目は子供！中身はおやじ！！\nその名は名探偵▓▓▓！',
+        memo: '見た目は子供！中身はおやじ！！\nその▓▓▓探偵',
         tags: ['全区分', '適合性S＋', '主席記録官', '創設者', 'OC'],
-        summary: '記憶保管庫の創設者であり、現主席記録官。\n施設の設立から運営まで担い、記録の管理や職員の監督に加え、独自の能力を想像し、他者へ付与する権限をもつ唯一の人物。\n\n能力を得る対価として肉体年齢を差し出しており、現在の身体は少年相当。\n\n本人はこの外見を特に気にしていない。むしろ面白がっている。',
+        summary: '記憶保管庫の創設者であり、現主席記録官。\n施設の設立から運営まで担い、記録の管理や職員の監督に加え、独自の能力を創出し、他者へ付与する権限をもつ唯一の人物。\n\n能力を得る対価として肉体年齢を差し出しており、現在の身体は少年相当。\n\n本人はこの外見を特に気にしていない。むしろ面白がっている。',
         additionalRecords: [
           {
             key: 'SUBJECT_FILE',
@@ -1073,7 +1073,7 @@
         gender: '男性',
         height: '135cm',
         species: '不明',
-        birthday: '4月15日(この施設に来た日)',
+        birthday: '不明（保護記録：12月19日）',
         bloodType: '不明',
         firstPerson: 'ぼく',
         secondPerson: 'きみ',
@@ -1084,7 +1084,7 @@
         visualTheme: 'glass-prism',
         imageUrl: 'No.004.webp',
         subImageUrl: 'No.004 2.webp',
-        memo: '人外っていいよねって話\nこの子もお攫いくださいまし',
+        memo: '感情表現が乏しい\n人ではない',
         tags: ['被検体', '観察対象', '能力値未知'],
         summary: '忘却の街の水中区域にて発見された、既存の生物分類に該当しない未確認存在。\n\n身体構造や生態について不可解な点が多い。\n\n外見は少年に類似しているが人間であることを示す確証は得られていない。',
         additionalRecords: [
@@ -1092,7 +1092,7 @@
             key: 'SUBJECT_FILE',
             label: 'SUBJECT FILE / 対象個体ファイル',
             subCards: [
-              { code: '01 // BIRTHDAY / 誕生日', value: '4月15日(この施設に来た日)' },
+              { code: '01 // BIRTHDAY / 誕生日', value: '不明（保護記録：12月19日）' },
               { code: '02 // BLOOD TYPE / 血液型', value: '不明' },
               { code: '03 // POST / 役職', value: '被検体 観察対象 人体調査' },
               { code: '04 // FIRST PERSON / 一人称', value: 'ぼく' },
@@ -1365,7 +1365,7 @@
       const dossierBar = document.getElementById('dossier-quick-bar');
 
       const buildBtn = (char, index, isDossier) => {
-        const label = char.shortName || char.id;
+        const label = char.id;
         const activeStyle = isDossier && index === currentDossierIndex
           ? 'border-lab-cobalt bg-lab-cobalt text-white'
           : 'border-lab-border bg-lab-bg text-lab-ink hover:border-lab-cobalt hover:text-lab-cobalt';
@@ -1373,7 +1373,7 @@
           <button
             type="button"
             onclick="openDossier(${index})"
-            class="px-2.5 py-1.5 border ${activeStyle} font-sansJp text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-colors truncate"
+            class="px-2.5 py-1.5 border ${activeStyle} font-mono text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-colors truncate"
           >
             <span class="w-1.5 h-1.5 rounded-full shrink-0 ${getStatusDotClass(char.status)}"></span>
             <span class="truncate">${label}</span>
