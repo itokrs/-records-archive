@@ -697,7 +697,7 @@
         role: 'OC/記録官',
         nameJp: '朝比奈 陽向',
         nameEn: 'HINATA ASAHINA',
-        catchphrase: '「俺は覚えてます。だから、なかったことになんてさせません。」',
+        catchphrase: '「僕は覚えてます。だから、なかったことになんてさせません。」',
         age: '23歳',
         gender: '男性',
         height: '178cm',
@@ -1156,7 +1156,7 @@
                 bulletItems: [
                   '強い光',
                   '乾燥した環境',
-                  '長時間水から離れること',
+                  '長時間自ら離れること',
                   '大きな音',
                   '激しい運動が苦手',
                   '能力が無意識に発動する'
@@ -1636,9 +1636,15 @@
            </div>`
         : `<span class="font-mono text-[9px] text-lab-muted tracking-wider shrink-0">DOC_REF</span>`;
 
+      const isRelationshipCard = card.sectionKey === 'PERSONALITY' && /RELATIONSHIP/i.test(card.title || '');
+      const isPersonalityCard = card.sectionKey === 'PERSONALITY' && /PERSONALITY/i.test(card.title || '');
+      const scrollBoxClass = (isRelationshipCard || isPersonalityCard)
+        ? 'max-h-[340px] overflow-y-auto pr-2'
+        : '';
+
       let bodyHtml = '';
       if (card.subItems && card.subItems.length > 0) {
-        bodyHtml = `<div class="space-y-3 text-xs text-lab-charcoal">${card.subItems.map(item => `
+        bodyHtml = `<div class="space-y-3 text-xs text-lab-charcoal ${scrollBoxClass}">${card.subItems.map(item => `
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-3 py-2 border-b border-lab-border/50 last:border-b-0">
             <span class="font-mono text-[11px] font-medium text-lab-cobalt shrink-0">${item.label}</span>
             <span class="font-sansJp text-xs leading-relaxed text-lab-charcoal sm:text-right whitespace-pre-line">${item.value}</span>
@@ -1649,7 +1655,7 @@
       } else if (card.isPrompt) {
         bodyHtml = `<p class="font-mono text-xs leading-relaxed text-lab-charcoal select-all break-words whitespace-pre-line">${card.value}</p>`;
       } else {
-        bodyHtml = `<p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line">${card.value}</p>`;
+        bodyHtml = `<p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line ${scrollBoxClass}">${card.value}</p>`;
       }
 
       return `
