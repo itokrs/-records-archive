@@ -146,6 +146,29 @@
         background-image: linear-gradient(to right, rgba(17, 19, 24, 0.045) 0%, rgba(17, 19, 24, 0.01) 4%, transparent 12%);
       }
     }
+
+    /* Novel / Story Playback Modal */
+    .vn-portrait {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease, opacity 0.28s ease;
+    }
+    .vn-portrait-active {
+      transform: translateY(-6px) scale(1.03);
+      filter: brightness(1.02) contrast(1.02);
+      opacity: 1;
+      z-index: 10;
+    }
+    .vn-portrait-dim {
+      transform: translateY(2px) scale(0.97);
+      filter: brightness(0.62) saturate(0.75);
+      opacity: 0.78;
+      z-index: 5;
+    }
+    .vn-name-plate {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+    }
+    .vn-textbox {
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-lab-cobalt selection:text-white">
@@ -489,6 +512,103 @@
     </div>
   </section>
 
+  <!-- ⑤ STORY / RELATIONSHIP PLAYBACK MODAL -->
+  <div id="story-modal" class="hidden fixed inset-0 z-50 bg-[#0F131A]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+    <div class="w-full max-w-3xl bg-[#F4F6F9] border border-lab-borderDark shadow-2xl overflow-hidden flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-white border-b border-lab-border font-mono text-[10px] sm:text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 bg-lab-cobalt shrink-0"></span>
+          <span id="story-header-label" class="text-lab-cobalt font-medium truncate">RECORD PLAYBACK // No.001 × No.002</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="story-sfx-btn" type="button" onclick="toggleStorySfx()" class="px-2.5 py-1 border border-lab-cobalt bg-lab-cobaltTint text-lab-cobalt hover:bg-lab-cobalt hover:text-white transition-colors">
+            SFX: ON
+          </button>
+          <button type="button" onclick="toggleStoryLog()" class="px-2.5 py-1 border border-lab-border bg-lab-bg hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors">
+            LOG
+          </button>
+          <button type="button" onclick="skipStoryToEnd()" class="px-2.5 py-1 border border-lab-border bg-lab-bg hover:border-lab-cobalt text-lab-charcoal hover:text-lab-cobalt transition-colors">
+            SKIP ⏭
+          </button>
+          <button type="button" onclick="closeStoryModal()" class="px-2.5 py-1 border border-lab-borderDark bg-white hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt transition-colors">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage: Two side-by-side bust portraits overlapping the top edge of a single dialogue frame -->
+      <div
+        onclick="advanceStoryLine()"
+        class="relative w-full overflow-hidden cursor-pointer select-none bg-white px-4 sm:px-10 pt-5 pb-6 sm:pb-8"
+        style="background-image: linear-gradient(to right, rgba(184,194,209,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(184,194,209,0.22) 1px, transparent 1px); background-size: 32px 32px;"
+      >
+        <!-- Subtle Archive HUD -->
+        <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-lab-muted mb-2 relative z-20">
+          <span class="px-2 py-0.5 bg-white/90 border border-lab-border text-lab-charcoal">MEMORY_SYNC // CONVERSATION</span>
+          <span id="story-progress-text" class="px-2 py-0.5 bg-white/90 border border-lab-border text-lab-cobalt">01 / 03</span>
+        </div>
+
+        <div class="max-w-xl mx-auto relative pt-1">
+          <!-- Portraits Row (overlapping directly onto the dialogue frame, no nameplates) -->
+          <div class="grid grid-cols-2 gap-3 sm:gap-6 items-end px-2 sm:px-4 relative z-20 -mb-10 sm:-mb-12 pointer-events-none">
+            <!-- Left Portrait -->
+            <div id="story-left-wrap" class="vn-portrait flex flex-col items-center justify-end">
+              <div class="w-full h-[175px] sm:h-[225px] flex items-end justify-center overflow-visible">
+                <img id="story-left-img" src="" alt="" class="max-w-full max-h-full w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(17,19,24,0.14)]">
+              </div>
+            </div>
+
+            <!-- Right Portrait -->
+            <div id="story-right-wrap" class="vn-portrait flex flex-col items-center justify-end">
+              <div class="w-full h-[175px] sm:h-[225px] flex items-end justify-center overflow-visible">
+                <img id="story-right-img" src="" alt="" class="max-w-full max-h-full w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(17,19,24,0.14)]">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialogue Frame (solid white, NOT transparent) -->
+          <div id="story-dialogue-box" class="relative z-30 border-[1.5px] border-lab-ink shadow-[0_10px_28px_-10px_rgba(17,19,24,0.18)] px-4 sm:px-6 pt-11 sm:pt-13 pb-4 sm:pb-5 min-h-[156px] sm:min-h-[180px] flex flex-col justify-between" style="background:#ffffff;background-color:#ffffff;opacity:1;mix-blend-mode:normal;">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 text-white font-mono text-[10px] sm:text-[11px] tracking-wider" style="background:#1D4ED8;background-color:#1D4ED8;opacity:1;">
+                <span id="story-speaker-name" class="font-serifJp font-medium">汐見 凪</span>
+                <span id="story-speaker-id" class="opacity-85">No.001</span>
+              </div>
+              <span class="font-mono text-[9px] sm:text-[10px] text-lab-muted">
+                TAP TO ADVANCE
+              </span>
+            </div>
+
+            <div class="flex items-end justify-between gap-3 flex-1">
+              <p id="story-dialogue-text" class="font-serifJp text-xs sm:text-sm leading-relaxed text-lab-ink whitespace-pre-line flex-1 self-center"></p>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); advanceStoryLine();"
+                aria-label="次のセリフへ進む"
+                class="shrink-0 w-8 h-8 flex items-center justify-center text-lab-ink hover:text-lab-cobalt hover:bg-lab-cobaltTint rounded-sm transition-colors"
+              >
+                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current">
+                  <polygon points="6,4 20,12 6,20" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backlog Drawer -->
+        <div id="story-log-panel" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-30 bg-white/95 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-lab-border">
+            <span class="font-mono text-xs text-lab-cobalt tracking-widest">CONVERSATION LOG // 履歴</span>
+            <button type="button" onclick="toggleStoryLog()" class="px-2.5 py-1 border border-lab-border text-[11px] font-mono text-lab-charcoal hover:border-lab-cobalt">
+              BACK TO SCENE
+            </button>
+          </div>
+          <div id="story-log-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="mt-16 border-t border-lab-border bg-white/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[10px] text-lab-muted">
       <div class="flex items-center gap-3">
@@ -526,6 +646,7 @@
         recordedDate: '2026.12.14',
         visualTheme: 'glass-prism',
         imageUrl: 'No.001.webp',
+        storyImageUrl: 'No.001 3.webp',
         subImageUrl: 'No.001 2.webp',
         memo: 'NGなし代理ちゃん♪\n攫ってください！！',
         tags: ['観察課', '適合性S', 'A区分', '代理'],
@@ -570,18 +691,53 @@
               },
               {
                 code: '02 // RELATIONSHIP / 人間関係',
-                subItems: [
+                isRelationship: true,
+                conversations: [
                   {
-                    label: '▶ No.002',
-                    value: '「……陽向さん、ですか。ええ、とても分かりやすい方だと思いますよ。\nよく『ちゃんと寝てください』『ご飯食べましたか』と小言を言われるんですが、きっとご自身の方が色々抱え込んでいらっしゃいますよね。\n時々、私の知らない昔の私を見ているような……そんな、少しだけ困った顔をなさることがあるんです。\n本当は何か隠しているんでしょうけれど、まあ、言いたくないことは聞かないでおいてあげようかなって。\n慌てる時の反応が面白いですし、しばらくはこのまま、世話焼きな同僚さんでいてくださると助かります」'
+                    targetId: 'No.002',
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '世話焼きな人',
+                        lines: [
+                          { speaker: 'No.002', text: '「凪さん、また食事抜いたでしょう。」', leftImg: 'No.001 3_3.webp', rightImg: 'No.002 3_3.webp' },
+                          { speaker: 'No.001', text: '「あら、どうしてわかったんですか？」', leftImg: 'No.001 3_3.webp', rightImg: 'No.002 3_3.webp' },
+                          { speaker: 'No.002', text: '「どうしてって....顔を見ればわかりますよ。」', leftImg: 'No.001 3_3.webp', rightImg: 'No.002 4.webp' },
+                          { speaker: 'No.001', text: '「よく見ているんですね。」', leftImg: 'No.001 4.webp', rightImg: 'No.002 4.webp' },
+                          { speaker: 'No.002', text: '「誰のせいだと思ってるんですか.....。」', leftImg: 'No.001 4.webp', rightImg: 'No.002 5.webp' },
+                          { speaker: 'No.001', text: '「ふふ。いつもありがとうございます。」', leftImg: 'No.001 5.webp', rightImg: 'No.002 5.webp' }
+                        ]
+                      },
+                      {
+                        code: 'EP.02',
+                        title: '凪なりの気遣い',
+                        lines: [
+                          { speaker: 'No.001', text: '「陽向くん、今日はもう帰ったらどうですか？」', leftImg: 'No.001 6.jpg', rightImg: 'No.002 3_4.jpg' },
+                          { speaker: 'No.002', text: '「え？まだ仕事残ってますよ。」', leftImg: 'No.001 6.jpg', rightImg: 'No.002 6.jpg' },
+                          { speaker: 'No.001', text: '「頭痛がするのでしょう？」', leftImg: 'No.001 7.jpg', rightImg: 'No.002 6.jpg' },
+                          { speaker: 'No.002', text: '「……どうしてわかったんですか。」', leftImg: 'No.001 7.jpg', rightImg: 'No.002 7.jpg' },
+                          { speaker: 'No.001', text: '「いつもより瞬きが多いので。」', leftImg: 'No.001 8.jpg', rightImg: 'No.002 7.jpg' },
+                          { speaker: 'No.002', text: '「本当によく見てますね……。」', leftImg: 'No.001 8.jpg', rightImg: 'No.002 8.jpg' },
+                          { speaker: 'No.001', text: '「お互い様ですよ。」', leftImg: 'No.001 9.jpg', rightImg: 'No.002 8.jpg' }
+                        ]
+                      }
+                    ]
                   },
                   {
-                    label: '▶ No.003',
-                    value: '「創設者様、ですね。……あ、そういう仰々しい呼び方はお好きじゃないんでしたっけ。\n大災害のあと、あんなに小さな身体で施設まで作ってしまうんですから、本当に底の知れない方だと思います。\n笑顔の裏で何を考えているのか、私にもまだ全部は読めません。時々、試されているような気もしますね。\nでも、私を助けてくださった恩人だからといって、過度に畏まるつもりもないんです。\nそういう距離感を面白がっていらっしゃる節もありますし……まあ、ちょうどいい関係なんじゃないでしょうか」'
+                    targetId: 'No.003',
+                    lines: [
+                      { speaker: 'No.001', text: '「創設者様、ですね。……あ、そういう仰々しい呼び方はお好きじゃないんでしたっけ。」' },
+                      { speaker: 'No.003', text: '「そうそう、堅苦しいのは抜きでいこうよ。で、今日の地下書庫はどうだった？」' },
+                      { speaker: 'No.001', text: '「大災害のあとに施設まで作ってしまうんですから、本当に底の知れない方です。……試されているような気もしますね。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.004',
-                    value: '「ああ、あの子ですか。……不思議ですよね。他の職員の方には見向きもしないのに、気づくと私の袖のあたりにいるんです。\nどうしてか理由を聞いても、『分からない』としか言わないので、本人にも分からないんだと思います。\n名前も、過去も、自分が何者かも知らないところ……もしかしたら、私と少し似ているのかもしれませんね。\n静かにしていてくれますし、紅茶を淹れている間も邪魔にならないので、好きなようにさせています。\n追い払う理由も、特にありませんから」'
+                    targetId: 'No.004',
+                    lines: [
+                      { speaker: 'No.001', text: '「ああ、あの子ですか。……他の職員の方には見向きもしないのに、気づくと私の袖のあたりにいるんです。」' },
+                      { speaker: 'No.004', text: '「……なぎ。おちゃのにおい、すき。あめのひ、みたい。」' },
+                      { speaker: 'No.001', text: '「静かにしていてくれますし、紅茶を淹れている間も邪魔にならないので。追い払う理由も、特にありませんから。」' }
+                    ]
                   }
                 ]
               },
@@ -712,6 +868,7 @@
         recordedDate: '2026.12.18',
         visualTheme: 'astrolabe',
         imageUrl: 'No.002.webp',
+        storyImageUrl: 'No.002 3.webp',
         subImageUrl: 'No.002 2.webp',
         memo: '糸目って...いいっすよね\n攫いやがれください',
         tags: ['観察課', '適合性A', 'A区分', 'OC'],
@@ -756,18 +913,31 @@
               },
               {
                 code: '02 // RELATIONSHIP / 人間関係',
-                subItems: [
+                isRelationship: true,
+                conversations: [
                   {
-                    label: '▶ No.001',
-                    value: '「……あいつ、ほんと自分のこと放ったらかしなんすよね。飯食ったか聞いても紅茶しか飲んでねえし。能力もらってから、俺も昔のこと思い出しちまったんだけど……あいつが知らない頃の気配みたいなもんが、たまにふっと頭よぎるんですよ。言えないけどな、これ以上は。……まあ、放っとけないんすよ、結局」'
+                    targetId: 'No.001',
+                    lines: [
+                      { speaker: 'No.002', text: '「……あいつ、ほんと自分のこと放ったらかしなんすよね。飯食ったか聞いても紅茶しか飲んでねえし。」' },
+                      { speaker: 'No.001', text: '「お気遣いありがとうございます。でも、私はこれくらいがちょうどいいんですよ。」' },
+                      { speaker: 'No.002', text: '「だめだって。たまには甘いパンでも食え。……まあ、放っとけないんすよ、結局。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.003',
-                    value: '「最初は『被検体だなんだ』って、俺もちょっとビビってたんですけどね。気づいたら『お前、使えそうじゃん』って観察課に引きずり込まれてました。無茶振りも多いし、ガキみたいな顔して腹の底は読めねえけど……まあ、忘れてた記憶まで引っ張り出してきたのもあいつなんで、文句言いつつ付き合ってます」'
+                    targetId: 'No.003',
+                    lines: [
+                      { speaker: 'No.002', text: '「最初は『被検体だなんだ』って、俺もちょっとビビってたんですけどね。」' },
+                      { speaker: 'No.003', text: '「結果オーライでしょ？ 観察課の現場は君がいないと回らないよ。」' },
+                      { speaker: 'No.002', text: '「無茶振りも多いし腹の底は読めねえけど……まあ、文句言いつつ付き合ってます。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.004',
-                    value: '「あいつは……マジでどう接すればいいか分かんねえ。俺が声かけてもスルーなのに、凪の後ろだけはトコトコついてくんだよな。まあ、腹減ってたら飯くらい食わせるし、放っておくよりはマシかなって思ってます」'
+                    targetId: 'No.004',
+                    lines: [
+                      { speaker: 'No.002', text: '「あいつは……マジでどう接すればいいか分かんねえ。俺が声かけてもスルーなのに、凪の後ろだけはトコトコついてくんだよな。」' },
+                      { speaker: 'No.004', text: '「……あかるいひと。ごはん、ありがとう。」' },
+                      { speaker: 'No.002', text: '「お、おう。腹減ってたらまた声かけろよな！」' }
+                    ]
                   }
                 ]
               },
@@ -942,18 +1112,31 @@
               },
               {
                 code: '02 // RELATIONSHIP / 人間関係',
-                subItems: [
+                isRelationship: true,
+                conversations: [
                   {
-                    label: '▶ No.001',
-                    value: '「あの子は面白いよ。自分の過去なんて放り出して、他人の残響ばかり丁寧に拾ってる。……昔、廃墟で拾ったときはもっと薄っぺらかったのに、今は妙に落ち着いててさ。俺のことも神様扱いしないのが、逆に気に入ってるんだ」'
+                    targetId: 'No.001',
+                    lines: [
+                      { speaker: 'No.003', text: '「あの子は面白いよ。自分の過去なんて放り出して、他人の残響ばかり丁寧に拾ってる。」' },
+                      { speaker: 'No.001', text: '「……あ、そういう仰々しい評価は聞き流しておきますね。」' },
+                      { speaker: 'No.003', text: '「ほら、神様扱いしないのが逆に気に入ってるんだよね。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.002',
-                    value: '「最初に力を分けた相手。最初は『被検体』として並べるつもりだったんだけど、思い出した記憶ごと抱えて突っ走ってくれるからさ。観察課に引っ張り込んで正解だったよ。頭痛で倒れる前に、誰かが止めてやらないとね」'
+                    targetId: 'No.002',
+                    lines: [
+                      { speaker: 'No.003', text: '「最初に力を分けた相手。最初は『被検体』として並べるつもりだったんだけどね。」' },
+                      { speaker: 'No.002', text: '「無茶振りばっかりしやがって。頭痛で倒れる前に休ませろよ。」' },
+                      { speaker: 'No.003', text: '「はいはい、お茶菓子持ってきたから機嫌直して。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.004',
-                    value: '「忘却の街の底から上がってきた『空白』。俺の記録にも収まりきらないくせに、凪の後ろだけは律儀について回るんだから不思議だよね。……まあ、壊さない程度に眺めておくよ」'
+                    targetId: 'No.004',
+                    lines: [
+                      { speaker: 'No.003', text: '「忘却の街の底から上がってきた『空白』。記録にも収まりきらないんだよね。」' },
+                      { speaker: 'No.004', text: '「……きらきら、してる。おひるね、ありがとう。」' },
+                      { speaker: 'No.003', text: '「うんうん、壊さない程度に眺めておくよ。」' }
+                    ]
                   }
                 ]
               },
@@ -1127,18 +1310,31 @@
               },
               {
                 code: '02 // RELATIONSHIP / 人間関係',
-                subItems: [
+                isRelationship: true,
+                conversations: [
                   {
-                    label: '▶ No.001',
-                    value: '「……なぎ？ ……わからない。どうして、いつも、うしろにいるのか。\nでも、しずか。おちゃのにおい、すき。あめのひ、みたいだから。\n……となり、おちつく。」'
+                    targetId: 'No.001',
+                    lines: [
+                      { speaker: 'No.004', text: '「……なぎ？ ……わからない。どうして、いつも、うしろにいるのか。」' },
+                      { speaker: 'No.001', text: '「ふふ、気がついたらそこにいらっしゃいましたからね。お茶の香り、お好きですか？」' },
+                      { speaker: 'No.004', text: '「すき。あめのひ、みたいだから。……となり、おちつく。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.002',
-                    value: '「……あかるいひと。こえ、おおきい。\nごはん、よくくれる。……ぼく、おなかへらないのに。\nでも、すこし、あたたかい。……きらいじゃない。」'
+                    targetId: 'No.002',
+                    lines: [
+                      { speaker: 'No.004', text: '「……あかるいひと。こえ、おおきい。」' },
+                      { speaker: 'No.002', text: '「おっ、今日も水場から出てきたな。ほら、軽食だぞ。」' },
+                      { speaker: 'No.004', text: '「……ぼく、おなかへらないのに。でも、すこし、あたたかい。」' }
+                    ]
                   },
                   {
-                    label: '▶ No.003',
-                    value: '「……ずっと、みてくるひと。めが、きらきらしてる。\nたくさん、きかれる。むずかしいことば、おおい。……よくわからない。\nでも、おひるねのばしょ、つくってくれた。」'
+                    targetId: 'No.003',
+                    lines: [
+                      { speaker: 'No.004', text: '「……ずっと、みてくるひと。めが、きらきらしてる。」' },
+                      { speaker: 'No.003', text: '「だって君、すごく珍しいんだもん。お昼寝の場所は快適？」' },
+                      { speaker: 'No.004', text: '「……よくわからない。でも、おちつく。」' }
+                    ]
                   }
                 ]
               },
@@ -1244,6 +1440,291 @@
     let currentSearch = '';
     let currentDossierIndex = 0;
     let loadingInterval = null;
+
+    // Story Modal State
+    let activeStory = null;
+    let activeStoryLineIdx = 0;
+    // Story Typewriter SFX (Web Audio API "popopo")
+    let storySfxEnabled = true;
+    let storyAudioCtx = null;
+
+    function getStoryAudioCtx() {
+      if (!storySfxEnabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!storyAudioCtx) storyAudioCtx = new AudioCtx();
+      if (storyAudioCtx.state === 'suspended') {
+        storyAudioCtx.resume().catch(() => {});
+      }
+      return storyAudioCtx;
+    }
+
+    function toggleStorySfx() {
+      storySfxEnabled = !storySfxEnabled;
+      const btn = document.getElementById('story-sfx-btn');
+      if (btn) {
+        btn.textContent = storySfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+        btn.classList.toggle('bg-lab-cobaltTint', storySfxEnabled);
+        btn.classList.toggle('text-lab-cobalt', storySfxEnabled);
+        btn.classList.toggle('border-lab-cobalt', storySfxEnabled);
+        btn.classList.toggle('bg-lab-bg', !storySfxEnabled);
+        btn.classList.toggle('text-lab-muted', !storySfxEnabled);
+        btn.classList.toggle('border-lab-border', !storySfxEnabled);
+      }
+      if (storySfxEnabled) {
+        playPopopoBlip('No.001', 0);
+      }
+    }
+
+    function playPopopoBlip(speakerId, charIndex) {
+      const ctx = getStoryAudioCtx();
+      if (!ctx) return;
+
+      const basePitchMap = {
+        'No.001': 540,
+        'No.002': 390,
+        'No.003': 620,
+        'No.004': 710
+      };
+      const baseFreq = basePitchMap[speakerId] || 520;
+      const waveOffsets = [0, 38, -24, 52, -18];
+      const freq = baseFreq + waveOffsets[charIndex % waveOffsets.length] + (Math.random() * 24 - 12);
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq * 0.88, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.16, now + 0.025);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.94, now + 0.065);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.072);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.078);
+    }
+
+    let storyTypewriterTimer = null;
+    let storyIsTyping = false;
+    let storyFullText = '';
+
+    function getCharacterById(id) {
+      return CHARACTERS_DATA.find(c => c.id === id) || null;
+    }
+
+    function getConversationEpisodes(conv) {
+      if (!conv) return [];
+      if (Array.isArray(conv.episodes) && conv.episodes.length > 0) {
+        return conv.episodes;
+      }
+      return [{ code: 'EP.01', title: 'RECORD', lines: conv.lines || [] }];
+    }
+
+    function openRelationshipStory(ownerIndex, convIndex, epIndex = 0) {
+      const owner = CHARACTERS_DATA[ownerIndex];
+      if (!owner) return;
+      const relCard = (owner.additionalRecords || [])
+        .flatMap(r => r.subCards || [])
+        .find(sc => sc.isRelationship);
+      const conv = relCard && Array.isArray(relCard.conversations) ? relCard.conversations[convIndex] : null;
+      if (!conv) return;
+
+      const episodes = getConversationEpisodes(conv);
+      const safeEpIndex = Math.max(0, Math.min(epIndex, episodes.length - 1));
+      const ep = episodes[safeEpIndex];
+      const partner = getCharacterById(conv.targetId);
+
+      activeStory = {
+        owner,
+        partner,
+        ownerIndex,
+        convIndex,
+        episodes,
+        epIndex: safeEpIndex,
+        epCode: ep ? ep.code : 'EP.01',
+        lines: ep ? (ep.lines || []) : []
+      };
+      activeStoryLineIdx = 0;
+
+      document.getElementById('story-log-panel').classList.add('hidden');
+      document.getElementById('story-modal').classList.remove('hidden');
+      renderStoryFrame();
+    }
+
+    function switchStoryEpisode(epIndex) {
+      if (!activeStory) return;
+      openRelationshipStory(activeStory.ownerIndex, activeStory.convIndex, epIndex);
+    }
+
+    function renderStoryFrame() {
+      if (!activeStory) return;
+      const { owner, partner, lines } = activeStory;
+      const total = Math.max(lines.length, 1);
+      const line = lines[activeStoryLineIdx] || { speaker: owner.id, text: '記録データなし' };
+      const speakerChar = getCharacterById(line.speaker) || owner;
+
+      const epTag = activeStory.epCode ? ` [${activeStory.epCode}]` : '';
+      document.getElementById('story-header-label').textContent =
+        `RECORD PLAYBACK // ${owner.id} × ${partner ? partner.id : 'UNKNOWN'}${epTag}`;
+      document.getElementById('story-progress-text').textContent =
+        `${String(activeStoryLineIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+      const toWebpFallback = (url) => (url || '').replace(/\.(jpe?g|png)$/i, '.webp');
+
+      const leftImg = document.getElementById('story-left-img');
+      const baseLeftSrc = owner.storyImageUrl || owner.imageUrl || '';
+      const lineLeftSrc = line.leftImg || (line.speaker === owner.id ? line.portrait : '') || baseLeftSrc;
+      leftImg.onerror = () => {
+        if (leftImg.dataset.fallbackTried) return;
+        leftImg.dataset.fallbackTried = '1';
+        leftImg.src = toWebpFallback(baseLeftSrc);
+      };
+      delete leftImg.dataset.fallbackTried;
+      leftImg.src = toWebpFallback(lineLeftSrc);
+      leftImg.alt = owner.nameJp;
+
+      const rightImg = document.getElementById('story-right-img');
+      if (partner) {
+        const baseRightSrc = partner.storyImageUrl || partner.imageUrl || '';
+        const lineRightSrc = line.rightImg || (line.speaker === partner.id ? line.portrait : '') || baseRightSrc;
+        rightImg.onerror = () => {
+          if (rightImg.dataset.fallbackTried) return;
+          rightImg.dataset.fallbackTried = '1';
+          rightImg.src = toWebpFallback(baseRightSrc);
+        };
+        delete rightImg.dataset.fallbackTried;
+        rightImg.src = toWebpFallback(lineRightSrc);
+        rightImg.alt = partner.nameJp;
+      } else {
+        rightImg.src = '';
+        rightImg.alt = '';
+      }
+
+      const isLeftSpeaking = speakerChar.id === owner.id;
+      const leftWrap = document.getElementById('story-left-wrap');
+      const rightWrap = document.getElementById('story-right-wrap');
+
+      leftWrap.classList.toggle('vn-portrait-active', isLeftSpeaking);
+      leftWrap.classList.toggle('vn-portrait-dim', !isLeftSpeaking);
+      rightWrap.classList.toggle('vn-portrait-active', !isLeftSpeaking);
+      rightWrap.classList.toggle('vn-portrait-dim', isLeftSpeaking);
+
+      const backdropImg = document.getElementById('story-backdrop-img');
+      if (backdropImg) {
+        backdropImg.src = speakerChar.storyImageUrl || speakerChar.imageUrl || owner.storyImageUrl || owner.imageUrl || '';
+        backdropImg.alt = speakerChar.nameJp;
+      }
+
+      document.getElementById('story-speaker-name').textContent = speakerChar.nameJp;
+      document.getElementById('story-speaker-id').textContent = speakerChar.id;
+      startStoryTypewriter(line.text || '');
+    }
+
+    function clearStoryTypewriter() {
+      if (storyTypewriterTimer) {
+        clearInterval(storyTypewriterTimer);
+        storyTypewriterTimer = null;
+      }
+      storyIsTyping = false;
+    }
+
+    function startStoryTypewriter(text) {
+      clearStoryTypewriter();
+      const el = document.getElementById('story-dialogue-text');
+      const chars = Array.from(text);
+      storyFullText = text;
+      el.textContent = '';
+      if (chars.length === 0) return;
+
+      const speakerId = activeStory && activeStory.lines[activeStoryLineIdx]
+        ? activeStory.lines[activeStoryLineIdx].speaker
+        : 'No.001';
+
+      storyIsTyping = true;
+      let idx = 0;
+      let blipCount = 0;
+      storyTypewriterTimer = setInterval(() => {
+        const ch = chars[idx];
+        idx += 1;
+        el.textContent = chars.slice(0, idx).join('');
+        if (ch && !/[\s「」『』、。…・ー─―]/.test(ch) && idx % 2 === 1) {
+          playPopopoBlip(speakerId, blipCount++);
+        }
+        if (idx >= chars.length) {
+          clearStoryTypewriter();
+        }
+      }, 36);
+    }
+
+    function advanceStoryLine() {
+      if (!activeStory) return;
+      if (storyIsTyping) {
+        clearStoryTypewriter();
+        document.getElementById('story-dialogue-text').textContent = storyFullText;
+        return;
+      }
+      if (activeStoryLineIdx < activeStory.lines.length - 1) {
+        activeStoryLineIdx += 1;
+        renderStoryFrame();
+      } else {
+        closeStoryModal();
+      }
+    }
+
+    function skipStoryToEnd() {
+      if (!activeStory) return;
+      clearStoryTypewriter();
+      activeStoryLineIdx = Math.max(0, activeStory.lines.length - 1);
+      document.getElementById('story-log-panel').classList.add('hidden');
+      renderStoryFrame();
+      clearStoryTypewriter();
+      document.getElementById('story-dialogue-text').textContent = storyFullText;
+    }
+
+    function toggleStoryLog() {
+      if (!activeStory) return;
+      const panel = document.getElementById('story-log-panel');
+      const list = document.getElementById('story-log-list');
+      const willOpen = panel.classList.contains('hidden');
+      if (willOpen) {
+        list.innerHTML = activeStory.lines.map((l, idx) => {
+          const sp = getCharacterById(l.speaker) || activeStory.owner;
+          const isCurrent = idx === activeStoryLineIdx;
+          return `
+            <div class="p-3 border ${isCurrent ? 'border-lab-cobalt bg-lab-cobaltTint' : 'border-lab-border bg-white'}">
+              <div class="flex items-center justify-between font-mono text-[10px] mb-1">
+                <span class="text-lab-cobalt font-medium">${sp.id} // ${sp.nameJp}</span>
+                <span class="text-lab-muted">#${String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <p class="font-serifJp text-xs text-lab-ink leading-relaxed">${l.text}</p>
+            </div>
+          `;
+        }).join('');
+      }
+      panel.classList.toggle('hidden');
+    }
+
+    function closeStoryModal() {
+      clearStoryTypewriter();
+      document.getElementById('story-modal').classList.add('hidden');
+      document.getElementById('story-log-panel').classList.add('hidden');
+      activeStory = null;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('story-modal').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeStoryModal();
+      if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        advanceStoryLine();
+      }
+    });
 
     function startLoadingSequence() {
       const screen = document.getElementById('loading-screen');
@@ -1591,7 +2072,6 @@
 
     function renderAdditionalRecords(char) {
       const tabsEl = document.getElementById('additional-tabs');
-      const contentEl = document.getElementById('additional-content');
       const records = char.additionalRecords || [];
 
       const totalCardCount = records.reduce((sum, rec) => sum + (Array.isArray(rec.subCards) && rec.subCards.length ? rec.subCards.length : 1), 0);
@@ -1636,14 +2116,42 @@
            </div>`
         : `<span class="font-mono text-[9px] text-lab-muted tracking-wider shrink-0">DOC_REF</span>`;
 
-      const isRelationshipCard = card.sectionKey === 'PERSONALITY' && /RELATIONSHIP/i.test(card.title || '');
       const isPersonalityCard = card.sectionKey === 'PERSONALITY' && /PERSONALITY/i.test(card.title || '');
-      const scrollBoxClass = (isRelationshipCard || isPersonalityCard)
-        ? 'max-h-[340px] overflow-y-auto pr-2'
-        : '';
+      const scrollBoxClass = isPersonalityCard ? 'max-h-[340px] overflow-y-auto pr-2' : '';
 
       let bodyHtml = '';
-      if (card.subItems && card.subItems.length > 0) {
+      if (card.isRelationship && Array.isArray(card.conversations)) {
+        bodyHtml = `
+          <div class="space-y-3">
+            ${card.conversations.map((conv, cIdx) => {
+              const target = getCharacterById(conv.targetId);
+              const label = target ? `${target.id} ${target.shortName}` : conv.targetId;
+              const episodes = getConversationEpisodes(conv);
+              return `
+                <div class="border border-lab-border bg-lab-bg/60 p-3">
+                  <div class="font-mono text-[11px] text-lab-ink font-medium mb-2 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-lab-cobalt"></span>
+                    <span>${label}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${episodes.map((ep, eIdx) => `
+                      <button
+                        type="button"
+                        onclick="openRelationshipStory(${currentDossierIndex}, ${cIdx}, ${eIdx})"
+                        class="px-3 py-1.5 border border-lab-borderDark bg-white hover:border-lab-cobalt hover:bg-lab-cobaltTint text-lab-ink hover:text-lab-cobalt font-mono text-xs flex items-center gap-1.5 transition-colors"
+                      >
+                        <span class="text-lab-cobalt">▶</span>
+                        <span>${ep.code || `EP.${String(eIdx + 1).padStart(2, '0')}`}</span>
+                        ${ep.title ? `<span class="font-sansJp text-[11px] text-lab-charcoal">${ep.title}</span>` : ''}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (card.subItems && card.subItems.length > 0) {
         bodyHtml = `<div class="space-y-3 text-xs text-lab-charcoal ${scrollBoxClass}">${card.subItems.map(item => `
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-3 py-2 border-b border-lab-border/50 last:border-b-0">
             <span class="font-mono text-[11px] font-medium text-lab-cobalt shrink-0">${item.label}</span>
@@ -1678,10 +2186,17 @@
         sectionKey: rec.key,
         cards: Array.isArray(rec.subCards) && rec.subCards.length
           ? rec.subCards.map((sc, sIdx) => ({
-              sectionKey: rec.key, cardIndex: sIdx, title: sc.code, value: sc.value || '',
-              isPrompt: !!sc.isPrompt, subItems: sc.subItems || null, bulletItems: sc.bulletItems || null
+              sectionKey: rec.key,
+              cardIndex: sIdx,
+              title: sc.code,
+              value: sc.value || '',
+              isPrompt: !!sc.isPrompt,
+              isRelationship: !!sc.isRelationship,
+              conversations: sc.conversations || null,
+              subItems: sc.subItems || null,
+              bulletItems: sc.bulletItems || null
             }))
-          : [{ sectionKey: rec.key, cardIndex: 0, title: rec.label, value: rec.content || '', isPrompt: false, subItems: null, bulletItems: null }]
+          : [{ sectionKey: rec.key, cardIndex: 0, title: rec.label, value: rec.content || '', isPrompt: false, isRelationship: false, conversations: null, subItems: null, bulletItems: null }]
       }));
 
       if (filterKey === 'ALL') {
