@@ -1009,26 +1009,59 @@
                 conversations: [
                   {
                     targetId: 'No.001',
-                    lines: [
-                      { speaker: 'No.002', text: '「……あいつ、ほんと自分のこと放ったらかしなんすよね。飯食ったか聞いても紅茶しか飲んでねえし。」' },
-                      { speaker: 'No.001', text: '「お気遣いありがとうございます。でも、私はこれくらいがちょうどいいんですよ。」' },
-                      { speaker: 'No.002', text: '「だめだって。たまには甘いパンでも食え。……まあ、放っとけないんすよ、結局。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '食事',
+                        lines: [
+                          { speaker: 'No.002', text: '「凪、今日昼飯食べた？」', leftImg: 'No.002 笑顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.001', text: '「……まだですね」', leftImg: 'No.002 驚いた顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「まだですね、じゃないって！ほら、これ食べて」', leftImg: 'No.002 笑顔.webp', rightImg: 'No.001 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「ありがとうございます。陽向さんは？」', leftImg: 'No.002 呆れ顔.webp', rightImg: 'No.001 無表情.webp' },
+                          { speaker: 'No.002', text: '「俺は食べたよ。……凪が食べてくれないと、俺が困るんだからね」', leftImg: 'No.002 笑顔.webp', rightImg: 'No.001 困り顔.webp' },
+                          { speaker: 'No.001', text: '「ふふ。では、いただきます」', leftImg: 'No.002 驚いた顔.webp', rightImg: 'No.001 デフォルト.webp' }
+                        ]
+                      }
                     ]
                   },
                   {
                     targetId: 'No.003',
-                    lines: [
-                      { speaker: 'No.002', text: '「最初は『被検体だなんだ』って、俺もちょっとビビってたんですけどね。」' },
-                      { speaker: 'No.003', text: '「結果オーライでしょ？ 観察課の現場は君がいないと回らないよ。」' },
-                      { speaker: 'No.002', text: '「無茶振りも多いし腹の底は読めねえけど……まあ、文句言いつつ付き合ってます。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '無茶ぶり',
+                        startSide: 'right',
+                        lines: [
+                          { speaker: 'No.003', text: '「陽向、これ今日中にまとめておいてね」', leftImg: 'No.002 無表情.webp', rightImg: 'No.003 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「……え、これ全部ですか？」', leftImg: 'No.002 パニック顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.003', text: '「うん。全部」', leftImg: 'No.002 困り顔.webp', rightImg: 'No.003 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「いやいやいや、量おかしくなですか！？」', leftImg: 'No.002 怒り顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.003', text: '「期待してるよ」', leftImg: 'No.002 呆れ顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.002', text: '「その期待、もうちょっと別の方向に使ってくれません！？」', leftImg: 'No.002 怒り顔.webp', rightImg: 'No.003 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「じゃあ明日も頼もうかな」', leftImg: 'No.002 パニック顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.002', text: '「そういう意味じゃないです！！」', leftImg: 'No.002 怒り顔.webp', rightImg: 'No.003 笑顔.webp' }
+                        ]
+                      }
                     ]
                   },
                   {
                     targetId: 'No.004',
-                    lines: [
-                      { speaker: 'No.002', text: '「あいつは……マジでどう接すればいいか分かんねえ。俺が声かけてもスルーなのに、凪の後ろだけはトコトコついてくんだよな。」' },
-                      { speaker: 'No.004', text: '「……あかるいひと。ごはん、ありがとう。」' },
-                      { speaker: 'No.002', text: '「お、おう。腹減ってたらまた声かけろよな！」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '散歩',
+                        lines: [
+                          { speaker: 'No.002', text: '「どこ行くの？」', leftImg: 'No.002 笑顔.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.004', text: '「歩く」', leftImg: 'No.002 困り顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「一人で？」', leftImg: 'No.002 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.004', text: '「……いっしょに来る？」', leftImg: 'No.002 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「え、俺も？」', leftImg: 'No.002 驚いた顔.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.004', text: '「うん」', leftImg: 'No.002 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「……いいけど。あんまり遠くには行かないでよ？」', leftImg: 'No.002 困り顔.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.004', text: '「わかった」', leftImg: 'No.002 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「本当にわかってるのかなぁ……」', leftImg: 'No.002 呆れ顔.webp', rightImg: 'No.004 真顔.webp' }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -1196,26 +1229,67 @@
                 conversations: [
                   {
                     targetId: 'No.001',
-                    lines: [
-                      { speaker: 'No.003', text: '「あの子は面白いよ。自分の過去なんて放り出して、他人の残響ばかり丁寧に拾ってる。」' },
-                      { speaker: 'No.001', text: '「……あ、そういう仰々しい評価は聞き流しておきますね。」' },
-                      { speaker: 'No.003', text: '「ほら、神様扱いしないのが逆に気に入ってるんだよね。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '紅茶',
+                        lines: [
+                            { speaker: 'No.003', text: '「凪、また紅茶？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
+                            { speaker: 'No.001', text: '「はい。落ち着くので」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 笑顔.webp' },
+                            { speaker: 'No.003', text: '「そんなに好きなら、茶葉を増やしておこうか？」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 驚いた顔.webp' },
+                            { speaker: 'No.001', text: '「お気遣いありがとうございます。ですが、今のもので十分ですよ」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
+                            { speaker: 'No.003', text: '「遠慮しなくていいのに」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 困り顔.webp' },
+                            { speaker: 'No.001', text: '「遠慮ではありません」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                            { speaker: 'No.003', text: '「はは。君は本当に欲がないねぇ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 呆れ顔.webp' },
+                            { speaker: 'No.001', text: '「そうでしょうか？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 考え込む顔.webp' },
+                            { speaker: 'No.003', text: '「うん。もう少し自分のことも欲張っていいと思うけど」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
+                            { speaker: 'No.001', text: '「……考えておきます」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 困り顔.webp' }
+                          ]
+                      }
                     ]
                   },
                   {
                     targetId: 'No.002',
-                    lines: [
-                      { speaker: 'No.003', text: '「最初に力を分けた相手。最初は『被検体』として並べるつもりだったんだけどね。」' },
-                      { speaker: 'No.002', text: '「無茶振りばっかりしやがって。頭痛で倒れる前に休ませろよ。」' },
-                      { speaker: 'No.003', text: '「はいはい、お茶菓子持ってきたから機嫌直して。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '休憩',
+                        lines: [
+                            { speaker: 'No.003', text: '「陽向、少し休憩したら？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
+                            { speaker: 'No.002', text: '「えっ、千歳さんがそんなこと言うなんて珍しいですね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 驚いた顔.webp' },
+                            { speaker: 'No.003', text: '「俺だって休憩くらい勧めるよ？」', leftImg: 'No.003 困り顔.webp', rightImg: 'No.002 呆れ顔.webp' },
+                            { speaker: 'No.002', text: '「昨日、休憩時間に仕事増やした人が何を言ってるんですか」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.002 怒り顔.webp' },
+                            { speaker: 'No.003', text: '「そうだったかなぁ」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 呆れ顔.webp' },
+                            { speaker: 'No.002', text: '「絶対覚えてるでしょ！」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 怒り顔.webp' },
+                            { speaker: 'No.003', text: '「はは。よく覚えてるね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 呆れ顔.webp' },
+                            { speaker: 'No.002', text: '「誰のせいだと思ってるんですか……」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
+                            { speaker: 'No.003', text: '「頼りにしてるよ、陽向」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 照れ顔.webp' },
+                            { speaker: 'No.002', text: '「……そういうこといえば許されると思わないでくださいね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 困り顔.webp' }
+                          ]
+                      }
                     ]
                   },
                   {
                     targetId: 'No.004',
-                    lines: [
-                      { speaker: 'No.003', text: '「忘却の街の底から上がってきた『空白』。記録にも収まりきらないんだよね。」' },
-                      { speaker: 'No.004', text: '「……きらきら、してる。おひるね、ありがとう。」' },
-                      { speaker: 'No.003', text: '「うんうん、壊さない程度に眺めておくよ。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '星',
+                        lines: [
+                            { speaker: 'No.003', text: '「ねぇ、君は星が好き？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
+                            { speaker: 'No.004', text: '「……星？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.003', text: '「うん。夜空に浮かんでいる、あの星」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「……すき」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 真顔.webp' },
+                            { speaker: 'No.003', text: '「へぇ。どうして？」', leftImg: 'No.003 考え込む顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「きれいだから」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
+                            { speaker: 'No.003', text: '「それだけ？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「……それだけじゃ、だめ？」', leftImg: 'No.003 困り顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.003', text: '「いいや。十分な理由だよ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「千歳も、すき？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.003', text: '「そうだね。俺も好きだよ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「……そっか」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' }
+                          ]
+                      }
                     ]
                   }
                 ]
@@ -2252,135 +2326,4 @@
           btn.classList.remove('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
         } else {
           btn.classList.remove('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
-          btn.classList.add('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
-        }
-      });
-      renderAdditionalBlocks(char.additionalRecords || [], key);
-    }
-
-    function buildSingleAdditionalCardHtml(card, idx) {
-      const btnId = `copy-btn-${card.sectionKey}-${idx}`;
-      const encoded = card.isPrompt ? encodeURIComponent(card.value) : '';
-      const headerRight = card.isPrompt
-        ? `<div class="flex items-center gap-2.5 shrink-0">
-             <button id="${btnId}" type="button" onclick="copyPromptText('${encoded}', '${btnId}')" class="px-2.5 py-0.5 font-mono text-[10px] border border-lab-cobalt text-lab-cobalt bg-white hover:bg-lab-cobalt hover:text-white transition-colors">
-               <span>COPY</span>
-             </button>
-             <span class="font-mono text-[9px] text-lab-muted tracking-wider">DOC_REF</span>
-           </div>`
-        : `<span class="font-mono text-[9px] text-lab-muted tracking-wider shrink-0">DOC_REF</span>`;
-
-      const isPersonalityCard = card.sectionKey === 'PERSONALITY' && /PERSONALITY/i.test(card.title || '');
-      const scrollBoxClass = isPersonalityCard ? 'max-h-[340px] overflow-y-auto pr-2' : '';
-
-      let bodyHtml = '';
-      if (card.isRelationship && Array.isArray(card.conversations)) {
-        bodyHtml = `
-          <div class="space-y-3">
-            ${card.conversations.map((conv, cIdx) => {
-              const target = getCharacterById(conv.targetId);
-              const label = target ? (target.id === 'No.004' ? `${target.id} ${target.nameJp}` : `${target.id} ${target.shortName}`) : conv.targetId;
-              const episodes = getConversationEpisodes(conv);
-              return `
-                <div class="border border-lab-border bg-lab-bg/60 p-3">
-                  <div class="font-mono text-[11px] text-lab-ink font-medium mb-2 flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 bg-lab-cobalt"></span>
-                    <span>${label}</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    ${episodes.map((ep, eIdx) => `
-                      <button
-                        type="button"
-                        onclick="openRelationshipStory(${currentDossierIndex}, ${cIdx}, ${eIdx})"
-                        class="px-3 py-1.5 border border-lab-borderDark bg-white hover:border-lab-cobalt hover:bg-lab-cobaltTint text-lab-ink hover:text-lab-cobalt font-mono text-xs flex items-center gap-1.5 transition-colors"
-                      >
-                        <span class="text-lab-cobalt">▶</span>
-                        <span>${ep.code || `EP.${String(eIdx + 1).padStart(2, '0')}`}</span>
-                        ${ep.title ? `<span class="font-sansJp text-[11px] text-lab-charcoal">${ep.title}</span>` : ''}
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      } else if (card.subItems && card.subItems.length > 0) {
-        bodyHtml = `<div class="space-y-3 text-xs text-lab-charcoal ${scrollBoxClass}">${card.subItems.map(item => `
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-3 py-2 border-b border-lab-border/50 last:border-b-0">
-            <span class="font-mono text-[11px] font-medium text-lab-cobalt shrink-0">${item.label}</span>
-            <span class="font-sansJp text-xs leading-relaxed text-lab-charcoal sm:text-right whitespace-pre-line">${item.value}</span>
-          </div>
-        `).join('')}</div>`;
-      } else if (card.bulletItems && card.bulletItems.length > 0) {
-        bodyHtml = `<ul class="space-y-1.5 text-xs sm:text-sm text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">${card.bulletItems.map(item => `<li>${item}</li>`).join('')}</ul>`;
-      } else if (card.isPrompt) {
-        bodyHtml = `<p class="font-mono text-xs leading-relaxed text-lab-charcoal select-all break-words whitespace-pre-line">${card.value}</p>`;
-      } else {
-        bodyHtml = `<p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line ${scrollBoxClass}">${card.value}</p>`;
-      }
-
-      return `
-        <article class="bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#e2e8f0]">
-              <h4 class="font-mono text-xs sm:text-[13px] font-medium text-[#1d4ed8] tracking-wide">${card.title}</h4>
-              ${headerRight}
-            </div>
-            ${bodyHtml}
-          </div>
-        </article>
-      `;
-    }
-
-    function renderAdditionalBlocks(records, filterKey) {
-      const contentEl = document.getElementById('additional-content');
-      const targetRecords = filterKey === 'ALL' ? records : records.filter(r => r.key === filterKey);
-      const grouped = targetRecords.map(rec => ({
-        sectionKey: rec.key,
-        cards: Array.isArray(rec.subCards) && rec.subCards.length
-          ? rec.subCards.map((sc, sIdx) => ({
-              sectionKey: rec.key,
-              cardIndex: sIdx,
-              title: sc.code,
-              value: sc.value || '',
-              isPrompt: !!sc.isPrompt,
-              isRelationship: !!sc.isRelationship,
-              conversations: sc.conversations || null,
-              subItems: sc.subItems || null,
-              bulletItems: sc.bulletItems || null
-            }))
-          : [{ sectionKey: rec.key, cardIndex: 0, title: rec.label, value: rec.content || '', isPrompt: false, isRelationship: false, conversations: null, subItems: null, bulletItems: null }]
-      }));
-
-      if (filterKey === 'ALL') {
-        let runningIdx = 0;
-        contentEl.innerHTML = `<div class="space-y-4">${grouped.map(g => `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${g.cards.map(c => buildSingleAdditionalCardHtml(c, runningIdx++)).join('')}</div>`).join('')}</div>`;
-        return;
-      }
-      const flatCards = grouped.flatMap(g => g.cards);
-      contentEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${flatCards.map((c, i) => buildSingleAdditionalCardHtml(c, i)).join('')}</div>`;
-    }
-
-    function navigateDossier(direction) {
-      const total = CHARACTERS_DATA.length;
-      openDossier((currentDossierIndex + direction + total) % total);
-    }
-
-    function closeDossier() {
-      document.getElementById('dossier-view').classList.add('hidden');
-      document.getElementById('list-view').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function returnToList() {
-      closeDossier();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderCharacterGrid();
-      startLoadingSequence();
-    });
-  </script>
-</body>
-</html>
+          btn.classList.add('bg-lab-bg', 'text-lab-charcoal', 'border-la
