@@ -147,7 +147,6 @@
       }
     }
 
-    /* Novel / Story Playback Modal */
     .vn-portrait {
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease, opacity 0.28s ease;
     }
@@ -163,11 +162,23 @@
       opacity: 0.78;
       z-index: 5;
     }
-    .vn-name-plate {
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+    .memory-fragment-chip {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(29, 78, 216, 0.35);
+      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.06);
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .vn-textbox {
-      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    .memory-fragment-chip:hover {
+      transform: translateY(-2px) rotate(0deg);
+      border-color: #1D4ED8;
+      background: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.14);
+    }
+    .memory-fragment-chip.is-active {
+      border-color: #1D4ED8;
+      background: rgba(29, 78, 216, 0.08);
+      box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.25);
     }
   </style>
 </head>
@@ -418,7 +429,8 @@
           </div>
         </div>
 
-        <div class="mt-8 pt-4 border-t border-dashed border-lab-borderDark">
+
+        <div class="mt-6 pt-4 border-t border-dashed border-lab-borderDark">
           <p class="font-mono text-[10px] text-lab-muted tracking-widest mb-2.5">CLASSIFICATION TAGS // 分類ラベル</p>
           <div id="dossier-tags" class="flex flex-wrap gap-2"></div>
         </div>
@@ -515,7 +527,6 @@
   <!-- ⑤ STORY / RELATIONSHIP PLAYBACK MODAL -->
   <div id="story-modal" class="hidden fixed inset-0 z-50 bg-[#0F131A]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
     <div class="w-full max-w-3xl bg-[#F4F6F9] border border-lab-borderDark shadow-2xl overflow-hidden flex flex-col">
-      <!-- Top Bar -->
       <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-white border-b border-lab-border font-mono text-[10px] sm:text-xs">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 bg-lab-cobalt shrink-0"></span>
@@ -537,38 +548,33 @@
         </div>
       </div>
 
-      <!-- Stage: Two side-by-side bust portraits overlapping the top edge of a single dialogue frame -->
       <div
         onclick="advanceStoryLine()"
         class="relative w-full overflow-hidden cursor-pointer select-none bg-white px-4 sm:px-10 pt-5 pb-6 sm:pb-8"
         style="background-image: linear-gradient(to right, rgba(184,194,209,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(184,194,209,0.22) 1px, transparent 1px); background-size: 32px 32px;"
       >
-        <!-- Subtle Archive HUD -->
         <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-lab-muted mb-2 relative z-20">
           <span class="px-2 py-0.5 bg-white/90 border border-lab-border text-lab-charcoal">MEMORY_SYNC // CONVERSATION</span>
           <span id="story-progress-text" class="px-2 py-0.5 bg-white/90 border border-lab-border text-lab-cobalt">01 / 03</span>
         </div>
 
         <div class="max-w-xl mx-auto relative pt-1">
-          <!-- Portraits Row (overlapping directly onto the dialogue frame, no nameplates) -->
-          <div class="grid grid-cols-2 gap-3 sm:gap-6 items-end px-2 sm:px-4 relative z-20 -mb-10 sm:-mb-12 pointer-events-none">
-            <!-- Left Portrait -->
+          <div class="grid grid-cols-2 gap-2 sm:gap-4 items-end px-0 sm:px-1 relative z-20 -mb-11 sm:-mb-14 pointer-events-none">
             <div id="story-left-wrap" class="vn-portrait flex flex-col items-center justify-end">
-              <div class="w-full h-[175px] sm:h-[225px] flex items-end justify-center overflow-visible">
+              <div class="w-full h-[220px] sm:h-[295px] flex items-end justify-center overflow-visible">
                 <img id="story-left-img" src="" alt="" class="max-w-full max-h-full w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(17,19,24,0.14)]">
+                <video id="story-left-video" src="" autoplay loop muted playsinline class="hidden max-w-full max-h-full w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(17,19,24,0.14)]"></video>
               </div>
             </div>
 
-            <!-- Right Portrait -->
             <div id="story-right-wrap" class="vn-portrait flex flex-col items-center justify-end">
-              <div class="w-full h-[175px] sm:h-[225px] flex items-end justify-center overflow-visible">
+              <div class="w-full h-[220px] sm:h-[295px] flex items-end justify-center overflow-visible">
                 <img id="story-right-img" src="" alt="" class="max-w-full max-h-full w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(17,19,24,0.14)]">
               </div>
             </div>
           </div>
 
-          <!-- Dialogue Frame (solid white, NOT transparent) -->
-          <div id="story-dialogue-box" class="relative z-30 border-[1.5px] border-lab-ink shadow-[0_10px_28px_-10px_rgba(17,19,24,0.18)] px-4 sm:px-6 pt-11 sm:pt-13 pb-4 sm:pb-5 min-h-[156px] sm:min-h-[180px] flex flex-col justify-between" style="background:#ffffff;background-color:#ffffff;opacity:1;mix-blend-mode:normal;">
+          <div id="story-dialogue-box" class="relative z-30 border border-lab-borderDark/80 shadow-[0_6px_20px_-10px_rgba(17,19,24,0.12)] px-4 sm:px-6 pt-12 sm:pt-14 pb-4 sm:pb-5 min-h-[144px] sm:min-h-[164px] flex flex-col justify-between" style="background:rgba(255,255,255,0.96);opacity:1;mix-blend-mode:normal;">
             <div class="flex items-center justify-between gap-2 mb-2">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 text-white font-mono text-[10px] sm:text-[11px] tracking-wider" style="background:#1D4ED8;background-color:#1D4ED8;opacity:1;">
                 <span id="story-speaker-name" class="font-serifJp font-medium">汐見 凪</span>
@@ -592,10 +598,12 @@
                 </svg>
               </button>
             </div>
+            <p id="story-video-fallback" class="hidden mt-2 text-[11px] font-mono text-red-700 bg-red-50 border border-red-200 px-2.5 py-1.5">
+              No.001 4.mp4 を読み込めませんでした。file:// 直開きの場合は Live Server 等で開くか、プロパティの「許可する」を確認してください。
+            </p>
           </div>
         </div>
 
-        <!-- Backlog Drawer -->
         <div id="story-log-panel" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-30 bg-white/95 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto">
           <div class="flex items-center justify-between pb-3 mb-4 border-b border-lab-border">
             <span class="font-mono text-xs text-lab-cobalt tracking-widest">CONVERSATION LOG // 履歴</span>
@@ -646,10 +654,38 @@
         recordedDate: '2026.12.14',
         visualTheme: 'glass-prism',
         imageUrl: 'No.001.webp',
-        storyImageUrl: 'No.001 3.webp',
+        storyImageUrl: 'No.001 デフォルト.webp',
         subImageUrl: 'No.001 2.webp',
+        subImageWebp: 'No.001 5.webp',
+        subImageJpg: 'No.001 5.jpg',
+        subVideoSrc: 'No.001 4.mp4',
         memo: 'NGなし代理ちゃん♪\n攫ってください！！',
         tags: ['観察課', '適合性S', 'A区分', '代理'],
+        memoryFragments: [
+          {
+            code: 'FRAG.01',
+            label: '押し花 // No.001 4.mp4 (LOOP)',
+            source: 'ARCHIVE_LOG_01',
+            videoSrc: 'No.001 4.mp4',
+            quote: '「……あなたは、自分のことをどれくらい覚えていますか？」',
+            lines: [
+              '……あなたは、自分のことをどれくらい覚えていますか？',
+              '好きだったもの。\n苦手だったもの。\nよく通った道や、何度も読んだ本。',
+              'そんな些細なことまで、きちんと覚えているでしょうか。',
+              '私は、他人のことならよく覚えているんです。',
+              '何気なく口にした言葉も、少しだけ変わった表情も、本人さえ忘れてしまったような小さな出来事も。',
+              'けれど、自分のこととなると、どうにも曖昧で。',
+              '……おかしいですよね。',
+              '誰かの記録を残す仕事をしているのに、自分自身の記録にはあまり興味がないんです。',
+              'それでも、こうして誰かの人生を読んでいると、少しだけ思うことがあります。',
+              '私が覚えていなくても、私の知らないところで、私を覚えている人がいるのかもしれませんね。',
+              '……ふふ。',
+              'もし、あなたが私のことを覚えていてくれるのなら。',
+              'それは、少しだけ嬉しいことなのかもしれません。',
+              '……さて。そろそろ仕事に戻りましょうか。'
+            ]
+          }
+        ],
         summary: '記憶保管庫の地下書庫に勤務する記録官。遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を"視覚化"する能力を持つ。\n\n他人のことはよく覚えているのに自分のことはよく忘れる。\n\n昔は黒髪だったが、ストレスにより白髪になった。\n\n幼少期の記録がほとんど存在しない。',
         additionalRecords: [
           {
@@ -698,27 +734,15 @@
                     episodes: [
                       {
                         code: 'EP.01',
-                        title: '世話焼きな人',
-                        lines: [
-                          { speaker: 'No.002', text: '「凪さん、また食事抜いたでしょう。」', leftImg: 'No.001 3_3.webp', rightImg: 'No.002 3_3.webp' },
-                          { speaker: 'No.001', text: '「あら、どうしてわかったんですか？」', leftImg: 'No.001 3_3.webp', rightImg: 'No.002 3_3.webp' },
-                          { speaker: 'No.002', text: '「どうしてって....顔を見ればわかりますよ。」', leftImg: 'No.001 3_3.webp', rightImg: 'No.002 4.webp' },
-                          { speaker: 'No.001', text: '「よく見ているんですね。」', leftImg: 'No.001 4.webp', rightImg: 'No.002 4.webp' },
-                          { speaker: 'No.002', text: '「誰のせいだと思ってるんですか.....。」', leftImg: 'No.001 4.webp', rightImg: 'No.002 5.webp' },
-                          { speaker: 'No.001', text: '「ふふ。いつもありがとうございます。」', leftImg: 'No.001 5.webp', rightImg: 'No.002 5.webp' }
-                        ]
-                      },
-                      {
-                        code: 'EP.02',
                         title: '凪なりの気遣い',
                         lines: [
-                          { speaker: 'No.001', text: '「陽向くん、今日はもう帰ったらどうですか？」', leftImg: 'No.001 6.jpg', rightImg: 'No.002 3_4.jpg' },
-                          { speaker: 'No.002', text: '「え？まだ仕事残ってますよ。」', leftImg: 'No.001 6.jpg', rightImg: 'No.002 6.jpg' },
-                          { speaker: 'No.001', text: '「頭痛がするのでしょう？」', leftImg: 'No.001 7.jpg', rightImg: 'No.002 6.jpg' },
-                          { speaker: 'No.002', text: '「……どうしてわかったんですか。」', leftImg: 'No.001 7.jpg', rightImg: 'No.002 7.jpg' },
-                          { speaker: 'No.001', text: '「いつもより瞬きが多いので。」', leftImg: 'No.001 8.jpg', rightImg: 'No.002 7.jpg' },
-                          { speaker: 'No.002', text: '「本当によく見てますね……。」', leftImg: 'No.001 8.jpg', rightImg: 'No.002 8.jpg' },
-                          { speaker: 'No.001', text: '「お互い様ですよ。」', leftImg: 'No.001 9.jpg', rightImg: 'No.002 8.jpg' }
+                          { speaker: 'No.001', text: '「陽向くん、今日はもう帰ったらどうですか？」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.002 無表情.webp' },
+                          { speaker: 'No.002', text: '「え？まだ仕事残ってますよ。」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「頭痛がするのでしょう？」', leftImg: 'No.001 考え込む顔.webp', rightImg: 'No.002 困り顔.webp' },
+                          { speaker: 'No.002', text: '「……どうしてわかったんですか。」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「いつもより瞬きが多いので。」', leftImg: 'No.001 笑顔.webp', rightImg: 'No.002 困り顔.webp' },
+                          { speaker: 'No.002', text: '「本当によく見てますね……。」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.002 笑顔.webp' },
+                          { speaker: 'No.001', text: '「お互い様ですよ。」', leftImg: 'No.001 笑顔.webp', rightImg: 'No.002 驚いた顔.webp' }
                         ]
                       }
                     ]
@@ -730,12 +754,12 @@
                         code: 'EP.01',
                         title: '命の恩人',
                         lines: [
-                          { speaker: 'No.003', text: '「凪ちゃんは俺に助けられたことを覚えてる？」', leftImg: 'No.001 10.webp', rightImg: 'No.003 3.webp' },
-                          { speaker: 'No.001', text: '「ええ。記録として残っています。」', leftImg: 'No.001 10.webp', rightImg: 'No.003 3.webp' },
-                          { speaker: 'No.003', text: '「記録として、かあ。」', leftImg: 'No.001 10.webp', rightImg: 'No.003 4.webp' },
-                          { speaker: 'No.001', text: '「何か問題でも？」', leftImg: 'No.001 11.webp', rightImg: 'No.003 4.webp' },
-                          { speaker: 'No.003', text: '「ううん。君らしいなと思って。」', leftImg: 'No.001 11.webp', rightImg: 'No.003 5.webp' },
-                          { speaker: 'No.001', text: '「そうですか。それならよかったです。」', leftImg: 'No.001 12.webp', rightImg: 'No.003 5.webp' }
+                          { speaker: 'No.003', text: '「凪ちゃんは俺に助けられたことを覚えてる？」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.001', text: '「ええ。記録として残っています。」', leftImg: 'No.001 無表情.webp', rightImg: 'No.003 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「記録として、かあ。」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.003 考え込む顔.webp' },
+                          { speaker: 'No.001', text: '「何か問題でも？」', leftImg: 'No.001 困り顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.003', text: '「ううん。君らしいなと思って。」', leftImg: 'No.001 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.001', text: '「そうですか。それならよかったです。」', leftImg: 'No.001 笑顔.webp', rightImg: 'No.003 デフォルト.webp' }
                         ]
                       }
                     ]
@@ -881,6 +905,7 @@
         subImageUrl: 'No.002 2.webp',
         memo: '糸目って...いいっすよね\n攫いやがれください',
         tags: ['観察課', '適合性A', 'A区分', 'OC'],
+        memoryFragments: [],
         summary: '記憶保管庫の地下書庫に勤務する記録官。世界から忘れ去られた人物や、記録上から消失した存在を"認識し続ける"能力を持つ。\n\n街や過去について他者に説明しようとすると、原因不明の頭痛が生じる。',
         additionalRecords: [
           {
@@ -1080,6 +1105,7 @@
         subImageUrl: 'No.003 2.webp',
         memo: '見た目は子供！中身はおやじ！！\nその名は探名探偵▓▓▓！',
         tags: ['全区分', '適合性S＋', '主席記録官', '創設者', 'OC'],
+        memoryFragments: [],
         summary: '記憶保管庫の創設者であり、現主席記録官。\n施設の設立から運営まで担い、記録の管理や職員の監督に加え、独自の能力を創出し、他者へ付与する権限をもつ唯一の人物。\n\n能力を得る対価として肉体年齢を差し出しており、現在の身体は少年相当。\n\n本人はこの外見を特に気にしていない。むしろ面白がっている。',
         additionalRecords: [
           {
@@ -1278,6 +1304,7 @@
         subImageUrl: 'No.004 2.webp',
         memo: '人外っていいよねって話\n攫え!!🫵',
         tags: ['被検体', '観察対象', '能力値未知'],
+        memoryFragments: [],
         summary: '忘却の街の水中区域にて発見された、既存の生物分類に該当しない未確認存在\n\n身体構造や生態について不可解な点が多い\n\n外見は少年に類似しているが人間であることの示す確証は得られていない',
         additionalRecords: [
           {
@@ -1286,7 +1313,7 @@
             subCards: [
               { code: '01 // BIRTHDAY / 誕生日', value: '不明（保護記録：12月19日）' },
               { code: '02 // BLOOD TYPE / 血液型', value: '不明' },
-              { code: '03 // POST / 役職', value: '被検体　観察対象　人体調査' },
+              { code: '03 // POST / 役職', value: '被検体 観察対象 人体調査' },
               { code: '04 // FIRST PERSON / 一人称', value: 'ぼく' },
               { code: '05 // SECOND PERSON / 二人称', value: 'きみ' }
             ]
@@ -1450,10 +1477,8 @@
     let currentDossierIndex = 0;
     let loadingInterval = null;
 
-    // Story Modal State
     let activeStory = null;
     let activeStoryLineIdx = 0;
-    // Story Typewriter SFX (Web Audio API "popopo")
     let storySfxEnabled = true;
     let storyAudioCtx = null;
 
@@ -1535,6 +1560,48 @@
       return [{ code: 'EP.01', title: 'RECORD', lines: conv.lines || [] }];
     }
 
+    function encodePath(url) {
+      return encodeURI(url || '');
+    }
+
+    function openSoloStory(charIndex, fragIndex = 0) {
+      const char = CHARACTERS_DATA[charIndex];
+      if (!char) return;
+      const frags = Array.isArray(char.memoryFragments) ? char.memoryFragments : [];
+      const frag = frags[fragIndex] || frags[0];
+      const videoSrc = (frag && frag.videoSrc) || char.subVideoSrc || 'No.001 4.mp4';
+
+      const rawLines = frag && frag.lines && frag.lines.length
+        ? frag.lines
+        : ['……この記憶の断片はループ再生中です。'];
+
+      activeStory = {
+        owner: char,
+        partner: null,
+        ownerIndex: charIndex,
+        convIndex: -1,
+        isSolo: true,
+        fragCode: frag ? frag.code : 'FRAG.01',
+        fragLabel: frag ? frag.label : 'LOOP',
+        episodes: [],
+        epIndex: 0,
+        epCode: frag ? frag.code : 'FRAG.01',
+        lines: rawLines.map((txt) => ({
+          speaker: char.id,
+          text: txt,
+          leftImg: char.storyImageUrl || char.imageUrl || 'No.001 デフォルト.webp',
+          videoSrc
+        }))
+      };
+      activeStoryLineIdx = 0;
+
+      const fb = document.getElementById('story-video-fallback');
+      if (fb) fb.classList.add('hidden');
+      document.getElementById('story-log-panel').classList.add('hidden');
+      document.getElementById('story-modal').classList.remove('hidden');
+      renderStoryFrame();
+    }
+
     function openRelationshipStory(ownerIndex, convIndex, epIndex = 0) {
       const owner = CHARACTERS_DATA[ownerIndex];
       if (!owner) return;
@@ -1561,14 +1628,11 @@
       };
       activeStoryLineIdx = 0;
 
+      const fb = document.getElementById('story-video-fallback');
+      if (fb) fb.classList.add('hidden');
       document.getElementById('story-log-panel').classList.add('hidden');
       document.getElementById('story-modal').classList.remove('hidden');
       renderStoryFrame();
-    }
-
-    function switchStoryEpisode(epIndex) {
-      if (!activeStory) return;
-      openRelationshipStory(activeStory.ownerIndex, activeStory.convIndex, epIndex);
     }
 
     function renderStoryFrame() {
@@ -1579,55 +1643,69 @@
       const speakerChar = getCharacterById(line.speaker) || owner;
 
       const epTag = activeStory.epCode ? ` [${activeStory.epCode}]` : '';
-      document.getElementById('story-header-label').textContent =
-        `RECORD PLAYBACK // ${owner.id} × ${partner ? partner.id : 'UNKNOWN'}${epTag}`;
+      document.getElementById('story-header-label').textContent = activeStory.isSolo
+        ? `MEMORY FRAGMENT // ${owner.id} ${owner.shortName}${epTag} (LOOP)`
+        : `RECORD PLAYBACK // ${owner.id} × ${partner ? partner.id : 'UNKNOWN'}${epTag}`;
       document.getElementById('story-progress-text').textContent =
         `${String(activeStoryLineIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 
-      const toWebpFallback = (url) => (url || '').replace(/\.(jpe?g|png)$/i, '.webp');
-
       const leftImg = document.getElementById('story-left-img');
+      const leftVideo = document.getElementById('story-left-video');
+      const fallbackEl = document.getElementById('story-video-fallback');
       const baseLeftSrc = owner.storyImageUrl || owner.imageUrl || '';
       const lineLeftSrc = line.leftImg || (line.speaker === owner.id ? line.portrait : '') || baseLeftSrc;
-      leftImg.onerror = () => {
-        if (leftImg.dataset.fallbackTried) return;
-        leftImg.dataset.fallbackTried = '1';
-        leftImg.src = toWebpFallback(baseLeftSrc);
-      };
-      delete leftImg.dataset.fallbackTried;
-      leftImg.src = toWebpFallback(lineLeftSrc);
-      leftImg.alt = owner.nameJp;
 
-      const rightImg = document.getElementById('story-right-img');
-      if (partner) {
-        const baseRightSrc = partner.storyImageUrl || partner.imageUrl || '';
-        const lineRightSrc = line.rightImg || (line.speaker === partner.id ? line.portrait : '') || baseRightSrc;
-        rightImg.onerror = () => {
-          if (rightImg.dataset.fallbackTried) return;
-          rightImg.dataset.fallbackTried = '1';
-          rightImg.src = toWebpFallback(baseRightSrc);
+      if (activeStory.isSolo && line.videoSrc) {
+        leftImg.classList.add('hidden');
+        leftVideo.classList.remove('hidden');
+        const encodedVideo = encodePath(line.videoSrc);
+        if (leftVideo.getAttribute('src') !== encodedVideo) {
+          leftVideo.src = encodedVideo;
+        }
+        leftVideo.loop = true;
+        leftVideo.muted = true;
+        leftVideo.onerror = () => {
+          if (fallbackEl) fallbackEl.classList.remove('hidden');
         };
-        delete rightImg.dataset.fallbackTried;
-        rightImg.src = toWebpFallback(lineRightSrc);
-        rightImg.alt = partner.nameJp;
+        leftVideo.play().catch(() => {});
       } else {
-        rightImg.src = '';
-        rightImg.alt = '';
+        if (fallbackEl) fallbackEl.classList.add('hidden');
+        if (leftVideo) {
+          leftVideo.pause();
+          leftVideo.classList.add('hidden');
+        }
+        leftImg.classList.remove('hidden');
+        leftImg.src = encodePath(lineLeftSrc);
+        leftImg.alt = owner.nameJp;
       }
 
-      const isLeftSpeaking = speakerChar.id === owner.id;
+      const rightImg = document.getElementById('story-right-img');
       const leftWrap = document.getElementById('story-left-wrap');
       const rightWrap = document.getElementById('story-right-wrap');
+      const portraitsRow = leftWrap.parentElement;
 
-      leftWrap.classList.toggle('vn-portrait-active', isLeftSpeaking);
-      leftWrap.classList.toggle('vn-portrait-dim', !isLeftSpeaking);
-      rightWrap.classList.toggle('vn-portrait-active', !isLeftSpeaking);
-      rightWrap.classList.toggle('vn-portrait-dim', isLeftSpeaking);
+      if (activeStory.isSolo || !partner) {
+        portraitsRow.classList.remove('grid-cols-2');
+        portraitsRow.classList.add('grid-cols-1');
+        rightWrap.classList.add('hidden');
+        rightImg.src = '';
+        rightImg.alt = '';
+        leftWrap.classList.remove('vn-portrait-dim');
+        leftWrap.classList.add('vn-portrait-active');
+      } else {
+        portraitsRow.classList.remove('grid-cols-1');
+        portraitsRow.classList.add('grid-cols-2');
+        rightWrap.classList.remove('hidden');
+        const baseRightSrc = partner.storyImageUrl || partner.imageUrl || '';
+        const lineRightSrc = line.rightImg || (line.speaker === partner.id ? line.portrait : '') || baseRightSrc;
+        rightImg.src = encodePath(lineRightSrc);
+        rightImg.alt = partner.nameJp;
 
-      const backdropImg = document.getElementById('story-backdrop-img');
-      if (backdropImg) {
-        backdropImg.src = speakerChar.storyImageUrl || speakerChar.imageUrl || owner.storyImageUrl || owner.imageUrl || '';
-        backdropImg.alt = speakerChar.nameJp;
+        const isLeftSpeaking = speakerChar.id === owner.id;
+        leftWrap.classList.toggle('vn-portrait-active', isLeftSpeaking);
+        leftWrap.classList.toggle('vn-portrait-dim', !isLeftSpeaking);
+        rightWrap.classList.toggle('vn-portrait-active', !isLeftSpeaking);
+        rightWrap.classList.toggle('vn-portrait-dim', isLeftSpeaking);
       }
 
       document.getElementById('story-speaker-name').textContent = speakerChar.nameJp;
@@ -1721,6 +1799,8 @@
 
     function closeStoryModal() {
       clearStoryTypewriter();
+      const leftVideo = document.getElementById('story-left-video');
+      if (leftVideo) leftVideo.pause();
       document.getElementById('story-modal').classList.add('hidden');
       document.getElementById('story-log-panel').classList.add('hidden');
       activeStory = null;
@@ -1851,9 +1931,32 @@
     function renderCharacterImageMarkup(char, imgClass = 'w-full h-full object-cover object-top') {
       if (!char.imageUrl) return `<div class="w-full h-full">${generateVisualPlaceholderSVG(char)}</div>`;
       return `
-        <img src="${char.imageUrl}" alt="${char.nameJp}" class="${imgClass}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <img src="${encodePath(char.imageUrl)}" alt="${char.nameJp}" class="${imgClass}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char)}</div>
       `;
+    }
+
+    function renderSubVisualMarkup(char, charIndex) {
+      if (char.subImageWebp || char.subImageJpg) {
+        const webpSrc = char.subImageWebp ? `<source srcset="${encodePath(char.subImageWebp)}" type="image/webp">` : '';
+        const jpgSrc = char.subImageJpg || char.subImageUrl || char.imageUrl;
+        const clickAttr = char.subVideoSrc ? `onclick="openSoloStory(${charIndex}, 0)" title="押すと No.001 4.mp4 をループ再生"` : '';
+        const cursorClass = char.subVideoSrc ? 'cursor-pointer group' : '';
+        return `
+          <button type="button" ${clickAttr} class="w-full h-full block relative ${cursorClass}">
+            <picture class="w-full h-full block">
+              ${webpSrc}
+              <img src="${encodePath(jpgSrc)}" alt="Detail" class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            </picture>
+            <div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>
+            ${char.subVideoSrc ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 bg-lab-cobalt/90 text-white font-mono text-[8px] tracking-wider">▶ LOOP</span>` : ''}
+          </button>
+        `;
+      }
+      if (char.subImageUrl) {
+        return `<img src="${encodePath(char.subImageUrl)}" alt="Detail" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>`;
+      }
+      return generateVisualPlaceholderSVG(char, true);
     }
 
     function renderQuickSelectBars() {
@@ -2026,6 +2129,50 @@
       `).join('');
     }
 
+    function renderPressedFlowerSvg() {
+      return `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0" aria-hidden="true">
+          <path d="M18 22 C18 28, 17 32, 16 35" stroke="#3B82F6" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="13" cy="29" rx="3.2" ry="1.5" transform="rotate(-28 13 29)" fill="#3B82F6" opacity="0.7"/>
+          <circle cx="18" cy="10" r="5" fill="#93C5FD" opacity="0.88"/>
+          <circle cx="25" cy="15" r="5" fill="#93C5FD" opacity="0.82"/>
+          <circle cx="22.5" cy="23" r="5" fill="#93C5FD" opacity="0.78"/>
+          <circle cx="13.5" cy="23" r="5" fill="#93C5FD" opacity="0.78"/>
+          <circle cx="11" cy="15" r="5" fill="#93C5FD" opacity="0.82"/>
+          <circle cx="18" cy="17" r="3.2" fill="#1D4ED8"/>
+        </svg>
+      `;
+    }
+
+    function renderMemoryFragments(char) {
+      const container = document.getElementById('dossier-memory-fragments');
+      const chipsEl = document.getElementById('memory-fragment-chips');
+      if (!container || !chipsEl) return;
+      const fragments = Array.isArray(char.memoryFragments) ? char.memoryFragments : [];
+
+      if (!fragments.length) {
+        container.classList.add('hidden');
+        chipsEl.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      const frag = fragments[0];
+      chipsEl.innerHTML = `
+        <button
+          type="button"
+          onclick="openSoloStory(currentDossierIndex, 0)"
+          class="memory-fragment-chip px-3 py-2 text-left flex items-center gap-2.5 cursor-pointer"
+        >
+          ${renderPressedFlowerSvg()}
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <span class="font-mono text-[9px] text-lab-cobalt tracking-wider">${frag.code || 'FRAG.01'} // LOOP</span>
+            <span class="font-serifJp text-[11px] text-lab-ink truncate">${frag.label || '押し花'}</span>
+          </div>
+        </button>
+      `;
+    }
+
     function openDossier(index) {
       currentDossierIndex = index;
       const char = CHARACTERS_DATA[index];
@@ -2042,9 +2189,7 @@
       document.getElementById('dossier-stamp').textContent = char.status === 'LOST' ? 'LOST RECORD' : (char.status === 'RESTRICTED' ? 'RESTRICTED' : 'VERIFIED');
 
       document.getElementById('dossier-main-visual').innerHTML = renderCharacterImageMarkup(char, 'w-full h-full object-cover object-top');
-      document.getElementById('dossier-sub-visual').innerHTML = char.subImageUrl
-        ? `<img src="${char.subImageUrl}" alt="Detail" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="hidden w-full h-full">${generateVisualPlaceholderSVG(char, true)}</div>`
-        : generateVisualPlaceholderSVG(char, true);
+      document.getElementById('dossier-sub-visual').innerHTML = renderSubVisualMarkup(char, index);
 
       document.getElementById('dossier-photo-caption').textContent = `FIG.01 - ${char.nameEn}`;
       document.getElementById('dossier-photo-date').textContent = `RECORDED: ${char.recordedDate || '2026.12.19'}`;
@@ -2058,6 +2203,8 @@
       } else {
         memoBox.classList.add('hidden');
       }
+
+      renderMemoryFragments(char);
 
       document.getElementById('dossier-tags').innerHTML = (char.tags || [char.affiliation, char.species]).map(tag => `
         <span class="px-2.5 py-1 bg-white border border-lab-borderDark font-sansJp text-[11px] text-lab-charcoal shadow-2xs"># ${tag}</span>
