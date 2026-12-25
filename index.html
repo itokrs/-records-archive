@@ -162,13 +162,6 @@
       opacity: 0.78;
       z-index: 5;
     }
-    .memory-fragment-chip {
-      position: relative;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(29, 78, 216, 0.35);
-      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.06);
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-    }
     .memory-fragment-chip:hover {
       transform: translateY(-2px) rotate(0deg);
       border-color: #1D4ED8;
@@ -437,8 +430,7 @@
           </div>
         </div>
 
-
-        <div class="mt-6 pt-4 border-t border-dashed border-lab-borderDark">
+                <div class="mt-6 pt-4 border-t border-dashed border-lab-borderDark">
           <p class="font-mono text-[10px] text-lab-muted tracking-widest mb-2.5">CLASSIFICATION TAGS // 分類ラベル</p>
           <div id="dossier-tags" class="flex flex-wrap gap-2"></div>
         </div>
@@ -607,7 +599,7 @@
               </button>
             </div>
             <p id="story-video-fallback" class="hidden mt-2 text-[11px] font-mono text-red-700 bg-red-50 border border-red-200 px-2.5 py-1.5">
-              No.001 4.mp4 を読み込めませんでした。file:// 直開きの場合は Live Server 等で開くか、プロパティの「許可する」を確認してください。
+              ループ動画（No.001 4.mp4 / No.002 4.mp4 / No.003 4.mp4 / No.004 4.mp4）を読み込めませんでした。file:// 直開きの場合は Live Server 等で開くか、プロパティの「許可する」を確認してください。
             </p>
           </div>
         </div>
@@ -919,9 +911,51 @@
         imageUrl: 'No.002.webp',
         storyImageUrl: 'No.002 3.webp',
         subImageUrl: 'No.002 2.webp',
+        subImageWebp: 'No.002 3.webp',
+        subImageJpg: 'No.002 3.jpg',
+        subVideoSrc: 'No.002 4.mp4',
+        extraPinnedImage: 'No.002 2.webp',
+        extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
         memo: '糸目って...いいっすよね\n攫いやがれください',
         tags: ['観察課', '適合性A', 'A区分', 'OC'],
-        memoryFragments: [],
+        memoryFragments: [
+          {
+            code: 'FRAG.01',
+            label: '書庫の残業 // No.002 4.mp4 (LOOP)',
+            source: 'ARCHIVE_LOG_02',
+            videoSrc: 'No.002 4.mp4',
+            quote: '「……あれ、もうこんな時間？」',
+            lines: [
+              '……あれ、もうこんな時間？',
+              'うわ、全然終わってないじゃん。参ったなぁ……。',
+              'あはは、いや、別に君に言ってるわけじゃないよ。ちょっと独り言。気にしないで。',
+              '……そういえばさ。',
+              '君は今日、何か覚えてる？',
+              '朝に飲んだものとか、誰かと交わした何気ない会話とか。帰り道に見た空の色とかさ。そんな、わざわざ記録に残すほどでもないようなこと。',
+              '俺はね、そういうのが結構好きなんだ。',
+              '大きな出来事じゃなくてもいい。誰かが笑ったとか、いつもより少し早く目が覚めたとか。昨日までそこにあったものが、今日もちゃんとそこにあるって分かるだけで、なんだか安心するんだよね。',
+              '……変かな？',
+              'この施設には、たくさんの記録があるんだ。誰かが大切にしていたものも、誰にも知られずに消えてしまったものも。俺たちはそれを拾い集めて、整理して、残している。',
+              'でもさ。',
+              '記録に残っていることと、誰かが覚えていることって、同じじゃないんだよ。',
+              '名前も、声も、顔も。そこにいたという事実さえ、誰かの記憶からこぼれ落ちてしまうことがある。',
+              '……俺は、それが嫌なんだと思う。',
+              'だから、こうして毎日記録をつけてる。',
+              '忘れないために。なかったことにしないために。',
+              '……なんて、ちょっと格好つけすぎかな。あはは。',
+              'それにしても、君は今、何をしてるんだろうね。',
+              '俺がこうして書類と睨めっこしている間にも、君の時間は進んでいるんだろうな。',
+              'もしかしたら、何か楽しいことがあったかもしれないし、反対に、ちょっと嫌なことがあったかもしれない。',
+              '俺には分からないけど。',
+              '……でも、いつか君が今日のことを忘れてしまっても。',
+              '今日という日が、確かに君のものだったことくらいは、覚えていてほしいな。',
+              '……さて、と。',
+              'そろそろ仕事に戻らないと。千歳さんに見つかったら、また書類が増えそうだし。',
+              'ふふ。じゃあ、またね。',
+              '君の今日にも、ちゃんと続きがありますように。'
+            ]
+          }
+        ],
         summary: '記憶保管庫の地下書庫に勤務する記録官。世界から忘れ去られた人物や、記録上から消失した存在を"認識し続ける"能力を持つ。\n\n街や過去について他者に説明しようとすると、原因不明の頭痛が生じる。',
         additionalRecords: [
           {
@@ -1140,9 +1174,57 @@
         visualTheme: 'core-sphere',
         imageUrl: 'No.003.webp',
         subImageUrl: 'No.003 2.webp',
+        subImageWebp: 'No.003 3.webp',
+        subImageJpg: 'No.003 3.jpg',
+        subVideoSrc: 'No.003 4.mp4',
+        extraPinnedImage: 'No.003 2.webp',
+        extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
         memo: '見た目は子供！中身はおやじ！！\nその名は探名探偵▓▓▓！',
         tags: ['全区分', '適合性S＋', '主席記録官', '創設者', 'OC'],
-        memoryFragments: [],
+                memoryFragments: [
+          {
+            code: 'FRAG.01',
+            label: '書庫の記録 // No.003 4.mp4 (LOOP)',
+            source: 'ARCHIVE_LOG_03',
+            videoSrc: 'No.003 4.mp4',
+            quote: '「……ああ、いたんだ。」',
+            lines: [
+              "……ああ、いたんだ。",
+              "ふふ。いや、別に驚かせるつもりはなかったんだけどね。",
+              "少し手が空いたから、君のことを思い出したんだ。",
+              "……ねえ。君は、自分がここにいる理由を考えたことはある？",
+              "どうして今ここにいて、どうしてその名前を持っていて、どうして今日まで生きてきたのか。",
+              "ああ、難しく考えなくていいよ。別に答えを求めているわけじゃないんだ。",
+              "ただ、少し気になっただけ。",
+              "僕はね、昔から記録というものが好きだったんだ。",
+              "誰かが書き残した日記。使い古された道具。宛先のない手紙。もう誰も覚えていないような、何でもない出来事。",
+              "そういうものには、必ず誰かがいた痕跡が残っている。",
+              "たとえ持ち主がいなくなっても、名前が失われても、そこにあったという事実まで消えてしまうわけじゃない。",
+              "……少なくとも、僕はそう思っているよ。",
+              "だから、この場所を作ったんだ。",
+              "忘れられたものを集めて、残して、いつか誰かが見つけられるように。",
+              "大層な理想に聞こえるかな？",
+              "ふふ。実際は、もっと単純な理由だったのかもしれね。",
+              "僕はただ、なくなってしまうのが惜しかったんだ。",
+              "……ああ、そうだ。",
+              "君も、ひとつ記録を残していかない？",
+              "大切なことじゃなくていい。誰かに誇れるようなことでなくてもいい。",
+              "今日食べたものでも、好きな景色でも、どうでもいいと思っていることでも。",
+              "君が君として過ごした、その証拠を。",
+              "……なんてね。",
+              "別に強制するつもりはないよ。記録するかどうかは君の自由だ。",
+              "ただ、僕は知っているんだ。",
+              "どれほど小さなものでも、失われてから初めて、その価値に気づくことがあるって。",
+              "だからさ。",
+              "君がここにいたことを、僕に教えてよ。",
+              "……ふふ。",
+              "さて、少し喋りすぎたかな。",
+              "仕事に戻らないと。記録官が記録を放っておくわけにもいかないからね。",
+              "また気が向いたら話そう。",
+              "君の記録が増えていくのを、楽しみにしているよ。"
+            ]
+          }
+        ],
         summary: '記憶保管庫の創設者であり、現主席記録官。\n施設の設立から運営まで担い、記録の管理や職員の監督に加え、独自の能力を創出し、他者へ付与する権限をもつ唯一の人物。\n\n能力を得る対価として肉体年齢を差し出しており、現在の身体は少年相当。\n\n本人はこの外見を特に気にしていない。むしろ面白がっている。',
         additionalRecords: [
           {
@@ -1368,9 +1450,62 @@
         visualTheme: 'glass-prism',
         imageUrl: 'No.004.webp',
         subImageUrl: 'No.004 2.webp',
+        subImageWebp: 'No.004 3.webp',
+        subImageJpg: 'No.004 3.jpg',
+        subVideoSrc: 'No.004 4.mp4',
+        extraPinnedImage: 'No.004 2.webp',
+        extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
         memo: '人外っていいよねって話\n攫え!!🫵',
         tags: ['被検体', '観察対象', '能力値未知'],
-        memoryFragments: [],
+                memoryFragments: [
+          {
+            code: 'FRAG.01',
+            label: '夜の散歩 // No.004 4.mp4 (LOOP)',
+            source: 'ARCHIVE_LOG_04',
+            videoSrc: 'No.004 4.mp4',
+            quote: '「……あ。いた。」',
+            lines: [
+              "……あ。",
+              "いた。",
+              "……こんばんは。",
+              "ぼくね、いま、おさんぽしてる。",
+              "ここ、夜になると静かになるんだよ。",
+              "みんな、お部屋に戻ったり、お仕事を終わらせたりして。昼間はたくさん聞こえる足音も、話し声も、今はあんまり聞こえない。",
+              "……ぼくは、この時間がすき。",
+              "あっちにね、星が見えるところがあるんだ。",
+              "ほら。",
+              "……きれいでしょ。",
+              "ぼく、星を見るのがすき。",
+              "遠くにあるのに、ちゃんと見えるから。",
+              "触れないし、声も聞こえないけど、そこにあるって分かる。",
+              "……なんだか、不思議。",
+              "ねえ。",
+              "君のところにも、星はある？",
+              "同じ星が見えてるのかな。",
+              "もし同じだったら、ちょっといいね。",
+              "だって、離れていても、同じものを見てるってことでしょ。",
+              "……あ。",
+              "あの星、さっきより少し明るくなった。",
+              "気のせいかな。",
+              "ぼくには、よくわからないや。",
+              "でも、きれいだからいいの。",
+              "……ねえ、君。",
+              "ぼくのこと、覚えてる？",
+              "……ううん。",
+              "なんでもない。",
+              "忘れてもいいよ。",
+              "でも、またここに来たときに、ぼくを見つけてくれたらうれしい。",
+              "ぼくも、君を見つけるから。",
+              "……そろそろ戻ろうかな。",
+              "凪が探してるかもしれないし。",
+              "千歳には、また散歩してたのって言われそう。",
+              "ふふ。",
+              "じゃあね。",
+              "また星が見える日に。",
+              "……おやすみ。"
+            ]
+          }
+        ],
         summary: '忘却の街の水中区域にて発見された、既存の生物分類に該当しない未確認存在\n\n身体構造や生態について不可解な点が多い\n\n外見は少年に類似しているが人間であることの示す確証は得られていない',
         additionalRecords: [
           {
@@ -1458,26 +1593,65 @@
                 conversations: [
                   {
                     targetId: 'No.001',
-                    lines: [
-                      { speaker: 'No.004', text: '「……なぎ？ ……わからない。どうして、いつも、うしろにいるのか。」' },
-                      { speaker: 'No.001', text: '「ふふ、気がついたらそこにいらっしゃいましたからね。お茶の香り、お好きですか？」' },
-                      { speaker: 'No.004', text: '「すき。あめのひ、みたいだから。……となり、おちつく。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: 'となりの温度',
+                        lines: [
+                            { speaker: 'No.004', text: '「……凪」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
+                            { speaker: 'No.001', text: '「はい、どうしました？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「ここ、いてもいい？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
+                            { speaker: 'No.001', text: '「もちろん。どうぞ」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 笑顔.webp' },
+                            { speaker: 'No.004', text: '「……凪のとなり、すき」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 困り顔.webp' },
+                            { speaker: 'No.001', text: '「ふふ。そうですか」', leftImg: 'No.004 真顔.webp', rightImg: 'No.001 笑顔.webp' },
+                            { speaker: 'No.004', text: '「……あったかい」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
+                            { speaker: 'No.001', text: '「それはよかったです」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 笑顔.webp' }
+                          ]
+                      }
                     ]
                   },
                   {
                     targetId: 'No.002',
-                    lines: [
-                      { speaker: 'No.004', text: '「……あかるいひと。こえ、おおきい。」' },
-                      { speaker: 'No.002', text: '「おっ、今日も水場から出てきたな。ほら、軽食だぞ。」' },
-                      { speaker: 'No.004', text: '「……ぼく、おなかへらないのに。でも、すこし、あたたかい。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: 'ひなたのような人',
+                        lines: [
+                            { speaker: 'No.004', text: '「……陽向」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 デフォルト.webp' },
+                            { speaker: 'No.002', text: '「ん？どうしたの？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 笑顔.webp' },
+                            { speaker: 'No.004', text: '「いつも、何か食べてる」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 驚いた顔.webp' },
+                            { speaker: 'No.002', text: '「えっ、そうかな？まぁ、好きだけど！」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 笑顔.webp' },
+                            { speaker: 'No.004', text: '「それ、おいしい？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
+                            { speaker: 'No.002', text: '「おいしいよ！食べてみる？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 笑顔.webp' },
+                            { speaker: 'No.004', text: '「……いらない」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
+                            { speaker: 'No.002', text: '「そっか。無理には勧めないよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「でも、陽向はすき」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 照れ顔.webp' },
+                            { speaker: 'No.002', text: '「えっ！？お、俺のこと！？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 パニック顔.webp' }
+                          ]
+                      }
                     ]
                   },
                   {
                     targetId: 'No.003',
-                    lines: [
-                      { speaker: 'No.004', text: '「……ずっと、みてくるひと。めが、きらきらしてる。」' },
-                      { speaker: 'No.003', text: '「だって君、すごく珍しいんだもん。お昼寝の場所は快適？」' },
-                      { speaker: 'No.004', text: '「……よくわからない。でも、おちつく。」' }
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '知らないことば',
+                        lines: [
+                            { speaker: 'No.004', text: '「……千歳」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 デフォルト.webp' },
+                            { speaker: 'No.003', text: '「おや、どうしたの？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                            { speaker: 'No.004', text: '「ぼくは、なに？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 驚いた顔.webp' },
+                            { speaker: 'No.003', text: '「君は君だよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 デフォルト.webp' },
+                            { speaker: 'No.004', text: '「それは、なまえ？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                            { speaker: 'No.003', text: '「名前というより、答えかな」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                            { speaker: 'No.004', text: '「……わからない」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 困り顔.webp' },
+                            { speaker: 'No.003', text: '「今はわからなくてもいいんじゃない？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                            { speaker: 'No.004', text: '「いつか、わかる？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                            { speaker: 'No.003', text: '「さあね。僕にもわからないよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                            { speaker: 'No.004', text: '「……千歳も、わからないことあるんだ」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 驚いた顔.webp' },
+                            { speaker: 'No.003', text: '「もちろん。俺だってなんでも知ってるわけじゃないからね」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' }
+                          ]
+                      }
                     ]
                   }
                 ]
@@ -1627,7 +1801,7 @@
       if (!char) return;
       const frags = Array.isArray(char.memoryFragments) ? char.memoryFragments : [];
       const frag = frags[fragIndex] || frags[0];
-      const videoSrc = (frag && frag.videoSrc) || char.subVideoSrc || 'No.001 4.mp4';
+      const videoSrc = (frag && frag.videoSrc) || char.subVideoSrc || (char.id === 'No.002' ? 'No.002 4.mp4' : (char.id === 'No.003' ? 'No.003 4.mp4' : (char.id === 'No.004' ? 'No.004 4.mp4' : 'No.001 4.mp4')));
 
       const rawLines = frag && frag.lines && frag.lines.length
         ? frag.lines
@@ -1998,7 +2172,8 @@
       if (char.subImageWebp || char.subImageJpg) {
         const webpSrc = char.subImageWebp ? `<source srcset="${encodePath(char.subImageWebp)}" type="image/webp">` : '';
         const jpgSrc = char.subImageJpg || char.subImageUrl || char.imageUrl;
-        const clickAttr = char.subVideoSrc ? `onclick="openSoloStory(${charIndex}, 0)" title="押すと No.001 4.mp4 をループ再生"` : '';
+        const vidName = char.subVideoSrc || 'LOOP';
+        const clickAttr = char.subVideoSrc ? `onclick="openSoloStory(${charIndex}, 0)" title="押すと ${vidName} をループ再生"` : '';
         const cursorClass = char.subVideoSrc ? 'cursor-pointer group' : '';
         return `
           <button type="button" ${clickAttr} class="w-full h-full block relative ${cursorClass}">
@@ -2187,50 +2362,6 @@
       `).join('');
     }
 
-    function renderPressedFlowerSvg() {
-      return `
-        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0" aria-hidden="true">
-          <path d="M18 22 C18 28, 17 32, 16 35" stroke="#3B82F6" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="29" rx="3.2" ry="1.5" transform="rotate(-28 13 29)" fill="#3B82F6" opacity="0.7"/>
-          <circle cx="18" cy="10" r="5" fill="#93C5FD" opacity="0.88"/>
-          <circle cx="25" cy="15" r="5" fill="#93C5FD" opacity="0.82"/>
-          <circle cx="22.5" cy="23" r="5" fill="#93C5FD" opacity="0.78"/>
-          <circle cx="13.5" cy="23" r="5" fill="#93C5FD" opacity="0.78"/>
-          <circle cx="11" cy="15" r="5" fill="#93C5FD" opacity="0.82"/>
-          <circle cx="18" cy="17" r="3.2" fill="#1D4ED8"/>
-        </svg>
-      `;
-    }
-
-    function renderMemoryFragments(char) {
-      const container = document.getElementById('dossier-memory-fragments');
-      const chipsEl = document.getElementById('memory-fragment-chips');
-      if (!container || !chipsEl) return;
-      const fragments = Array.isArray(char.memoryFragments) ? char.memoryFragments : [];
-
-      if (!fragments.length) {
-        container.classList.add('hidden');
-        chipsEl.innerHTML = '';
-        return;
-      }
-
-      container.classList.remove('hidden');
-      const frag = fragments[0];
-      chipsEl.innerHTML = `
-        <button
-          type="button"
-          onclick="openSoloStory(currentDossierIndex, 0)"
-          class="memory-fragment-chip px-3 py-2 text-left flex items-center gap-2.5 cursor-pointer"
-        >
-          ${renderPressedFlowerSvg()}
-          <div class="min-w-0 flex flex-col gap-0.5">
-            <span class="font-mono text-[9px] text-lab-cobalt tracking-wider">${frag.code || 'FRAG.01'} // LOOP</span>
-            <span class="font-serifJp text-[11px] text-lab-ink truncate">${frag.label || '押し花'}</span>
-          </div>
-        </button>
-      `;
-    }
-
     function openDossier(index) {
       currentDossierIndex = index;
       const char = CHARACTERS_DATA[index];
@@ -2275,9 +2406,6 @@
           extraPinVisual.innerHTML = '';
         }
       }
-
-      renderMemoryFragments(char);
-
       document.getElementById('dossier-tags').innerHTML = (char.tags || [char.affiliation, char.species]).map(tag => `
         <span class="px-2.5 py-1 bg-white border border-lab-borderDark font-sansJp text-[11px] text-lab-charcoal shadow-2xs"># ${tag}</span>
       `).join('');
@@ -2326,4 +2454,135 @@
           btn.classList.remove('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
         } else {
           btn.classList.remove('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
-          btn.classList.add('bg-lab-bg', 'text-lab-charcoal', 'border-la
+          btn.classList.add('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
+        }
+      });
+      renderAdditionalBlocks(char.additionalRecords || [], key);
+    }
+
+    function buildSingleAdditionalCardHtml(card, idx) {
+      const btnId = `copy-btn-${card.sectionKey}-${idx}`;
+      const encoded = card.isPrompt ? encodeURIComponent(card.value) : '';
+      const headerRight = card.isPrompt
+        ? `<div class="flex items-center gap-2.5 shrink-0">
+             <button id="${btnId}" type="button" onclick="copyPromptText('${encoded}', '${btnId}')" class="px-2.5 py-0.5 font-mono text-[10px] border border-lab-cobalt text-lab-cobalt bg-white hover:bg-lab-cobalt hover:text-white transition-colors">
+               <span>COPY</span>
+             </button>
+             <span class="font-mono text-[9px] text-lab-muted tracking-wider">DOC_REF</span>
+           </div>`
+        : `<span class="font-mono text-[9px] text-lab-muted tracking-wider shrink-0">DOC_REF</span>`;
+
+      const isPersonalityCard = card.sectionKey === 'PERSONALITY' && /PERSONALITY/i.test(card.title || '');
+      const scrollBoxClass = isPersonalityCard ? 'max-h-[340px] overflow-y-auto pr-2' : '';
+
+      let bodyHtml = '';
+      if (card.isRelationship && Array.isArray(card.conversations)) {
+        bodyHtml = `
+          <div class="space-y-3">
+            ${card.conversations.map((conv, cIdx) => {
+              const target = getCharacterById(conv.targetId);
+              const label = target ? (target.id === 'No.004' ? `${target.id} ${target.nameJp}` : `${target.id} ${target.shortName}`) : conv.targetId;
+              const episodes = getConversationEpisodes(conv);
+              return `
+                <div class="border border-lab-border bg-lab-bg/60 p-3">
+                  <div class="font-mono text-[11px] text-lab-ink font-medium mb-2 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-lab-cobalt"></span>
+                    <span>${label}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${episodes.map((ep, eIdx) => `
+                      <button
+                        type="button"
+                        onclick="openRelationshipStory(${currentDossierIndex}, ${cIdx}, ${eIdx})"
+                        class="px-3 py-1.5 border border-lab-borderDark bg-white hover:border-lab-cobalt hover:bg-lab-cobaltTint text-lab-ink hover:text-lab-cobalt font-mono text-xs flex items-center gap-1.5 transition-colors"
+                      >
+                        <span class="text-lab-cobalt">▶</span>
+                        <span>${ep.code || `EP.${String(eIdx + 1).padStart(2, '0')}`}</span>
+                        ${ep.title ? `<span class="font-sansJp text-[11px] text-lab-charcoal">${ep.title}</span>` : ''}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (card.subItems && card.subItems.length > 0) {
+        bodyHtml = `<div class="space-y-3 text-xs text-lab-charcoal ${scrollBoxClass}">${card.subItems.map(item => `
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-3 py-2 border-b border-lab-border/50 last:border-b-0">
+            <span class="font-mono text-[11px] font-medium text-lab-cobalt shrink-0">${item.label}</span>
+            <span class="font-sansJp text-xs leading-relaxed text-lab-charcoal sm:text-right whitespace-pre-line">${item.value}</span>
+          </div>
+        `).join('')}</div>`;
+      } else if (card.bulletItems && card.bulletItems.length > 0) {
+        bodyHtml = `<ul class="space-y-1.5 text-xs sm:text-sm text-lab-charcoal list-disc list-inside marker:text-lab-cobalt font-sansJp leading-relaxed">${card.bulletItems.map(item => `<li>${item}</li>`).join('')}</ul>`;
+      } else if (card.isPrompt) {
+        bodyHtml = `<p class="font-mono text-xs leading-relaxed text-lab-charcoal select-all break-words whitespace-pre-line">${card.value}</p>`;
+      } else {
+        bodyHtml = `<p class="font-sansJp text-xs sm:text-sm leading-7 text-lab-charcoal whitespace-pre-line ${scrollBoxClass}">${card.value}</p>`;
+      }
+
+      return `
+        <article class="bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#e2e8f0]">
+              <h4 class="font-mono text-xs sm:text-[13px] font-medium text-[#1d4ed8] tracking-wide">${card.title}</h4>
+              ${headerRight}
+            </div>
+            ${bodyHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAdditionalBlocks(records, filterKey) {
+      const contentEl = document.getElementById('additional-content');
+      const targetRecords = filterKey === 'ALL' ? records : records.filter(r => r.key === filterKey);
+      const grouped = targetRecords.map(rec => ({
+        sectionKey: rec.key,
+        cards: Array.isArray(rec.subCards) && rec.subCards.length
+          ? rec.subCards.map((sc, sIdx) => ({
+              sectionKey: rec.key,
+              cardIndex: sIdx,
+              title: sc.code,
+              value: sc.value || '',
+              isPrompt: !!sc.isPrompt,
+              isRelationship: !!sc.isRelationship,
+              conversations: sc.conversations || null,
+              subItems: sc.subItems || null,
+              bulletItems: sc.bulletItems || null
+            }))
+          : [{ sectionKey: rec.key, cardIndex: 0, title: rec.label, value: rec.content || '', isPrompt: false, isRelationship: false, conversations: null, subItems: null, bulletItems: null }]
+      }));
+
+      if (filterKey === 'ALL') {
+        let runningIdx = 0;
+        contentEl.innerHTML = `<div class="space-y-4">${grouped.map(g => `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${g.cards.map(c => buildSingleAdditionalCardHtml(c, runningIdx++)).join('')}</div>`).join('')}</div>`;
+        return;
+      }
+      const flatCards = grouped.flatMap(g => g.cards);
+      contentEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${flatCards.map((c, i) => buildSingleAdditionalCardHtml(c, i)).join('')}</div>`;
+    }
+
+    function navigateDossier(direction) {
+      const total = CHARACTERS_DATA.length;
+      openDossier((currentDossierIndex + direction + total) % total);
+    }
+
+    function closeDossier() {
+      document.getElementById('dossier-view').classList.add('hidden');
+      document.getElementById('list-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToList() {
+      closeDossier();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCharacterGrid();
+      startLoadingSequence();
+    });
+  </script>
+</body>
+</html>
