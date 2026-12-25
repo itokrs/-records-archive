@@ -414,17 +414,25 @@
             </div>
           </div>
 
-          <div class="mt-6 sm:mt-0 sm:relative sm:-mt-14 flex flex-row items-end justify-between gap-2.5 sm:gap-4 z-10 pointer-events-auto">
-            <div id="dossier-memo-box" class="w-[46%] sm:w-56 shrink-0 bg-[#F4F3EE] border border-[#DCD9CE] p-2.5 sm:p-3.5 shadow-sm transform -rotate-1 sm:rotate-1 relative">
+          <div class="mt-6 sm:mt-0 sm:relative sm:-mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 z-10 pointer-events-auto">
+            <div id="dossier-memo-box" class="w-full sm:w-52 shrink-0 bg-[#F4F3EE] border border-[#DCD9CE] p-2.5 sm:p-3.5 shadow-sm transform -rotate-1 sm:rotate-1 relative">
               <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
               <p class="font-mono text-[8px] sm:text-[9px] text-lab-cobalt tracking-widest mb-1">FIELD NOTE // MEMO</p>
               <p id="dossier-memo-text" class="font-serifJp text-[11px] sm:text-xs leading-relaxed text-lab-charcoal whitespace-pre-line"></p>
             </div>
 
-            <div class="w-[50%] sm:w-40 max-w-[168px] shrink-0 bg-white p-1.5 sm:p-2 pb-3 sm:pb-4 border border-lab-borderDark shadow-md transform rotate-2 relative">
-              <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-3"></div>
-              <div id="dossier-sub-visual" class="aspect-square w-full bg-lab-panel border border-lab-border overflow-hidden flex items-center justify-center"></div>
-              <p class="font-mono text-[8px] text-lab-muted mt-1 sm:mt-1.5 text-right tracking-wider">FIG.02 // DETAIL</p>
+            <div class="flex items-end justify-end relative">
+              <div id="dossier-extra-pin-box" class="hidden w-32 sm:w-36 bg-white p-1.5 pb-3 border border-lab-borderDark shadow-md transform -rotate-3 relative z-10 -mr-5 sm:-mr-6 translate-y-2">
+                <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
+                <div id="dossier-extra-pin-visual" class="aspect-square w-full bg-lab-panel border border-lab-border overflow-hidden flex items-center justify-center"></div>
+                <p id="dossier-extra-pin-caption" class="font-mono text-[8px] text-lab-muted mt-1 text-right tracking-wider">FIG.03 // EYE CLOSE-UP</p>
+              </div>
+
+              <div class="w-36 sm:w-40 max-w-[168px] shrink-0 bg-white p-1.5 sm:p-2 pb-3 sm:pb-4 border border-lab-borderDark shadow-md transform rotate-2 relative z-20">
+                <div class="cobalt-pin absolute -top-1.5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-3"></div>
+                <div id="dossier-sub-visual" class="aspect-square w-full bg-lab-panel border border-lab-border overflow-hidden flex items-center justify-center"></div>
+                <p class="font-mono text-[8px] text-lab-muted mt-1 sm:mt-1.5 text-right tracking-wider">FIG.02 // DETAIL</p>
+              </div>
             </div>
           </div>
         </div>
@@ -574,12 +582,12 @@
             </div>
           </div>
 
-          <div id="story-dialogue-box" class="relative z-30 border border-lab-borderDark/80 shadow-[0_6px_20px_-10px_rgba(17,19,24,0.12)] px-4 sm:px-6 pt-12 sm:pt-14 pb-4 sm:pb-5 min-h-[144px] sm:min-h-[164px] flex flex-col justify-between" style="background:rgba(255,255,255,0.96);opacity:1;mix-blend-mode:normal;">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 text-white font-mono text-[10px] sm:text-[11px] tracking-wider" style="background:#1D4ED8;background-color:#1D4ED8;opacity:1;">
-                <span id="story-speaker-name" class="font-serifJp font-medium">汐見 凪</span>
-                <span id="story-speaker-id" class="opacity-85">No.001</span>
-              </div>
+          <div id="story-dialogue-box" class="relative z-30 border border-lab-borderDark/80 shadow-[0_6px_20px_-10px_rgba(17,19,24,0.12)] px-4 sm:px-6 pt-6 sm:pt-7 pb-4 sm:pb-5 min-h-[132px] sm:min-h-[150px] flex flex-col justify-between" style="background:rgba(255,255,255,0.96);opacity:1;mix-blend-mode:normal;">
+            <div class="absolute -top-3.5 left-3 sm:left-5 z-40 inline-flex items-center gap-2 px-3 py-1 text-white font-mono text-[10px] sm:text-[11px] tracking-wider shadow-sm" style="background:#1D4ED8;background-color:#1D4ED8;opacity:1;">
+              <span id="story-speaker-name" class="font-serifJp font-medium">汐見 凪</span>
+              <span id="story-speaker-id" class="opacity-85">No.001</span>
+            </div>
+            <div class="flex items-center justify-end gap-2 mb-1.5">
               <span class="font-mono text-[9px] sm:text-[10px] text-lab-muted">
                 TAP TO ADVANCE
               </span>
@@ -656,9 +664,11 @@
         imageUrl: 'No.001.webp',
         storyImageUrl: 'No.001 デフォルト.webp',
         subImageUrl: 'No.001 2.webp',
-        subImageWebp: 'No.001 5.webp',
-        subImageJpg: 'No.001 5.jpg',
+        subImageWebp: 'No.001 3.webp',
+        subImageJpg: 'No.001 3.jpg',
         subVideoSrc: 'No.001 4.mp4',
+        extraPinnedImage: 'No.001 2.webp',
+        extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
         memo: 'NGなし代理ちゃん♪\n攫ってください！！',
         tags: ['観察課', '適合性S', 'A区分', '代理'],
         memoryFragments: [
@@ -2202,6 +2212,20 @@
         document.getElementById('dossier-memo-text').textContent = memoText;
       } else {
         memoBox.classList.add('hidden');
+      }
+
+      const extraPinBox = document.getElementById('dossier-extra-pin-box');
+      const extraPinVisual = document.getElementById('dossier-extra-pin-visual');
+      const extraPinCaption = document.getElementById('dossier-extra-pin-caption');
+      if (extraPinBox && extraPinVisual) {
+        if (char.extraPinnedImage) {
+          extraPinBox.classList.remove('hidden');
+          extraPinVisual.innerHTML = `<img src="${encodePath(char.extraPinnedImage)}" alt="Extra Pin" class="w-full h-full object-cover object-center" onerror="this.style.display='none';">`;
+          if (extraPinCaption) extraPinCaption.textContent = char.extraPinnedCaption || 'FIG.03 // PINNED';
+        } else {
+          extraPinBox.classList.add('hidden');
+          extraPinVisual.innerHTML = '';
+        }
       }
 
       renderMemoryFragments(char);
