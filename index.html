@@ -192,7 +192,6 @@
       overflow-y: auto;
       padding-right: 4px;
     }
-
   </style>
   <script>
     if ('scrollRestoration' in history) {
@@ -295,7 +294,7 @@
             <span>ARCHIVE STATUS: <strong class="font-medium text-lab-ink">ONLINE</strong></span>
           </div>
           <div>
-            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">04</strong></span>
+            <span>REGISTERED SUBJECTS: <strong id="header-count" class="font-medium text-lab-cobalt">05</strong></span>
           </div>
         </div>
 
@@ -358,13 +357,16 @@
             <button onclick="setAffiliationFilter('特例封印棟')" data-filter="特例封印棟" class="filter-btn px-2 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
               特例封印棟
             </button>
+            <button onclick="setAffiliationFilter('管理課')" data-filter="管理課" class="filter-btn px-2 py-1.5 border border-lab-border bg-lab-bg text-lab-charcoal hover:border-lab-cobalt transition-colors">
+              管理課
+            </button>
           </div>
         </div>
       </div>
 
       <div class="pt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-lab-muted">
         <p>※ 各ファイルカードを選択すると、該当被験体の個人電子カルテおよび付随資料（見開き閲覧モード）が開きます。</p>
-        <p id="showing-count-label">DISPLAYING: 4 / 4 RECORDS</p>
+        <p id="showing-count-label">DISPLAYING: 5 / 5 RECORDS</p>
       </div>
     </section>
 
@@ -456,7 +458,7 @@
           </div>
         </div>
 
-                <div class="mt-6 pt-4 border-t border-dashed border-lab-borderDark">
+        <div class="mt-6 pt-4 border-t border-dashed border-lab-borderDark">
           <p class="font-mono text-[10px] text-lab-muted tracking-widest mb-2.5">CLASSIFICATION TAGS // 分類ラベル</p>
           <div id="dossier-tags" class="flex flex-wrap gap-2"></div>
         </div>
@@ -709,7 +711,7 @@
               '私が覚えていなくても、私の知らないところで、私を覚えている人がいるのかもしれませんね。',
               '……ふふ。',
               'もし、あなたが私のことを覚えていてくれるのなら。',
-              'それは、少しだけ嬉しいことなのかもしれません。',
+              'それは、少しだけ嬉しいことなのかもしれませんね。',
               '……さて。そろそろ仕事に戻りましょうか。'
             ]
           }
@@ -793,9 +795,8 @@
                   '押し花の手入れ',
                   '就寝前にその日出会った人物について思い返す'
                 ]
-              }
-            ,
-                {
+              },
+              {
                 code: '04 // EVERYDAY LIFE / 日常',
                 isRelationship: true,
                 conversations: [
@@ -862,20 +863,14 @@
                   }
                 ]
               }
-              ]
+            ]
           },
           {
             key: 'ABILITY',
             label: 'ABILITY / 特殊能力',
             subCards: [
-              {
-                code: '01 // ABILITY / 能力',
-                value: '《残響知覚》\n遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を視覚化する能力。'
-              },
-              {
-                code: '02 // DETAIL / 詳細',
-                value: '持ち主が目にした情景だけでなく、その瞬間に抱いていた感情や周囲の音、空気感なども断片的に知覚できる。同じ人物に由来する複数の物品から記憶を読み取ることで、断片を繋ぎ合わせ、過去の出来事をより鮮明に辿ることも可能。'
-              },
+              { code: '01 // ABILITY / 能力', value: '《残響知覚》\n遺失物や古い手記に触れることで、持ち主が最後に抱いていた情景の断片を視覚化する能力。' },
+              { code: '02 // DETAIL / 詳細', value: '持ち主が目にした情景だけでなく、その瞬間に抱いていた感情や周囲の音、空気感なども断片的に知覚できる。同じ人物に由来する複数の物品から記憶を読み取ることで、断片を繋ぎ合わせ、過去の出来事をより鮮明に辿ることも可能。' },
               {
                 code: '03 // DISADVANTAGES / デメリット',
                 bulletItems: [
@@ -892,22 +887,10 @@
             key: 'HISTORY',
             label: 'HISTORY / 過去・経歴',
             subCards: [
-              {
-                code: '01 // CHILDHOOD / 幼少期¿?',
-                value: '本人に当時の記憶はなく、公的な記録もすべて消失しているため、あくまで陽向の反応や彼女の残された癖から推測されている断片に過ぎない。\n\nかつての凪は日本の雨の多い静かな街で、両親とともに暮らす黒髪の少女だった。その家庭に、殴られたり怒鳴られたりするような分かりやすい虐待はなかった。けれど、温かい食卓や「おかえり」の声、頭を撫でられるような温度も、そこには一切存在しなかった。\n\n生活に最低限必要な衣食住だけが整えられ、両親は仕事や外聞ばかりに目を向けている。彼女がどれほど静かに息を潜めていても、何かを望んでも、誰も気づかない。名前を呼ばれるのは、本当に必要な連絡があるときだけ。そんな「透明な人間」のように扱われる日々の中で、凪はいつの間にか、他人の顔色や声色のわずかな変化から空気を読むことだけを覚えていった。\n\n誰かに愛されたという記憶も、大切にされたという痕跡も残っていない。後に記憶保管庫の台帳に記された「愛された記録なし」という一文は、大災害によって記録が消えたからではなく、おそらく最初から、そんな記録など存在しなかったからだと思われている。'
-              },
-              {
-                code: '02 // SCAR / トラウマ',
-                value: '20XX年、世界規模の大災害《大忘却（グレート・ロス）》が発生。かつての日本は「忘却の街」として世界から切り離され、地図からも人々の記憶からも消え去っていった。\n\n元々、誰からも関心を持たれていなかった凪は、街が忘却に飲み込まれ始めたとき、誰よりも早く「自分が何者であるか」を失った。両親の顔も、住んでいた家の匂いも、自分の名前さえも、霧のように解けてなくなっていく。\n\n崩壊していく街の跡地で、一人取り残された彼女を襲ったのは、単なる孤独ではなく「誰の記憶にも残らず、このまま本当に消えてしまう」という底知れない恐怖だった。眠ることも食べることもままならないまま、終わらない静寂と喪失感に晒され続けた結果、かつての黒髪は激しいストレスによって白く抜け落ちるように変色した。\n\nやがて彼女の心は、壊れる寸前で防衛反応を選んだ。「自分の感情も、自分の記憶も、どうせ誰にも見てもらえないし、いつか消える」。そうやって自分自身を切り離すことで、かろうじて正気を保ったのである。\n\n今になっても、他人のことは驚くほどよく覚えているのに自分のことはすぐに忘れてしまうことや、自分に向けられた純粋な好意や親切を前にすると戸惑ってしまうのは、このときの空白と孤立が残した深い傷跡である。'
-              },
-              {
-                code: '03 // ENCOUNTER / 千歳との出会い',
-                value: '記憶保管庫を設立した御影千歳が、研究者や特異な存在を探し日本の跡地へ足を踏み入れたのは、忘却と自然化がかなり進んだ頃だった。\n\n静まり返った廃墟の片隅で、瞳に光を失い、ただ呼吸だけを続けている白い髪の少女――凪を見つけたとき、千歳はいつもの無邪気な笑みを浮かべながらも、どこか興味深そうに彼女を覗き込んだ。\n\n「……君のことも、なかったことにはしないよ」\n\nその言葉を、当時の凪がどれほど理解できていたかは分からない。ただ、精神的に限界を迎えかけていた彼女を救うため、千歳は記憶保管庫へと保護し、擦り切れきった幼少期の記憶を切り離す（消去する）措置を取った。\n\nそしてその代償――あるいはぽっかりと空いた空白の器を満たすように、凪には遺失物や古い手記から他者の最後の情景を読み取る能力《残響知覚》が定着した。\n\n自分自身の過去が失われたことに、不思議と悲しみはなかった。むしろ重たい荷物を下ろしたような静けさの中で、凪は千歳を「恩人」や「特別な存在」として崇めることもなく、ただ少し底の読めない、変わった上司としてフラットに受け入れていった。'
-              },
-              {
-                code: '04 // THE CURRENT / 現在',
-                value: '現在、汐見凪は記憶保管庫の地下書庫――観察課に勤務する主席記録補佐官として日々を過ごしている。\n\n彼女がここに居続けている理由に、特別な使命感や施設への恩義はない。ただ、ほかに行く場所がないから。それだけだった。\n\n低照度で、適度な湿度と静けさが保たれた地下書庫は、かつて彼女が息を潜めていた雨の多い街や静かな家にどこか似ていて、不思議と落ち着く場所だった。アールグレイの香りと雨音に包まれながら、誰かが残した遺失物や古い手記に触れ、持ち主が最後に見ていた景色や矛盾だらけの感情を掬い上げる。\n\n他人の記憶を丁寧に扱い、記録として残し続ける彼女自身には、もう辿るべき過去も、愛された記憶も残っていない。それでも「ふーん、面白いですね」と穏やかに微笑みながら、彼女は今日も誰かの人生の断片を観察し続けている。'
-              }
+              { code: '01 // CHILDHOOD / 幼少期¿?', value: '本人に当時の記憶はなく、公的な記録もすべて消失しているため、あくまで陽向の反応や彼女の残された癖から推測されている断片に過ぎない。\n\nかつての凪は日本の雨の多い静かな街で、両親とともに暮らす黒髪の少女だった。その家庭に、殴られたり怒鳴られたりするような分かりやすい虐待はなかった。けれど、温かい食卓や「おかえり」の声、頭を撫でられるような温度も、そこには一切存在しなかった。\n\n生活に最低限必要な衣食住だけが整えられ、両親は仕事や外聞ばかりに目を向けている。彼女がどれほど静かに息を潜めていても、何かを望んでも、誰も気づかない。名前を呼ばれるのは、本当に必要な連絡があるときだけ。そんな「透明な人間」のように扱われる日々の中で、凪はいつの間にか、他人の顔色や声色のわずかな変化から空気を読むことだけを覚えていった。\n\n誰かに愛されたという記憶も、大切にされたという痕跡も残っていない。後に記憶保管庫の台帳に記された「愛された記録なし」という一文は、大災害によって記録が消えたからではなく、おそらく最初から、そんな記録など存在しなかったからだと思われている。' },
+              { code: '02 // SCAR / トラウマ', value: '20XX年、世界規模の大災害《大忘却（グレート・ロス）》が発生。かつての日本は「忘却の街」として世界から切り離され、地図からも人々の記憶からも消え去っていった。\n\n元々、誰からも関心を持たれていなかった凪は、街が忘却に飲み込まれ始めたとき、誰よりも早く「自分が何者であるか」を失った。両親の顔も、住んでいた家の匂いも、自分の名前さえも、霧のように解けてなくなっていく。\n\n崩壊していく街の跡地で、一人取り残された彼女を襲ったのは、単なる孤独ではなく「誰の記憶にも残らず、このまま本当に消えてしまう」という底知れない恐怖だった。眠ることも食べることもままならないまま、終わらない静寂と喪失感に晒され続けた結果、かつての黒髪は激しいストレスによって白く抜け落ちるように変色した。\n\nやがて彼女の心は、壊れる寸前で防衛反応を選んだ。「自分の感情も、自分の記憶も、どうせ誰にも見てもらえないし、いつか消える」。そうやって自分自身を切り離すことで、かろうじて正気を保ったのである。\n\n今になっても、他人のことは驚くほどよく覚えているのに自分のことはすぐに忘れてしまうことや、自分に向けられた純粋な好意や親切を前にすると戸惑ってしまうのは、このときの空白と孤立が残した深い傷跡である。' },
+              { code: '03 // ENCOUNTER / 千歳との出会い', value: '記憶保管庫を設立した御影千歳が、研究者や特異な存在を探し日本の跡地へ足を踏み入れたのは、忘却と自然化がかなり進んだ頃だった。\n\n静まり返った廃墟の片隅で、瞳に光を失い、ただ呼吸だけを続けている白い髪の少女――凪を見つけたとき、千歳はいつもの無邪気な笑みを浮かべながらも、どこか興味深そうに彼女を覗き込んだ。\n\n「……君のことも、なかったことにはしないよ」\n\nその言葉を、当時の凪がどれほど理解できていたかは分からない。ただ、精神的に限界を迎えかけていた彼女を救うため、千歳は記憶保管庫へと保護し、擦り切れきった幼少期の記憶を切り離す（消去する）措置を取った。\n\nそしてその代償――あるいはぽっかりと空いた空白の器を満たすように、凪には遺失物や古い手記から他者の最後の情景を読み取る能力《残響知覚》が定着した。\n\n自分自身の過去が失われたことに、不思議と悲しみはなかった。むしろ重たい荷物を下ろしたような静けさの中で、凪は千歳を「恩人」や「特別な存在」として崇めることもなく、ただ少し底の読めない、変わった上司としてフラットに受け入れていった。' },
+              { code: '04 // THE CURRENT / 現在', value: '現在、汐見凪は記憶保管庫の地下書庫――観察課に勤務する主席記録補佐官として日々を過ごしている。\n\n彼女がここに居続けている理由に、特別な使命感や施設への恩義はない。ただ、ほかに行く場所がないから。それだけだった。\n\n低照度で、適度な湿度と静けさが保たれた地下書庫は、かつて彼女が息を潜めていた雨の多い街や静かな家にどこか似ていて、不思議と落ち着く場所だった。アールグレイの香りと雨音に包まれながら、誰かが残した遺失物や古い手記に触れ、持ち主が最後に見ていた景色や矛盾だらけの感情を掬い上げる。\n\n他人の記憶を丁寧に扱い、記録として残し続ける彼女自身には、もう辿るべき過去も、愛された記憶も残っていない。それでも「ふーん、面白いですね」と穏やかに微笑みながら、彼女は今日も誰かの人生の断片を観察し続けている。' }
             ]
           }
         ]
@@ -982,7 +965,7 @@
             ]
           }
         ],
-        summary: '記憶保管庫の地下書庫に勤務する記録官。世界から忘れ去られた人物や、記録上から消失した存在を"認識し続ける"能力を持つ。\n\n街や過去について他者に説明しようとすると、原因不明の頭痛が生じる。',
+        summary: '記憶保管庫の地下書庫に勤務する記録官。世界から忘れられた人物や、記録上から消失した存在を"認識し続ける"能力を持つ。\n\n街や過去について他者に説明しようとすると、原因不明の頭痛が生じる。',
         additionalRecords: [
           {
             key: 'SUBJECT_FILE',
@@ -999,71 +982,26 @@
             key: 'APPEARANCE',
             label: 'APPEARANCE / 外見・プロンプト資料',
             subCards: [
-              {
-                code: '01 // APPEARANCE / 外見',
-                tag: 'PORTRAIT PROMPT',
-                isPrompt: true,
-                value: '1boy, 23yo, solo, fair skin, lean muscular, toned body,\nbrown hair, short hair, messy short hair, fluffy hair, short nape, low ponytail, tiny ponytail, parted bangs, center part, wispy bangs, hair strands between eyes,\narc-shaped closed eyes, curved closed eyes, smiling closed eyes, happy eyes, :3, cat mouth, gentle smile, warm expression'
-              },
-              {
-                code: '02 // CLOTHING / 服装',
-                tag: 'ATTIRE PROMPT',
-                isPrompt: true,
-                value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, white collared shirt, unbuttoned top button, loose black necktie, no pocket on shirt,\ntucked in, black slacks, black belt, silver buckle,\nblack crew socks, simple black socks,\nblack dress shoes, shiny leather shoes'
-              }
+              { code: '01 // APPEARANCE / 外見', tag: 'PORTRAIT PROMPT', isPrompt: true, value: '1boy, 23yo, solo, fair skin, lean muscular, toned body,\nbrown hair, short hair, messy short hair, fluffy hair, short nape, low ponytail, tiny ponytail, parted bangs, center part, wispy bangs, hair strands between eyes,\narc-shaped closed eyes, curved closed eyes, smiling closed eyes, happy eyes, :3, cat mouth, gentle smile, warm expression' },
+              { code: '02 // CLOTHING / 服装', tag: 'ATTIRE PROMPT', isPrompt: true, value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, white collared shirt, unbuttoned top button, loose black necktie, no pocket on shirt,\ntucked in, black slacks, black belt, silver buckle,\nblack crew socks, simple black socks,\nblack dress shoes, shiny leather shoes' }
             ]
           },
           {
             key: 'PERSONALITY',
             label: 'PERSONALITY / 人格・感情表現',
             subCards: [
-              {
-                code: '01 // PERSONALITY / 性格',
-                value: '天真爛漫/世話焼き/短気/二面性\n感情豊かで、明るく人懐っこい性格。表情や声色の変化が分かりやすく、嬉しいときは素直に喜び、納得できないことがあればすぐに顔や言葉に出てしまう。裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる発言で周囲を驚かせることもある。基本的には面倒見がよく、困っている人を見かけると放っておけない世話焼きな一面を持つ。相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや納得のいかないことにはつい反応してしまう。普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え、静かで冷ややかな態度に変わる。その落差は普段の陽気な姿からは想像しにくく、周囲を驚かせることも少なくない。'
-              },
-              {
-                code: '02 // WEAKNESS / 弱点',
-                bulletItems: [
-                  '蘇った記憶の反動で、喪失や別れに弱い',
-                  '自分の限界や頭痛を隠して無理をする',
-                  '静かすぎる空間や沈黙が苦手',
-                  '褒められたり感謝されたりすると調子が狂う',
-                  '言えないけど分かっている状況に弱い',
-                  '他者に説明しようとすると原因不明の頭痛が生じる'
-                ]
-              }
+              { code: '01 // PERSONALITY / 性格', value: '天真爛漫/世話焼き/短気/二面性\n感情豊かで、明るく人懐っこい性格。表情や声色の変化が分かりやすく、嬉しいときは素直に喜び、納得できないことがあればすぐに顔や言葉に出てしまう。裏表がなく、思ったことをそのまま口にするため、時には少々率直すぎる発言で周囲を驚かせることもある。基本的には面倒見がよく、困っている人を見かけると放っておけない世話焼きな一面を持つ。相手の様子によく気が付き、さりげなく手を貸すことも多い。\n一方で、短気で少々せっかちなところがあり、思い通りに進まないことや納得のいかないことにはつい反応してしまう。普段は柔らかな笑顔を絶やさないが、本気で怒ると途端に表情が消え、静かで冷ややかな態度に変わる。その落差は普段の陽気な姿からは想像しにくく、周囲を驚かせることも少なくない。' },
+              { code: '02 // WEAKNESS / 弱点', bulletItems: ['蘇った記憶の反動で、喪失や別れに弱い', '自分の限界や頭痛を隠して無理をする', '静かすぎる空間や沈黙が苦手', '褒められたり感謝されたりすると調子が狂う', '言えないけど分かっている状況に弱い', '他者に説明しようとすると原因不明の頭痛が生じる'] }
             ]
           },
           {
             key: 'PRIVATE_LIFE',
             label: 'PRIVATE LIFE / 私生活',
             subCards: [
+              { code: '01 // BACKGROUND / 出身', value: '日本 ごく一般的な住宅街\n特別な事情のない、ごく普通の温かい家庭で育った記憶が能力によって呼び覚まされた。誕生日や日常の笑い声を知っているからこそ、「失われたもの」への執着と、目の前の人への世話焼きさが強い。' },
+              { code: '02 // SPECIAL SKILL / 特技', bulletItems: ['人の変化や異変への即応', '生活・現場の立て直し', '話題逸らしと空気の切り替え', '断片的な記憶や気配の繋ぎ止め', '探索や運搬などの体力仕事'] },
+              { code: '03 // DAILY ROUTINE / 日課', bulletItems: ['凪の食事・水分チェックと軽食の確保', '頭痛ケアと深呼吸', '記録と記憶のすり合わせ', '観察課の備品・連絡確認', '観察対象の様子見'] },
               {
-                code: '01 // BACKGROUND / 出身',
-                value: '日本 ごく一般的な住宅街\n特別な事情のない、ごく普通の温かい家庭で育った記憶が能力によって呼び覚まされた。誕生日や日常の笑い声を知っているからこそ、「失われたもの」への執着と、目の前の人への世話焼きさが強い。'
-              },
-              {
-                code: '02 // SPECIAL SKILL / 特技',
-                bulletItems: [
-                  '人の変化や異変への即応',
-                  '生活・現場の立て直し',
-                  '話題逸らしと空気の切り替え',
-                  '断片的な記憶や気配の繋ぎ止め',
-                  '探索や運搬などの体力仕事'
-                ]
-              },
-              {
-                code: '03 // DAILY ROUTINE / 日課',
-                bulletItems: [
-                  '凪の食事・水分チェックと軽食の確保',
-                  '頭痛ケアと深呼吸',
-                  '記録と記憶のすり合わせ',
-                  '観察課の備品・連絡確認',
-                  '観察対象の様子見'
-                ]
-              }
-            ,
-                {
                 code: '04 // EVERYDAY LIFE / 日常',
                 isRelationship: true,
                 conversations: [
@@ -1126,52 +1064,25 @@
                   }
                 ]
               }
-              ]
+            ]
           },
           {
             key: 'ABILITY',
             label: 'ABILITY / 特殊能力',
             subCards: [
-              {
-                code: '01 // ABILITY / 能力',
-                value: '《存在認識》\n世界から忘れられた人物や、記録上から消失した存在を認識し続ける能力。'
-              },
-              {
-                code: '02 // DETAIL / 詳細',
-                value: '他者の記憶や記録から完全に失われた存在であっても、その存在を認識し続けることができる。忘却の街で起きた現象や、街に暮らしていた人々についても鮮明に覚えており、他者が認識できなくなった存在を唯一認識できる場合がある。'
-              },
-              {
-                code: '03 // DISADVANTAGES / デメリット',
-                bulletItems: [
-                  '存在を認識できても、その詳細や事情まですべて把握できるわけではない。',
-                  '消失した記録や、他者の記憶を元に戻すことはできない。',
-                  '他者に説明しようとすると、原因不明の頭痛が生じる。',
-                  '忘れ去られた存在を認識し続けることで、精神的な負担が蓄積する。',
-                  '一度認識した存在を、自分の意思で忘れることが難しい。'
-                ]
-              }
+              { code: '01 // ABILITY / 能力', value: '《存在認識》\n世界から忘れられた人物や、記録上から消失した存在を認識し続ける能力。' },
+              { code: '02 // DETAIL / 詳細', value: '他者の記憶や記録から完全に失われた存在であっても、その存在を認識し続けることができる。忘却の街で起きた現象や、街に暮らしていた人々についても鮮明に覚えており、他者が認識できなくなった存在を唯一認識できる場合がある。' },
+              { code: '03 // DISADVANTAGES / デメリット', bulletItems: ['存在を認識できても、その詳細や事情まですべて把握できるわけではない。', '消失した記録や、他者の記憶を元に戻すことはできない。', '他者に説明しようとすると、原因不明の頭痛が生じる。', '忘れ去られた存在を認識し続けることで、精神的な負担が蓄積する。', '一度認識した存在を、自分の意思で忘れることが難しい。'] }
             ]
           },
           {
             key: 'HISTORY',
             label: 'HISTORY / 過去・経歴',
             subCards: [
-              {
-                code: '01 // BLANK / 空白と付与',
-                value: '大災害〈大忘却〉の混乱の中、千歳と出会った時点の陽向には、自分がどこで育ち、どんな過去を持っていたのかという記憶がほとんど残っていなかった。最初に《存在認識》の能力を与えられたことで、眠っていた「存在を繋ぎ止める感覚」が起動し、かつて愛されていた家庭や日常の記憶が断片的に蘇り始める。当初は「被検体/観察対象」として扱われるはずだったが、状況把握の速さや人当たりの良さ、消えたものを忘れずにいられる特異性に千歳が目を留め、「使える人材」として観察課へ引き上げられることになった。'
-              },
-              {
-                code: '02 // THE CITY OF OBLIVION / 出会い',
-                value: '記憶保管庫が動き始めた頃、陽向は千歳とともに忘却が進む日本（忘却の街）を歩いていた。そこで二人が出会ったのが、同い年に近い空気を纏いながらも限界を迎えかけていた汐見凪だった。蘇りつつある記憶と、街の輪郭が崩れ去る結末を最後まで見届けた陽向は、凪が過去を切り離す前後の残響まで焼き付けてしまい、以後「他人に説明しようとすると頭痛が起きる」という重い制約を抱えるようになる。'
-              },
-              {
-                code: '03 // CURSE / 呪い',
-                value: '能力によって取り戻した「愛されていた記憶」や街の輪郭は、誰かに言葉で伝えようとすれば激しい痛みに阻まれる。本来なかったはずの記憶が呼び覚まされたせいで、忘却の反動がそのまま頭痛という形で現れるのだ。全部なかったことにはさせないという意地と、重すぎる記憶に押し潰されないための明るさ・世話焼き・ちょっとした短気さが、この頃に形作られていった。'
-              },
-              {
-                code: '04 // THE CURRENT / 現在',
-                value: '現在は観察課の記録官として、凪に小言を言ったり、千歳の無茶振りにツッコミを入れたりしながら日々の記録業務をこなしている。能力が引き戻した過去を抱えたままでも、目の前の「今」を繋ぎ止めることこそが、彼なりの誠実さになっている。'
-              }
+              { code: '01 // BLANK / 空白と付与', value: '大災害〈大忘却〉の混乱の中、千歳と出会った時点の陽向には、自分がどこで育ち、どんな過去を持っていたのかという記憶がほとんど残っていなかった。最初に《存在認識》の能力を与えられたことで、眠っていた「存在を繋ぎ止める感覚」が起動し、かつて愛されていた家庭や日常の記憶が断片的に蘇り始める。当初は「被検体/観察対象」として扱われるはずだったが、状況把握の速さや人当たりの良さ、消えたものを忘れずにいられる特異性に千歳が目を留め、「使える人材」として観察課へ引き上げられることになった。' },
+              { code: '02 // THE CITY OF OBLIVION / 出会い', value: '記憶保管庫が動き始めた頃、陽向は千歳とともに忘却が進む日本（忘却の街）を歩いていた。そこで二人が出会ったのが、同い年に近い空気を纏いながらも限界を迎えかけていた汐見凪だった。蘇りつつある記憶と、街の輪郭が崩れ去る結末を最後まで見届けた陽向は、凪が過去を切り離す前後の残響まで焼き付けてしまい、以後「他人に説明しようとすると頭痛が起きる」という重い制約を抱えるようになる。' },
+              { code: '03 // CURSE / 呪い', value: '能力によって取り戻した「愛されていた記憶」や街の輪郭は、誰かに言葉で伝えようとすれば激しい痛みに阻まれる。本来なかったはずの記憶が呼び覚まされたせいで、忘却の反動がそのまま頭痛という形で現れるのだ。全部なかったことにはさせないという意地と、重すぎる記憶に押し潰されないための明るさ・世話焼き・ちょっとした短気さが、この頃に形作られていった。' },
+              { code: '04 // THE CURRENT / 現在', value: '現在は観察課の記録官として、凪に小言を言ったり、千歳の無茶振りにツッコミを入れたりしながら日々の記録業務をこなしている。能力が引き戻した過去を抱えたままでも、目の前の「今」を繋ぎ止めることこそが、彼なりの誠実さになっている。' }
             ]
           }
         ]
@@ -1207,7 +1118,7 @@
         extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
         memo: '見た目は子供！中身はおやじ！！\nその名は探名探偵▓▓▓！',
         tags: ['全区分', '適合性S＋', '主席記録官', '創設者', 'OC'],
-                memoryFragments: [
+        memoryFragments: [
           {
             code: 'FRAG.01',
             label: '書庫の記録 // No.003 4.mp4 (LOOP)',
@@ -1268,70 +1179,26 @@
             key: 'APPEARANCE',
             label: 'APPEARANCE / 外見・プロンプト資料',
             subCards: [
-              {
-                code: '01 // APPEARANCE / 外見',
-                tag: 'PORTRAIT PROMPT',
-                isPrompt: true,
-                value: '1boy, solo, fair skin, slender, slim build, androgynous, feminine face,\nmilk beige hair, light beige hair, (straight bob cut:1.3), (chin-length hair:1.2), straight hair, (flat bangs:1.2), (blunt bangs:1.2), hair framing face, sleek hair,\nlarge eyes, tareme, drooping eyes, teal eyes, blue-green eyes, gradient eyes, light blue gradient, sparkling eyes, jewel-like eyes, long eyelashes, white eyelashes,\nround glasses, circular glasses, black-rimmed glasses, black eyewear'
-              },
-              {
-                code: '02 // CLOTHING / 服装',
-                tag: 'ATTIRE PROMPT',
-                isPrompt: true,
-                value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, white V-neck sweater vest, cable knit sweater, white sweater with navy striped trim, ribbed trim, school sweater,\nwhite collared shirt, black necktie,\nuntucked, untucked shirt, black tailored shorts, short slacks,\nblack crew socks,\nblack loafers, shiny leather loafers'
-              }
+              { code: '01 // APPEARANCE / 外見', tag: 'PORTRAIT PROMPT', isPrompt: true, value: '1boy, solo, fair skin, slender, slim build, androgynous, feminine face,\nmilk beige hair, light beige hair, (straight bob cut:1.3), (chin-length hair:1.2), straight hair, (flat bangs:1.2), (blunt bangs:1.2), hair framing face, sleek hair,\nlarge eyes, tareme, drooping eyes, teal eyes, blue-green eyes, gradient eyes, light blue gradient, sparkling eyes, jewel-like eyes, long eyelashes, white eyelashes,\nround glasses, circular glasses, black-rimmed glasses, black eyewear' },
+              { code: '02 // CLOTHING / 服装', tag: 'ATTIRE PROMPT', isPrompt: true, value: 'white lab coat with chest pocket, red pen in lab coat pocket, id card clipped on lab coat pocket, name tag on lab coat,\nopen lab coat, white V-neck sweater vest, cable knit sweater, white sweater with navy striped trim, ribbed trim, school sweater,\nwhite collared shirt, black necktie,\nuntucked, untucked shirt, black tailored shorts, short slacks,\nblack crew socks,\nblack loafers, shiny leather loafers' }
             ]
           },
           {
             key: 'PERSONALITY',
             label: 'PERSONALITY / 人格・感情表現',
             subCards: [
-              {
-                code: '01 // PERSONALITY / 性格',
-                value: '天真爛漫 / 温厚 / 好奇心旺盛 / 人たらし / 策士\n穏やかで人懐っこく、子供のように無邪気で好奇心旺盛な性格。誰に対しても分け隔てなく接し、自然と相手の懐に入り込む人たらし。冗談や悪戯を好み、周囲を振り回すこともしばしば。一方で、他人の感情や思考を読み取ることに長けており、会話や状況を巧みに利用して相手を自分の望む方向へ誘導する策略家でもある。目的のためなら他者を利用することにも躊躇しないが、その振る舞いに悪意を感じさせないほど自然である。'
-              },
-              {
-                code: '02 // WEAKNESS / 弱点',
-                bulletItems: [
-                  '真正面から頼ること',
-                  '無条件の善意には反応に困る',
-                  '少年化した身体の体力・持久力不足',
-                  '能力付与や記録操作の反動による消耗・眠気',
-                  '「自分のことは後回し」にする癖があり、周囲の過保護や説教に弱い'
-                ]
-              }
+              { code: '01 // PERSONALITY / 性格', value: '天真爛漫 / 温厚 / 好奇心旺盛 / 人たらし / 策士\n穏やかで人懐っこく、子供のように無邪気で好奇心旺盛な性格。誰に対しても分け隔てなく接し、自然と相手の懐に入り込む人たらし。冗談や悪戯を好み、周囲を振り回すこともしばしば。一方で、他人の感情や思考を読み取ることに長けており、会話や状況を巧みに利用して相手を自分の望む方向へ誘導する策略家でもある。目的のためなら他者を利用することにも躊躇しないが、その振る舞いに悪意を感じさせないほど自然である。' },
+              { code: '02 // WEAKNESS / 弱点', bulletItems: ['真正面から頼ること', '無条件の善意には反応に困る', '少年化した身体の体力・持久力不足', '能力付与や記録操作の反動による消耗・眠気', '「自分のことは後回し」にする癖があり、周囲の過保護や説教に弱い'] }
             ]
           },
           {
             key: 'PRIVATE_LIFE',
             label: 'PRIVATE LIFE / 私生活',
             subCards: [
+              { code: '01 // BACKGROUND / 出身', value: '日本 \nアーカイブ/記録資料の散逸した研究都市圏または名家の屋敷跡。大忘却以前の戸籍・公的記録はほぼ抹消されており、本人の口ぶりも意図的にぼかされている。\n災害前は「記録・保存・観測」に関わる家系あるいは学術環境の周辺にいたことが示唆されているが、〈大忘却〉の朝に肉体が少年化したことで、かつての社会的地位や日常の輪郭は完全に断絶した。記憶保管庫の設立そのものが、彼にとっての「第二の出自」になっている。' },
+              { code: '02 // SPECIAL SKILL / 特技', bulletItems: ['施設の設計・運用および人材配置', '存在の記録・照合と、適性を見抜いての能力付与', '相手の警戒心を解く無邪気な立ち回りと交渉', '断片的な情報から「使い道」を導き出す観察眼', '会話の流れをつかむ交渉術', '予想外の出来事にも柔軟な対応ができること'] },
+              { code: '03 // DAILY ROUTINE / 日課', bulletItems: ['保管庫の稼働ログ・収容リストの巡回チェック', '観察課の報告確認と茶菓子の差し入れ', '能力付与の適性データ・残留負荷の記録', '就寝前の短い思考整理'] },
               {
-                code: '01 // BACKGROUND / 出身',
-                value: '日本 \nアーカイブ/記録資料の散逸した研究都市圏または名家の屋敷跡。大忘却以前の戸籍・公的記録はほぼ抹消されており、本人の口ぶりも意図的にぼかされている。\n災害前は「記録・保存・観測」に関わる家系あるいは学術環境の周辺にいたことが示唆されているが、〈大忘却〉の朝に肉体が少年化したことで、かつての社会的地位や日常の輪郭は完全に断絶した。記憶保管庫の設立そのものが、彼にとっての「第二の出自」になっている。'
-              },
-              {
-                code: '02 // SPECIAL SKILL / 特技',
-                bulletItems: [
-                  '施設の設計・運用および人材配置',
-                  '存在の記録・照合と、適性を見抜いての能力付与',
-                  '相手の警戒心を解く無邪気な立ち回りと交渉',
-                  '断片的な情報から「使い道」を導き出す観察眼',
-                  '会話の流れをつかむ交渉術',
-                  '予想外の出来事にも柔軟な対応ができること'
-                ]
-              },
-              {
-                code: '03 // DAILY ROUTINE / 日課',
-                bulletItems: [
-                  '保管庫の稼働ログ・収容リストの巡回チェック',
-                  '観察課の報告確認と茶菓子の差し入れ',
-                  '能力付与の適性データ・残留負荷の記録',
-                  '就寝前の短い思考整理'
-                ]
-              }
-            ,
-                {
                 code: '04 // EVERYDAY LIFE / 日常',
                 isRelationship: true,
                 conversations: [
@@ -1342,17 +1209,17 @@
                         code: 'EP.01',
                         title: '欲張ることを忘れたひと',
                         lines: [
-                            { speaker: 'No.003', text: '「凪、また紅茶？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
-                            { speaker: 'No.001', text: '「はい。落ち着くので」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 笑顔.webp' },
-                            { speaker: 'No.003', text: '「そんなに好きなら、茶葉を増やしておこうか？」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 驚いた顔.webp' },
-                            { speaker: 'No.001', text: '「お気遣いありがとうございます。ですが、今のもので十分ですよ」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
-                            { speaker: 'No.003', text: '「遠慮しなくていいのに」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 困り顔.webp' },
-                            { speaker: 'No.001', text: '「遠慮ではありません」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.001 デフォルト.webp' },
-                            { speaker: 'No.003', text: '「はは。君は本当に欲がないねぇ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 呆れ顔.webp' },
-                            { speaker: 'No.001', text: '「そうでしょうか？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 考え込む顔.webp' },
-                            { speaker: 'No.003', text: '「うん。もう少し自分のことも欲張っていいと思うけど」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
-                            { speaker: 'No.001', text: '「……考えておきます」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 困り顔.webp' }
-                          ]
+                          { speaker: 'No.003', text: '「凪、また紅茶？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.001', text: '「はい。落ち着くので」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 笑顔.webp' },
+                          { speaker: 'No.003', text: '「そんなに好きなら、茶葉を増やしておこうか？」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「お気遣いありがとうございます。ですが、今のもので十分ですよ」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「遠慮しなくていいのに」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 困り顔.webp' },
+                          { speaker: 'No.001', text: '「遠慮ではありません」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「はは。君は本当に欲がないねぇ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 呆れ顔.webp' },
+                          { speaker: 'No.001', text: '「そうでしょうか？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 考え込む顔.webp' },
+                          { speaker: 'No.003', text: '「うん。もう少し自分のことも欲張っていいと思うけど」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「……考えておきます」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.001 困り顔.webp' }
+                        ]
                       }
                     ]
                   },
@@ -1363,17 +1230,17 @@
                         code: 'EP.01',
                         title: '頼れる記録官',
                         lines: [
-                            { speaker: 'No.003', text: '「陽向、少し休憩したら？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
-                            { speaker: 'No.002', text: '「えっ、千歳さんがそんなこと言うなんて珍しいですね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 驚いた顔.webp' },
-                            { speaker: 'No.003', text: '「僕だって休憩くらい勧めるよ？」', leftImg: 'No.003 困り顔.webp', rightImg: 'No.002 呆れ顔.webp' },
-                            { speaker: 'No.002', text: '「昨日、休憩時間に仕事増やした人が何を言ってるんですか」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.002 怒り顔.webp' },
-                            { speaker: 'No.003', text: '「そうだったかなぁ」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 呆れ顔.webp' },
-                            { speaker: 'No.002', text: '「絶対覚えてるでしょ！」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 怒り顔.webp' },
-                            { speaker: 'No.003', text: '「はは。よく覚えてるね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 呆れ顔.webp' },
-                            { speaker: 'No.002', text: '「誰のせいだと思ってるんですか……」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
-                            { speaker: 'No.003', text: '「頼りにしてるよ、陽向」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 照れ顔.webp' },
-                            { speaker: 'No.002', text: '「……そういうこと言えば許されると思わないでくださいね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 困り顔.webp' }
-                          ]
+                          { speaker: 'No.003', text: '「陽向、少し休憩したら？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.002', text: '「えっ、千歳さんがそんなこと言うなんて珍しいですね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.003', text: '「僕だって休憩くらい勧めるよ？」', leftImg: 'No.003 困り顔.webp', rightImg: 'No.002 呆れ顔.webp' },
+                          { speaker: 'No.002', text: '「昨日、休憩時間に仕事増やした人が何を言ってるんですか」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.002 怒り顔.webp' },
+                          { speaker: 'No.003', text: '「そうだったかなぁ」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 呆れ顔.webp' },
+                          { speaker: 'No.002', text: '「絶対覚えてるでしょ！」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 怒り顔.webp' },
+                          { speaker: 'No.003', text: '「はは。よく覚えてるね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 呆れ顔.webp' },
+                          { speaker: 'No.002', text: '「誰のせいだと思ってるんですか……」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
+                          { speaker: 'No.003', text: '「頼りにしてるよ、陽向」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 照れ顔.webp' },
+                          { speaker: 'No.002', text: '「……そういうこと言えば許されると思わないでくださいね」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.002 困り顔.webp' }
+                        ]
                       }
                     ]
                   },
@@ -1384,70 +1251,43 @@
                         code: 'EP.01',
                         title: '同じ星を見上げて',
                         lines: [
-                            { speaker: 'No.003', text: '「ねぇ、君は星が好き？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
-                            { speaker: 'No.004', text: '「……星？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.003', text: '「うん。夜空に浮かんでいる、あの星」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「……すき」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 真顔.webp' },
-                            { speaker: 'No.003', text: '「へぇ。どうして？」', leftImg: 'No.003 考え込む顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「きれいだから」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
-                            { speaker: 'No.003', text: '「それだけ？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「……それだけじゃ、だめ？」', leftImg: 'No.003 困り顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.003', text: '「いいや。十分な理由だよ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「千歳も、すき？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.003', text: '「そうだね。僕も好きだよ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「……そっか」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' }
-                          ]
+                          { speaker: 'No.003', text: '「ねぇ、君は星が好き？」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.004', text: '「……星？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「うん。夜空に浮かんでいる、あの星」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「……すき」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.003', text: '「へぇ。どうして？」', leftImg: 'No.003 考え込む顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「きれいだから」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 真顔.webp' },
+                          { speaker: 'No.003', text: '「それだけ？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「……それだけじゃ、だめ？」', leftImg: 'No.003 困り顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「いいや。十分な理由だよ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「千歳も、すき？」', leftImg: 'No.003 驚いた顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「そうだね。僕も好きだよ」', leftImg: 'No.003 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「……そっか」', leftImg: 'No.003 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' }
+                        ]
                       }
                     ]
                   }
                 ]
               }
-              ]
+            ]
           },
           {
             key: 'ABILITY',
             label: 'ABILITY / 特殊能力',
             subCards: [
-              {
-                code: '01 // ABILITY / 能力',
-                value: '《存在記録（アーカイブ）》\n人間・物体・出来事など、あらゆる存在を「記録」として登録し、その情報を閲覧・編集・保管する能力。'
-              },
-              {
-                code: '02 // DETAIL / 詳細',
-                value: '登録された対象の記録に干渉することで、一定の条件下に限り、現実にも変化を及ぼすことができる。記録の内容が十分に揃っていなければ現実への干渉は成立せず、改変の規模に応じた対価を支払う必要がある。'
-              },
-              {
-                code: '03 // DISADVANTAGES / デメリット',
-                bulletItems: [
-                  '対象に関する情報が不十分な場合、現実への干渉は成立しない。',
-                  '現実への干渉には、改変の内容や規模に応じた対価が必要となる。',
-                  '対価の種類や量は一定ではなく、肉体・寿命・身体機能など、その時々で異なる。',
-                  '要求される対価は発動時まで判明せず、本人にも予測できない。',
-                  '対価を支払えない場合、現実への干渉は成立しない。'
-                ]
-              }
+              { code: '01 // ABILITY / 能力', value: '《存在記録（アーカイブ）》\n人間・物体・出来事など、あらゆる存在を「記録」として登録し、その情報を閲覧・編集・保管する能力。' },
+              { code: '02 // DETAIL / 詳細', value: '登録された対象の記録に干渉することで、一定の条件下に限り、現実にも変化を及ぼすことができる。記録の内容が十分に揃っていなければ現実への干渉は成立せず、改変の規模に応じた対価を支払う必要がある。' },
+              { code: '03 // DISADVANTAGES / デメリット', bulletItems: ['対象に関する情報が不十分な場合、現実への干渉は成立しない。', '現実への干渉には、改変の内容や規模に応じた対価が必要となる。', '対価の種類や量は一定ではなく、肉体・寿命・身体機能など、その時々で異なる。', '要求される対価は発動時まで判明せず、本人にも予測できない。', '対価を支払えない場合、現実への干渉は成立しない。'] }
             ]
           },
           {
             key: 'HISTORY',
             label: 'HISTORY / 過去・経歴',
             subCards: [
-              {
-                code: '01 // AWAKENING / 覚醒と少年化',
-                value: '世界規模の大災害《大忘却（グレート・ロス）》が発生した朝、日本が認識の枠組みから剥がれ落ちる激変の中で、御影千歳は存在の記録と他者への能力付与という特異な力に目覚めた。その代償あるいは反動として肉体は少年の姿へと変貌し、かつての日常や立場は一瞬で過去へ押し流される。誰もが「消えていくこと」に怯え、意味を見失っていく混乱の只中で、千歳だけは「失われたものや忘れられた存在を、そのまま無かったことにはしない」という静かで強い執念を抱いた。その歪みすら帯びた決意が、後の記憶保管庫の設計図となったのである。'
-              },
-              {
-                code: '02 // FIRST GRANT / 最初の付与とスカウト',
-                value: '施設の稼働を見据えた初期段階、千歳は記憶の空白を抱えていた朝比奈陽向と出会い、最初に《存在認識》の能力を付与する。当初の予定では、能力の定着や残留負荷を測る「被検体／観察対象」として管理下に置くはずだった。しかし、呼び覚まされた過去や忘却の摩擦を抱えながらも折れず、状況把握の速さと人間らしい温度で周囲を繋ぎ止める陽向の姿に、千歳は単なる実験台以上の価値を見出す。「使える人材」と判断した千歳は彼を観察課へ引き上げ、現場の要として据えることで、保管庫は単なる収容施設から生きた記録機関へと舵を切った。'
-              },
-              {
-                code: '03 // THE CITY OF OBLIVION / 凪との出会い',
-                value: '観察課が動き始めた頃、千歳は陽向を伴い、崩壊と自然化が進む日本――通称「忘却の街」を歩いていた。記録から零れ落ちる遺失物や痕跡を拾い集める道中で二人が見つけたのが、同い年に近い空気を纏いながら、瞳の光を失って呼吸だけを続けていた白髪の少女、汐見凪だった。限界の淵にいた彼女を保護した千歳は、擦り切れきった幼少期の記憶を切り離す処置を施し、その空白の器に《残響知覚》が定着するのを静かに見届ける。恩人として崇められることもなく、どこか試すような視線を向けてくる凪のフラットな距離感を、千歳はむしろ心地よい異物として受け入れた。'
-              },
-              {
-                code: '04 // THE CURRENT / 現在',
-                value: '現在、御影千歳は記憶保管庫の創設者にして主席記録官として、施設全体の運用と収容ログを統括している。少年の外見と底の知れない計算高さの落差で周囲を煙に巻きつつも、観察課の面々が織りなす日々の記録にはどこか目を細めている。陽向の頭痛や無茶を案じ、凪の紅茶と静けさを黙認し、未登録のNo.004が袖を追う奇妙な光景すら「壊さない程度」に観測し続ける。世界から忘れられた街の残響を抱えたまま、彼は今日も、誰かの存在が消え去らないための台帳を更新し続けている。'
-              }
+              { code: '01 // AWAKENING / 覚醒と少年化', value: '世界規模の大災害《大忘却（グレート・ロス）》が発生した朝、日本が認識の枠組みから剥がれ落ちる激変の中で、御影千歳は存在の記録と他者への能力付与という特異な力に目覚めた。その代償あるいは反動として肉体は少年の姿へと変貌し、かつての日常や立場は一瞬で過去へ押し流される。誰もが「消えていくこと」に怯え、意味を見失っていく混乱の只中で、千歳だけは「失われたものや忘れられた存在を、そのまま無かったことにはしない」という静かで強い執念を抱いた。その歪みすら帯びた決意が、後の記憶保管庫の設計図となったのである。' },
+              { code: '02 // FIRST GRANT / 最初の付与とスカウト', value: '施設の稼働を見据えた初期段階、千歳は記憶の空白を抱えていた朝比奈陽向と出会い、最初に《存在認識》の能力を付与する。当初の予定では、能力の定着や残留負荷を測る「被検体／観察対象」として管理下に置くはずだった。しかし、呼び覚まされた過去や忘却の摩擦を抱えながらも折れず、状況把握の速さと人間らしい温度で周囲を繋ぎ止める陽向の姿に、千歳は単なる実験台以上の価値を見出す。「使える人材」と判断した千歳は彼を観察課へ引き上げ、現場の要として据えることで、保管庫は単なる収容施設から生きた記録機関へと舵を切った。' },
+              { code: '03 // THE CITY OF OBLIVION / 凪との出会い', value: '観察課が動き始めた頃、千歳は陽向を伴い、崩壊と自然化が進む日本――通称「忘却の街」を歩いていた。記録から零れ落ちる遺失物や痕跡を拾い集める道中で二人が見つけたのが、同い年に近い空気を纏いながら、瞳の光を失って呼吸だけを続けていた白髪の少女、汐見凪だった。限界の淵にいた彼女を保護した千歳は、擦り切れきった幼少期の記憶を切り離す処置を施し、その空白の器に《残響知覚》が定着するのを静かに見届ける。恩人として崇められることもなく、どこか試すような視線を向けてくる凪のフラットな距離感を、千歳はむしろ心地よい異物として受け入れた。' },
+              { code: '04 // THE CURRENT / 現在', value: '現在、御影千歳は記憶保管庫の創設者にして主席記録官として、施設全体の運用と収容ログを統括している。少年の外見と底の知れない計算高さの落差で周囲を煙に巻きつつも、観察課の面々が織りなす日々の記録にはどこか目を細めている。陽向の頭痛や無茶を案じ、凪の紅茶と静けさを黙認し、未登録のNo.004が袖を追う奇妙な光景すら「壊さない程度」に観測し続ける。世界から忘れられた街の残響を抱えたまま、彼は今日も、誰かの存在が消え去らないための台帳を更新し続けている。' }
             ]
           }
         ]
@@ -1483,7 +1323,7 @@
         extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
         memo: '人外っていいですよね\n攫え‼🫵',
         tags: ['観察課', 'A区分', '観察対象', '能力未知数'],
-                memoryFragments: [
+        memoryFragments: [
           {
             code: 'FRAG.01',
             label: '夜の散歩 // No.004 4.mp4 (LOOP)',
@@ -1549,71 +1389,26 @@
             key: 'APPEARANCE',
             label: 'APPEARANCE / 外見・プロンプト資料',
             subCards: [
-              {
-                code: '01 // APPEARANCE / 外見',
-                tag: 'PORTRAIT PROMPT',
-                isPrompt: true,
-                value: '(1boy, young boy, preteen boy, around 12 years old, androgynous, feminine young boy, small petite delicate build, narrow shoulders, slender neck, youthful soft face, slightly rounded cheeks, large expressive eyes, ethereal beauty:1.35), (deep starry black skin, midnight dark skin:1.35), (translucent pure white hair transitioning into a deep dark navy blue gradient at the tips, dark navy hair ends only, no gold, subtle violet-blue sheen:1.4), (parted bangs, swept parted bangs framing the forehead with both eyes clearly visible, single thick braid at the back:1.35), (right eye with deep dark navy iris filled with tiny stars and starry night sparkles:1.65), (left eye with silver and violet-blue gradient iris, white eyelashes:1.7), (two fish tail fins extending from the side of the ear, fan-shaped caudal fin appendages on ear, high transparency, translucent glass-like texture with aurora iridescent sheen, pastel cyan, violet, and soft pink light reflections along the fin edges:1.5)'
-              },
-              {
-                code: '02 // CLOTHING / 服装',
-                tag: 'ATTIRE PROMPT',
-                isPrompt: true,
-                value: "(wearing a loose oversized translucent off-white water-repellent smock shirt, relaxed wide round neckline showing slender neck and collarbone, wide elbow-length half sleeves, soft matte fabric with subtle sheer layered hem, thin pale cobalt-blue piping trim along the neckline and cuffs, tiny identification tag on the chest, loose knee-length white shorts, barefoot:1.4)"
-              }
+              { code: '01 // APPEARANCE / 外見', tag: 'PORTRAIT PROMPT', isPrompt: true, value: '(1boy, young boy, preteen boy, around 12 years old, androgynous, feminine young boy, small petite delicate build, narrow shoulders, slender neck, youthful soft face, slightly rounded cheeks, large expressive eyes, ethereal beauty:1.35), (deep starry black skin, midnight dark skin:1.35), (translucent pure white hair transitioning into a deep dark navy blue gradient at the tips, dark navy hair ends only, no gold, subtle violet-blue sheen:1.4), (parted bangs, swept parted bangs framing the forehead with both eyes clearly visible, single thick braid at the back:1.35), (right eye with deep dark navy iris filled with tiny stars and starry night sparkles:1.65), (left eye with silver and violet-blue gradient iris, white eyelashes:1.7), (two fish tail fins extending from the side of the ear, fan-shaped caudal fin appendages on ear, high transparency, translucent glass-like texture with aurora iridescent sheen, pastel cyan, violet, and soft pink light reflections along the fin edges:1.5)' },
+              { code: '02 // CLOTHING / 服装', tag: 'ATTIRE PROMPT', isPrompt: true, value: "(wearing a loose oversized translucent off-white water-repellent smock shirt, relaxed wide round neckline showing slender neck and collarbone, wide elbow-length half sleeves, soft matte fabric with subtle sheer layered hem, thin pale cobalt-blue piping trim along the neckline and cuffs, tiny identification tag on the chest, loose knee-length white shorts, barefoot:1.4)" }
             ]
           },
           {
             key: 'PERSONALITY',
             label: 'PERSONALITY / 人格・感情表現',
             subCards: [
-              {
-                code: '01 // PERSONALITY / 性格',
-                value: '寡黙 / 無関心 / 好奇心旺盛 / 感情表現が乏しい \n口数が少なく、他人や周囲の出来事に対しても反応が薄い。自分から誰かに関わろうとすることはほとんどないが、興味を持ったものには静かに近づき、じっと観察する。特定の対象にこだわることはなく、気になったものを気ままに眺めていることが多い。また、水のある場所を好み、気づけば水辺で過ごしていることもしばしば。感情そのものは持っているものの、自分が何を感じているのか理解できておらず、表情や態度に出ることも少ない'
-              },
-              {
-                code: '02 // WEAKNESS / 弱点',
-                bulletItems: [
-                  '強い光',
-                  '乾燥した環境',
-                  '長時間自ら離れること',
-                  '大きな音',
-                  '激しい運動が苦手',
-                  '能力が無意識に発動する'
-                ]
-              }
+              { code: '01 // PERSONALITY / 性格', value: '寡黙 / 無関心 / 好奇心旺盛 / 感情表現が乏しい \n口数が少なく、他人や周囲の出来事に対しても反応が薄い。自分から誰かに関わろうとすることはほとんどないが、興味を持ったものには静かに近づき、じっと観察する。特定の対象にこだわることはなく、気になったものを気ままに眺めていることが多い。また、水のある場所を好み、気づけば水辺で過ごしていることもしばしば。感情そのものは持っているものの、自分が何を感じているのか理解できておらず、表情や態度に出ることも少ない' },
+              { code: '02 // WEAKNESS / 弱点', bulletItems: ['強い光', '乾燥した環境', '長時間自ら離れること', '大きな音', '激しい運動が苦手', '能力が無意識に発動する'] }
             ]
           },
           {
             key: 'PRIVATE_LIFE',
             label: 'PRIVATE LIFE / 私生活',
             subCards: [
+              { code: '01 // BACKGROUND / 出身', value: '本拠は海中と推測される。海流または境界の歪みに伴い、忘却の街の水中区域へ偶発的に流入・浮上した個体。' },
+              { code: '02 // SPECIAL SKILL / 特技', bulletItems: ['長時間の潜水・水中活動（呼吸機能の詳細は未解明）', '気配の希薄化・周囲への同化', '微細な振動・音波・水脈の変動の検知', '低照度環境下での視覚・空間把握', '無意識下での微弱な発光および水滴・光の屈折現象'] },
+              { code: '03 // DAILY ROUTINE / 日課', bulletItems: ['施設内の水場・湿度の高い静音区画での静止', '予定や目的を持たない気ままな徘徊・観察行動', '光の反射や透明な物体の凝視', '汐見凪の背後・袖付近への追従および同行', '定期的な水分補給・湿度維持※乾燥対策'] },
               {
-                code: '01 // BACKGROUND / 出身',
-                value: '本拠は海中と推測される。海流または境界の歪みに伴い、忘却の街の水中区域へ偶発的に流入・浮上した個体。'
-              },
-              {
-                code: '02 // SPECIAL SKILL / 特技',
-                bulletItems: [
-                  '長時間の潜水・水中活動（呼吸機能の詳細は未解明）',
-                  '気配の希薄化・周囲への同化',
-                  '微細な振動・音波・水脈の変動の検知',
-                  '低照度環境下での視覚・空間把握',
-                  '無意識下での微弱な発光および水滴・光の屈折現象'
-                ]
-              },
-              {
-                code: '03 // DAILY ROUTINE / 日課',
-                bulletItems: [
-                  '施設内の水場・湿度の高い静音区画での静止',
-                  '予定や目的を持たない気ままな徘徊・観察行動',
-                  '光の反射や透明な物体の凝視',
-                  '汐見凪の背後・袖付近への追従および同行',
-                  '定期的な水分補給・湿度維持※乾燥対策'
-                ]
-              }
-            ,
-                {
                 code: '04 // EVERYDAY LIFE / 日常',
                 isRelationship: true,
                 conversations: [
@@ -1624,15 +1419,15 @@
                         code: 'EP.01',
                         title: 'となりの温度',
                         lines: [
-                            { speaker: 'No.004', text: '「……凪」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
-                            { speaker: 'No.001', text: '「はい、どうしました？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.001 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「ここ、いてもいい？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
-                            { speaker: 'No.001', text: '「もちろん。どうぞ」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 笑顔.webp' },
-                            { speaker: 'No.004', text: '「……凪のとなり、すき」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 困り顔.webp' },
-                            { speaker: 'No.001', text: '「ふふ。そうですか」', leftImg: 'No.004 真顔.webp', rightImg: 'No.001 笑顔.webp' },
-                            { speaker: 'No.004', text: '「……あったかい」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
-                            { speaker: 'No.001', text: '「それはよかったです」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 笑顔.webp' }
-                          ]
+                          { speaker: 'No.004', text: '「……凪」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.001', text: '「はい、どうしました？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「ここ、いてもいい？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「もちろん。どうぞ」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 笑顔.webp' },
+                          { speaker: 'No.004', text: '「……凪のとなり、すき」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 困り顔.webp' },
+                          { speaker: 'No.001', text: '「ふふ。そうですか」', leftImg: 'No.004 真顔.webp', rightImg: 'No.001 笑顔.webp' },
+                          { speaker: 'No.004', text: '「……あったかい」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「それはよかったです」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.001 笑顔.webp' }
+                        ]
                       }
                     ]
                   },
@@ -1643,17 +1438,17 @@
                         code: 'EP.01',
                         title: 'ひなたのような人',
                         lines: [
-                            { speaker: 'No.004', text: '「……陽向」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 デフォルト.webp' },
-                            { speaker: 'No.002', text: '「ん？どうしたの？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 笑顔.webp' },
-                            { speaker: 'No.004', text: '「いつも、何か食べてる」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 驚いた顔.webp' },
-                            { speaker: 'No.002', text: '「えっ、そうかな？まぁ、好きだけど！」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 笑顔.webp' },
-                            { speaker: 'No.004', text: '「それ、おいしい？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
-                            { speaker: 'No.002', text: '「おいしいよ！食べてみる？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 笑顔.webp' },
-                            { speaker: 'No.004', text: '「……いらない」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
-                            { speaker: 'No.002', text: '「そっか。無理には勧めないよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「でも、陽向はすき」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 照れ顔.webp' },
-                            { speaker: 'No.002', text: '「えっ！？お、俺のこと！？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 パニック顔.webp' }
-                          ]
+                          { speaker: 'No.004', text: '「……陽向」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 デフォルト.webp' },
+                          { speaker: 'No.002', text: '「ん？どうしたの？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 笑顔.webp' },
+                          { speaker: 'No.004', text: '「いつも、何か食べてる」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.002', text: '「えっ、そうかな？まぁ、好きだけど！」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 笑顔.webp' },
+                          { speaker: 'No.004', text: '「それ、おいしい？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.002', text: '「おいしいよ！食べてみる？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 笑顔.webp' },
+                          { speaker: 'No.004', text: '「……いらない」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
+                          { speaker: 'No.002', text: '「そっか。無理には勧めないよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「でも、陽向はすき」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.002 照れ顔.webp' },
+                          { speaker: 'No.002', text: '「えっ！？お、俺のこと！？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.002 パニック顔.webp' }
+                        ]
                       }
                     ]
                   },
@@ -1664,66 +1459,237 @@
                         code: 'EP.01',
                         title: 'しらないことば',
                         lines: [
-                            { speaker: 'No.004', text: '「……千歳」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 デフォルト.webp' },
-                            { speaker: 'No.003', text: '「おや、どうしたんだい？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
-                            { speaker: 'No.004', text: '「ぼくは、なに？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 驚いた顔.webp' },
-                            { speaker: 'No.003', text: '「君は君だよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 デフォルト.webp' },
-                            { speaker: 'No.004', text: '「それは、なまえ？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
-                            { speaker: 'No.003', text: '「名前と言うより答え、かな」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
-                            { speaker: 'No.004', text: '「……わからない」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 困り顔.webp' },
-                            { speaker: 'No.003', text: '「今はわからなくてもいいんじゃない？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
-                            { speaker: 'No.004', text: '「いつか、わかる？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
-                            { speaker: 'No.003', text: '「さあね。僕にもわからないよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
-                            { speaker: 'No.004', text: '「……千歳も、わからないことあるんだ」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 驚いた顔.webp' },
-                            { speaker: 'No.003', text: '「もちろん。僕だってなんでも知ってるわけじゃないからね」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' }
-                          ]
+                          { speaker: 'No.004', text: '「……千歳」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 デフォルト.webp' },
+                          { speaker: 'No.003', text: '「おや、どうしたんだい？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.004', text: '「ぼくは、なに？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 驚いた顔.webp' },
+                          { speaker: 'No.003', text: '「君は君だよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「それは、なまえ？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.003', text: '「名前と言うより答え、かな」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.004', text: '「……わからない」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 困り顔.webp' },
+                          { speaker: 'No.003', text: '「今はわからなくてもいいんじゃない？」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.004', text: '「いつか、わかる？」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.003', text: '「さあね。僕にもわからないよ」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.004', text: '「……千歳も、わからないことあるんだ」', leftImg: 'No.004 デフォルト.webp', rightImg: 'No.003 驚いた顔.webp' },
+                          { speaker: 'No.003', text: '「もちろん。僕だってなんでも知ってるわけじゃないからね」', leftImg: 'No.004 真顔.webp', rightImg: 'No.003 笑顔.webp' }
+                        ]
                       }
                     ]
                   }
                 ]
               }
-              ]
+            ]
           },
           {
             key: 'ABILITY',
             label: 'ABILITY / 特殊能力',
             subCards: [
-              {
-                code: '01 // ABILITY / 能力',
-                value: '《星海性質》※仮名\n星と深海の性質を併せ持ち、周囲の空間を星海のような異質な領域へと変質させる。'
-              },
-              {
-                code: '02 // DETAIL / 詳細',
-                value: '本人の存在そのものが星と深海に近い性質を持っており、特定の条件下で周囲に特異な空間現象を引き起こす。\n\n発動時には、周囲に星のような光が浮かび上がり、空間全体が深海と夜空を混ぜ合わせたような幻想的な光景へと変化する。また、空間の距離感や上下左右の認識が曖昧になり、実際の位置関係と感覚に食い違いが生じることもある。\n\nこれらの現象は本人の意思とは無関係に発生し、本人も発動条件や能力の全容を理解していない。記憶保管庫でも未解明の部分が多く、現在も観察・記録が続けられている'
-              },
-              {
-                code: '03 // DISADVANTAGES / デメリット',
-                bulletItems: [
-                  '発動や停止を自分の意思で行えない。',
-                  '発動条件が特定されておらず、予測が困難。',
-                  '周囲の人物も距離感や方向感覚を狂わされる場合がある。',
-                  '発動時には本人の周囲にいる人物も現象の影響を受ける。',
-                  '自分の能力について理解しておらず、現象への対処もできない。'
-                ]
-              }
+              { code: '01 // ABILITY / 能力', value: '《星海性質》※仮名\n星と深海の性質を併せ持ち、周囲の空間を星海のような異質な領域へと変質させる。' },
+              { code: '02 // DETAIL / 詳細', value: '本人の存在そのものが星と深海に近い性質を持っており、特定の条件下で周囲に特異な空間現象を引き起こす。\n\n発動時には、周囲に星のような光が浮かび上がり、空間全体が深海と夜空を混ぜ合わせたような幻想的な光景へと変化する。また、空間の距離感や上下左右の認識が曖昧になり、実際の位置関係と感覚に食い違いが生じることもある。\n\nこれらの現象は本人の意思とは無関係に発生し、本人も発動条件や能力の全容を理解していない。記憶保管庫でも未解明の部分が多く、現在も観察・記録が続けられている' },
+              { code: '03 // DISADVANTAGES / デメリット', bulletItems: ['発動や停止を自分の意思で行えない。', '発動条件が特定されておらず、予測が困難。', '周囲の人物も距離感や方向感覚を狂わされる場合がある。', '発動時には本人の周囲にいる人物も現象の影響を受ける。', '自分の能力について理解しておらず、現象への対処もできない。'] }
             ]
           },
           {
             key: 'HISTORY',
             label: 'HISTORY / 過去・経歴',
             subCards: [
+              { code: '01 // DISCOVERY / 漂着・発見', value: '本来は深海に生息していたと推測されるが、出生記録は存在しない。忘却の街の水中区域にて、偶然にも陸際へ浮上・静止していた個体を確認。接近時の反応は乏しく、呼気・皮膚組織・耳元の鰭状器官および微弱な発光現象から、既存の人間・生物分類に該当しない未確認存在と判定された。' },
+              { code: '02 // PROTECTION / 保護・収容', value: '御影千歳により保護され、記憶保管庫へ移送。特異な性質および未知の生態を鑑み、管理対象・被検体（個体番号：No.004）として正式登録された。氏名未所持。本人による自己認識・帰属意識の有無については継続調査中。' },
+              { code: '03 // OBSERVATION / 現在の観察状況', value: '記憶保管庫の管理下で生活補助および定期観察を実施中。水場および低照度・静音環境を好む傾向あり。一般職員への応答率は極めて低いが、汐見凪に対してのみ自発的な追従行動が確認されている。本人への聴取では理由不明（「分からない」と回答）。《星海性質》の無意識発動を含め、経過観察を継続。' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'No.005',
+        shortName: 'ミエル',
+        status: 'ACTIVE',
+        affiliation: '管理課',
+        role: 'OC/ 休息管理係',
+        nameJp: 'ミエル',
+        nameEn: 'MIEL',
+        catchphrase: '「眠ってる間くらい、何も覚えていなくていいんですよ。」',
+        age: '不明（外見：15歳前後）',
+        gender: '女性',
+        height: '153cm（角を含めるともう少し高く見える）',
+        species: '羊の変異体',
+        birthday: '3月21日',
+        bloodType: '不明',
+        firstPerson: 'わたし',
+        secondPerson: '○○さん ○○ちゃん きみ',
+        personality: 'のんびりマイペースで、距離感が近い癒やし系。相手の疲れや無理をしている気配に敏感で、無自覚に周りを甘やかし、眠らせてしまう。',
+        likes: '昼寝、二度寝\nふかふかの毛布、クッション\nホットミルク、カモミールティー\n静かな書庫の隅っこ\n毛糸玉や柔らかい布\n誰かの頭を撫でること',
+        dislikes: '無理をして夜更かしする人\n大きな怒鳴り声\n湿気で角や髪が重くなること\n急いで走ること\n苦いブラックコーヒー',
+        recordedDate: '2026.12.26',
+        visualTheme: 'glass-prism',
+        imageUrl: 'No.005.webp',
+        storyImageUrl: 'No.005 デフォルト.webp',
+        subImageUrl: 'No.005 2.webp',
+        subImageWebp: 'No.005 3.webp',
+        subImageJpg: 'No.005 3.webp',
+        extraPinnedImage: 'No.005 2.webp',
+        extraPinnedCaption: 'FIG.03 // EYE CLOSE-UP',
+        subVideoSrc: 'No.005 4.mp4',
+        memo: '目の生成むじぃ...\n攫ってください！！',
+        tags: ['管理課', 'B区分', 'ケア担当'],
+        memoryFragments: [
+          {
+            code: 'FRAG.01',
+            label: 'おやすみの前に // No.005 4.mp4 (LOOP)',
+            source: 'ARCHIVE_LOG_05',
+            videoSrc: 'No.005 4.mp4',
+            quote: '「……あら。まだ起きていたんですか？」',
+            lines: [
+              "……あら。まだ起きていたんですか？",
+              "ふふ、だめですよ。\nそんなに頑張っていたら、いつか身体も心も疲れてしまいます。",
+              "……え？\nわたしはどうして、こんなに眠ることを勧めるのか、ですか？",
+              "そうですねぇ……。",
+              "眠っている間くらい、何も覚えていなくていいと思うんです。",
+              "嫌だったことも、悲しかったことも。\n明日のことも、誰かに言えなかった言葉も。",
+              "今だけは、全部ここに置いていっていいんですよ。",
+              "……わたし、昔のことはあまり覚えていないんです。",
+              "誰と一緒にいたのか。\nどこで眠っていたのか。\nどんな声を聞いていたのか。",
+              "でも、なんとなく覚えているんです。",
+              "誰かがそばにいてくれたこと。\nあたたかかったこと。\nひとりじゃなかったこと。",
+              "だから今度は、わたしがそばにいたいんです。",
+              "眠ってしまうまで、ここにいますから。\n目が覚めたときも、ちゃんとここにいますから。",
+              "……あら、もう眠そうですね。",
+              "いい子です。",
+              "今夜くらい、何も考えなくていいんですよ。",
+              "おやすみなさい。",
+              "……明日も、あなたが目を覚ましてくれますように。"
+]
+          }
+        ],
+        summary: '記憶保管庫・管理課に所属する羊の変異体。\n書庫の環境維持と並行し、職員および収容対象の疲労・精神的負荷・能力の反動を和らげるケア担当を務める。\n\n周囲の「溜め込みすぎた記憶のノイズ」や「思考の昂ぶり」を感知し、穏やかな眠気へと誘導する能力を持つ。',
+        additionalRecords: [
+          {
+            key: 'SUBJECT_FILE',
+            label: 'SUBJECT FILE / 対象個体ファイル',
+            subCards: [
+              { code: '01 // BIRTHDAY / 誕生日', value: '3月21日' },
+              { code: '02 // BLOOD TYPE / 血液型', value: '不明' },
+              { code: '03 // POST / 役職', value: '施設にいるみんなのケア 休息管理係' },
+              { code: '04 // FIRST PERSON / 一人称', value: 'わたし' },
+              { code: '05 // SECOND PERSON / 二人称', value: '○○さん ○○ちゃん きみ' }
+            ]
+          },
+          {
+            key: 'APPEARANCE',
+            label: 'APPEARANCE / 外見・プロンプト資料',
+            subCards: [
+              { code: '01 // APPEARANCE / 外見', tag: 'PORTRAIT PROMPT', isPrompt: true, value: '1girl, solo, cowboy shot, looking at viewer, 15yo,\n(black hair:1.5), (glossy black hair:1.2), dark hair, long hair, (very long low ponytail:1.3), black hair ribbon, short blunt bangs, forehead, (maro eyebrows:1.2), (black eyebrows:1.2),\n(ram horns:1.2), thick curled horns, (black sheep ears:1.3), fluffy drooping ears,\ngolden eyes, (white eyelashes:1.3), minimal eye highlights,\npale skin,\nlong pale blue collared shirt, untucked shirt, black tailored shorts,\nlight brown fluffy knit cardigan, open cardigan, baggy sleeves, white crew socks, black loafers(horizontal bar pupils:1.5), (rectangular pupils:1.4), (symbol-shaped pupils:1.2), -shaped pupils' },
+              { code: '02 // CLOTHING / 服装', tag: 'ATTIRE PROMPT', isPrompt: true, value: 'long pale blue collared shirt worn untucked over shorts, loose oversized button-up shirt, untucked hem, light brown fluffy knit cardigan, cozy wool open cardigan, baggy long sleeves covering hands, black tailored shorts peeking out from under the shirt hem, white crew socks, simple black loafers' }
+            ]
+          },
+          {
+            key: 'PERSONALITY',
+            label: 'PERSONALITY / 人格・感情表現',
+            subCards: [
+              { code: '01 // PERSONALITY / 性格', value: 'マイペース / おっとり / 母性的 / 鈍感に見えて鋭い\nいつもどこか眠たげで、ふわりとした空気を纏っている。見た目は15歳前後のあどけない少女だが、言動は落ち着いていて包容力がある。\n普段は書庫の隅で丸まっていたり、ホットミルクを飲んでいたりするが、誰かが限界に近づいているとすぐに見つけ出し、毛布を持って音もなく近づいてくる。\n「忘れること」と「眠ること」は悪いことじゃないと思っており、頑張りすぎる大人たちを淡々と休ませるのが得意。' },
+              { code: '02 // WEAKNESS / 弱点', bulletItems: ['角の根元が敏感（急に掴まれたり引っ張られたりすると動けなくなる）', '自分自身が眠くなると、場所を問わずその場で寝落ちする', '他人の悪夢や重い感情を吸い込みすぎると、翌朝なかなか起きられない', '急かされると動きが余計にゆっくりになる'] }
+            ]
+          },
+          {
+            key: 'PRIVATE_LIFE',
+            label: 'PRIVATE LIFE / 私生活',
+            subCards: [
+              { code: '01 // BACKGROUND / 出身', value: '《大忘却》後、自然化した世界と忘却の街の境界付近で保護された。本人に過去の記憶はほとんどなく、自分が「羊の群れ」から離れたことだけをぼんやり覚えている。' },
+              { code: '02 // SPECIAL SKILL / 特技', bulletItems: ['相手の脈拍や呼吸から疲労度を見抜く', 'どんなに緊張している相手でも数分で寝かしつける', 'ホットミルクやハーブティーを絶妙な温度で淹れる', '角に引っかかったゴミや紙切れを器用に取る'] },
+              { code: '03 // DAILY ROUTINE / 日課', bulletItems: ['各課の見回りと「寝てない人チェック」', '仮眠室・書庫の毛布と枕のメンテナンス', '陽向の頭痛ケア（冷やしタオルと静かな時間）', '凪の紅茶が冷めないうちの声かけ', '就寝前に羊を数える（途中で自分が寝る）'] },
               {
-                code: '01 // DISCOVERY / 漂着・発見',
-                value: '本来は深海に生息していたと推測されるが、出生記録は存在しない。忘却の街の水中区域にて、偶然にも陸際へ浮上・静止していた個体を確認。接近時の反応は乏しく、呼気・皮膚組織・耳元の鰭状器官および微弱な発光現象から、既存の人間・生物分類に該当しない未確認存在と判定された。'
-              },
-              {
-                code: '02 // PROTECTION / 保護・収容',
-                value: '御影千歳により保護され、記憶保管庫へ移送。特異な性質および未知の生態を鑑み、管理対象・被検体（個体番号：No.004）として正式登録された。氏名未所持。本人による自己認識・帰属意識の有無については継続調査中。'
-              },
-              {
-                code: '03 // OBSERVATION / 現在の観察状況',
-                value: '記憶保管庫の管理下で生活補助および定期観察を実施中。水場および低照度・静音環境を好む傾向あり。一般職員への応答率は極めて低いが、汐見凪に対してのみ自発的な追従行動が確認されている。本人への聴取では理由不明（「分からない」と回答）。《星海性質》の無意識発動を含め、経過観察を継続。'
+                code: '04 // EVERYDAY LIFE / 日常',
+                isRelationship: true,
+                conversations: [
+                  {
+                    targetId: 'No.001',
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '仕分けとおやすみ',
+                        lines: [
+                          { speaker: 'No.005', text: '「凪さん、また目に霧が？」', leftImg: 'No.005 困り顔.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.001', text: '「……ええ、少しだけ」', leftImg: 'No.005 無表情.webp', rightImg: 'No.001 デフォルト.webp' },
+                          { speaker: 'No.005', text: '「他人の記憶、いっぱい拾ったんですね。はい、毛布」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.001 驚いた顔.webp' },
+                          { speaker: 'No.001', text: '「ありがとうございます。ですが、まだ記録が」', leftImg: 'No.005 無表情.webp', rightImg: 'No.001 困り顔.webp' },
+                          { speaker: 'No.005', text: '「記録は逃げませんから。10分だけ、目を閉じましょ？」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.001 困り顔.webp' },
+                          { speaker: 'No.001', text: '「……ふふ。あなたには敵いませんね」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.001 笑顔.webp' }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    targetId: 'No.002',
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '覚えてるから、休んで',
+                        lines: [
+                          { speaker: 'No.005', text: '「陽向さん、眉間にしわが寄ってます。頭痛いですよね」', leftImg: 'No.005 困り顔.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.002', text: '「えっ、いや、全然平気だって！」', leftImg: 'No.005 無表情.webp', rightImg: 'No.002 焦り顔.webp' },
+                          { speaker: 'No.005', text: '「嘘です。声、ちょっと低いですもん」', leftImg: 'No.005 デフォルト.webp', rightImg: 'No.002 困り顔.webp' },
+                          { speaker: 'No.002', text: '「……よく見てるなぁ。でも俺、忘れちゃうのが嫌で寝るのちょっと怖いんだよ」', leftImg: 'No.005 困り顔.webp', rightImg: 'No.002 考え込む顔.webp' },
+                          { speaker: 'No.005', text: '「大丈夫ですよ。わたしが起こすまで、ちゃんとここで覚えておいてあげますから」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.002 驚いた顔.webp' },
+                          { speaker: 'No.002', text: '「……参ったな。じゃあ、ちょっとだけ頼むわ」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.002 笑顔.webp' }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    targetId: 'No.003',
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '居眠り同盟',
+                        startSide: 'right',
+                        lines: [
+                          { speaker: 'No.003', text: '「あれ、ここ僕のお気に入りのソファなんだけどなぁ」', leftImg: 'No.005 デフォルト.webp', rightImg: 'No.003 笑顔.webp' },
+                          { speaker: 'No.005', text: '「ふぁ……千歳さんも眠いんですよね。反動、来てますよ」', leftImg: 'No.005 デフォルト.webp', rightImg: 'No.003 驚いた顔.webp' },
+                          { speaker: 'No.003', text: '「ばれたか。でもまだ書類が……」', leftImg: 'No.005 困り顔.webp', rightImg: 'No.003 困り顔.webp' },
+                          { speaker: 'No.005', text: '「半分こしましょ。端っこ空けとくので、早く来てください」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.003 驚いた顔.webp' },
+                          { speaker: 'No.003', text: '「はは、それじゃあお言葉に甘えようかな」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.003 笑顔.webp' }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    targetId: 'No.004',
+                    episodes: [
+                      {
+                        code: 'EP.01',
+                        title: '静かなとなり',
+                        lines: [
+                          { speaker: 'No.004', text: '「……角、おおきい」', leftImg: 'No.005 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.005', text: '「触っていいですよ。かたくないです」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「……（そっと触る）……あたたかい」', leftImg: 'No.005 デフォルト.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.005', text: '「ふふ。きみの鰭は、きらきらですね」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.004', text: '「……ここ、静かですき」', leftImg: 'No.005 困り顔.webp', rightImg: 'No.004 デフォルト.webp' },
+                          { speaker: 'No.005', text: '「ん。じゃあ、いっしょにぼーっとしよっか」', leftImg: 'No.005 笑顔.webp', rightImg: 'No.004 デフォルト.webp' }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
+            ]
+          },
+          {
+            key: 'ABILITY',
+            label: 'ABILITY / 特殊能力',
+            subCards: [
+              { code: '01 // ABILITY / 能力', value: '《数え歌（シープ・カウント）》※仮名\n対象の周囲に微かな眠気と安堵感をもたらし、過剰な思考・記憶のノイズ・精神的な痛みを一時的に鎮める能力。' },
+              { code: '02 // DETAIL / 詳細', value: '本人の声やそばにいる空間に静かな鎮静効果があり、能力の反動で感情が混線した状態や、忘却に起因する頭痛・不眠を和らげることができる。\n「記憶を消す」わけではなく、あくまで「今すぐ抱えきれなくなった重さだけを一晩預かって、朝に返しやすくする」ような優しい調整。' },
+              { code: '03 // DISADVANTAGES / デメリット', bulletItems: ['本人が強く意識しなくても、眠気や気の緩みが周囲へ伝染することがある。', '相手の痛みを和らげるほど、自身の眠気や疲労として跳ね返りやすい。', '深いトラウマや根本的な記憶の欠損そのものは修復できない。', '効き目が強すぎると、相手がそのまま熟睡してしまい業務が止まる。'] }
+            ]
+          },
+          {
+            key: 'HISTORY',
+            label: 'HISTORY / 過去・経歴',
+            subCards: [
+              { code: '01 // BEFORE DISASTER / 発見前・牧場の記憶', value: '《大忘却（グレート・ロス）》以前、彼女は自然豊かな丘陵地にある小さな牧場で暮らしていた一頭の羊だったとみられている。当時は穏やかな日差しと草の匂いの中で、群れの仲間たちとともに静かに過ごしていたらしい。\nしかし、大災害によって世界の環境や生態系が大きく作り替えられた際、その歪みの影響を受けて人型へと変貌したと推測されている。本人に当時の明確な記憶はほとんど残っていないが、ふとした瞬間に「あたたかい毛布の匂い」や「誰かに呼ばれていたような気配」、そして「群れから離れてしまったこと」だけをぼんやりと覚えている。' },
+              { code: '02 // DISCOVERY / 発見・保護', value: '大災害後の自然化した森と忘却の街の境界付近で、廃墟と化した牧場跡にて毛布のように丸まって眠っていたところを発見された。「ミエル」という名前は、その牧場跡から見つかった古びた管理札（または首輪のプレート）に記されていたものであり、保護後そのまま彼女の呼び名として登録された。角や瞳孔の形状から羊の変異体と判定されたが、人への敵意や攻撃性は一切なく、近づいた探索隊員がなぜかその場で安心し、全員少しだけうとうとしてしまったという記録が残っている。' },
+              { code: '03 // ASSIGNMENT / 管理課への配属', value: '記憶保管庫へ保護された後、千歳が彼女の「周囲の緊張や負荷を溶かす性質」に着目。\n能力の反動や重すぎる記憶を抱えやすい職員・被検体が多い施設において、欠かせない存在として管理課・ケア担当（休息管理係）に配属された。' },
+              { code: '04 // THE CURRENT / 現在', value: '現在は管理課の一員として、仮眠室の管理や書庫の環境チェックを行いつつ、観察課を中心に各部署へふらっと現れては、無理をしている人間に毛布をかけたり、温かい飲み物を差し入れたりしている。' },
+              { code: '05 // UNCONFIRMED LOG / 残留記録', value: 'かつて廃墟となった牧場で、出荷を待つ群れの隣にいた羊の個体。恐怖に震える群れを落ち着かせるため、人間から教わった「数を数える歌」を途切れることなく歌い続けていたという。《大忘却》の直前、極寒の夜に柵が壊れても出口へは向かわず、冷えた毛と体温を分け与えるように群れの中心に留まり続けたとみられている。夜が明けたとき、瓦礫と冷え切った羊毛のあいだに残っていたのは、焦げた匂いのする耳標（ミエル）だけだった。\n人型へと再構成された現在も、管理課で数え歌を口ずさむのは優しさであると同時に、「眠らせてしまえば、もう痛みに気づかずに済む」という生存本能の残滓。厚手のカーディガンを手放せないのは、冷えた記憶を自分の体温で溶かし続けなければならないという強迫観念に近い。なお、数え歌の終盤で拍がわずかに遅れることがあり、本人は「数え間違い」と申告している。' }
             ]
           }
         ]
@@ -1776,7 +1742,8 @@
         'No.001': 540,
         'No.002': 390,
         'No.003': 620,
-        'No.004': 710
+        'No.004': 710,
+        'No.005': 660
       };
       const baseFreq = basePitchMap[speakerId] || 520;
       const waveOffsets = [0, 38, -24, 52, -18];
@@ -1827,7 +1794,7 @@
       if (!char) return;
       const frags = Array.isArray(char.memoryFragments) ? char.memoryFragments : [];
       const frag = frags[fragIndex] || frags[0];
-      const videoSrc = (frag && frag.videoSrc) || char.subVideoSrc || (char.id === 'No.002' ? 'No.002 4.mp4' : (char.id === 'No.003' ? 'No.003 4.mp4' : (char.id === 'No.004' ? 'No.004 4.mp4' : 'No.001 4.mp4')));
+      const videoSrc = (frag && frag.videoSrc) || char.subVideoSrc || (char.id === 'No.002' ? 'No.002 4.mp4' : (char.id === 'No.003' ? 'No.003 4.mp4' : (char.id === 'No.004' ? 'No.004 4.mp4' : (char.id === 'No.005' ? 'No.005 4.mp4' : 'No.001 4.mp4'))));
 
       const rawLines = frag && frag.lines && frag.lines.length
         ? frag.lines
@@ -2198,7 +2165,7 @@
     function renderSubVisualMarkup(char, charIndex) {
       if (char.subImageWebp || char.subImageJpg) {
         const webpSrc = char.subImageWebp ? `<source srcset="${encodePath(char.subImageWebp)}" type="image/webp">` : '';
-        const jpgSrc = char.subImageJpg || char.subImageUrl || char.imageUrl;
+        const jpgSrc = char.subImageWebp || char.subImageJpg || char.subImageUrl || char.imageUrl;
         const vidName = char.subVideoSrc || 'LOOP';
         const clickAttr = char.subVideoSrc ? `onclick="openSoloStory(${charIndex}, 0)" title="押すと ${vidName} をループ再生"` : '';
         const cursorClass = char.subVideoSrc ? 'cursor-pointer group' : '';
