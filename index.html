@@ -173,6 +173,26 @@
       background: rgba(29, 78, 216, 0.08);
       box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.25);
     }
+  
+    .routine-everyday-card {
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .routine-everyday-card > div {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .routine-everyday-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
   </style>
   <script>
     if ('scrollRestoration' in history) {
@@ -2325,7 +2345,7 @@
       currentFilter = affiliation;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === affiliation) {
-          btn.classList.add('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
+          btn.classList.add('bg-lab-cobalt', 'text-white', 'border-lab-cobalt'); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           btn.classList.remove('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
         } else {
           btn.classList.remove('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
@@ -2457,7 +2477,7 @@
       const char = CHARACTERS_DATA[currentDossierIndex];
       document.querySelectorAll('.add-tab-btn').forEach(btn => {
         if (btn.dataset.addtab === key) {
-          btn.classList.add('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
+          btn.classList.add('bg-lab-cobalt', 'text-white', 'border-lab-cobalt'); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           btn.classList.remove('bg-lab-bg', 'text-lab-charcoal', 'border-lab-border');
         } else {
           btn.classList.remove('bg-lab-cobalt', 'text-white', 'border-lab-cobalt');
@@ -2480,12 +2500,14 @@
         : `<span class="font-mono text-[9px] text-lab-muted tracking-wider shrink-0">DOC_REF</span>`;
 
       const isPersonalityCard = card.sectionKey === 'PERSONALITY' && /PERSONALITY/i.test(card.title || '');
+      const isRoutineOrEveryday = card.sectionKey === 'PRIVATE_LIFE' && /(DAILY ROUTINE|日課|EVERYDAY LIFE|日常)/i.test(card.title || '');
+      const cardExtraClass = isRoutineOrEveryday ? 'routine-everyday-card' : '';
       const scrollBoxClass = isPersonalityCard ? 'max-h-[340px] overflow-y-auto pr-2' : '';
 
       let bodyHtml = '';
       if (card.isRelationship && Array.isArray(card.conversations)) {
         bodyHtml = `
-          <div class="space-y-3">
+          <div class="space-y-3 ${isRoutineOrEveryday ? 'routine-everyday-scroll' : ''}">
             ${card.conversations.map((conv, cIdx) => {
               const target = getCharacterById(conv.targetId);
               const label = target ? (target.id === 'No.004' ? `${target.id} ${target.nameJp}` : `${target.id} ${target.shortName}`) : conv.targetId;
@@ -2530,7 +2552,7 @@
       }
 
       return `
-        <article class="bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between">
+        <article class="bg-white border border-[#e2e8f0] hover:border-lab-cobalt/50 transition-colors p-5 sm:p-6 flex flex-col justify-between ${cardExtraClass}">
           <div>
             <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#e2e8f0]">
               <h4 class="font-mono text-xs sm:text-[13px] font-medium text-[#1d4ed8] tracking-wide">${card.title}</h4>
