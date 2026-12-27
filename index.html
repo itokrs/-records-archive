@@ -656,7 +656,7 @@
       {
         id: 'No.001',
         shortName: '凪',
-        status: 'ACTIVE',
+        status: 'STAFF',
         affiliation: '観察課',
         role: '代理/主席記録補佐官',
         nameJp: '汐見 凪',
@@ -892,7 +892,7 @@
       {
         id: 'No.002',
         shortName: '陽向',
-        status: 'ACTIVE',
+        status: 'STAFF',
         affiliation: '観察課',
         role: 'OC/記録官',
         nameJp: '朝比奈 陽向',
@@ -1084,7 +1084,7 @@
       {
         id: 'No.003',
         shortName: '千歳',
-        status: 'ACTIVE',
+        status: 'STAFF',
         affiliation: '観察課',
         role: 'OC/主席記録官/創設者',
         nameJp: '御影 千歳',
@@ -1289,7 +1289,7 @@
       {
         id: 'No.004',
         shortName: 'No.004',
-        status: 'MONITORING',
+        status: 'SUBJECT',
         affiliation: '観察課',
         role: 'OC/被検体',
         nameJp: '未登録',
@@ -1496,7 +1496,7 @@
       {
         id: 'No.005',
         shortName: 'ミエル',
-        status: 'ACTIVE',
+        status: 'STAFF',
         affiliation: '管理課',
         role: 'OC/ 休息管理係',
         nameJp: 'ミエル',
@@ -2117,10 +2117,10 @@
     }
 
     function getStatusDotClass(status) {
-      if (status === 'ACTIVE') return 'bg-lab-cobalt';
-      if (status === 'MONITORING') return 'bg-emerald-600';
-      if (status === 'RESTRICTED') return 'bg-red-600';
-      if (status === 'LOST') return 'bg-neutral-900';
+      if (status === 'STAFF' || status === 'ACTIVE') return 'bg-lab-cobalt';
+      if (status === 'SUBJECT' || status === 'MONITORING') return 'bg-teal-600';
+      if (status === 'HAZARD' || status === 'RESTRICTED') return 'bg-red-600';
+      if (status === 'DEFECT' || status === 'LOST') return 'bg-neutral-900';
       return 'bg-lab-charcoal';
     }
 
@@ -2362,7 +2362,13 @@
 
       document.getElementById('dossier-top-id').textContent = `FILE ${char.id}`;
       document.getElementById('dossier-file-code').textContent = `ID: ${char.id}`;
-      document.getElementById('dossier-status-badge').textContent = `● ${char.status}`;
+      const badgeEl = document.getElementById('dossier-status-badge');
+      badgeEl.textContent = `● ${char.status}`;
+      badgeEl.classList.remove('text-lab-cobalt', 'text-teal-700', 'text-red-600', 'text-neutral-900');
+      if (char.status === 'SUBJECT') badgeEl.classList.add('text-teal-700');
+      else if (char.status === 'HAZARD') badgeEl.classList.add('text-red-600');
+      else if (char.status === 'DEFECT') badgeEl.classList.add('text-neutral-900');
+      else badgeEl.classList.add('text-lab-cobalt');
       document.getElementById('dossier-stamp').textContent = char.status === 'LOST' ? 'LOST RECORD' : (char.status === 'RESTRICTED' ? 'RESTRICTED' : 'VERIFIED');
 
       document.getElementById('dossier-main-visual').innerHTML = renderCharacterImageMarkup(char, 'w-full h-full object-cover object-top');
