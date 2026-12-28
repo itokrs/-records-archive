@@ -649,9 +649,10 @@
     class="fixed bottom-4 right-4 z-40 w-11 h-11 rounded-full border border-lab-borderDark bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center font-mono text-base text-lab-cobalt hover:border-lab-cobalt transition-all"
   >
     <span id="bgm-icon">♬</span>
-    </button>
+    
+  </button>
 
-  <audio id="bgm-audio" src="BGM-audio.mp3" loop preload="auto" playsinline></audio>
+  <audio autoplay id="bgm-audio" src="BGM" loop preload="auto" playsinline></audio>
 
   <footer class="mt-16 border-t border-lab-border bg-white/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[10px] text-lab-muted">
@@ -3438,19 +3439,22 @@
     function syncBgmButtonUi(isPlaying) {
       const btn = document.getElementById('bgm-toggle-btn');
       const icon = document.getElementById('bgm-icon');
-if (!btn || !icon) return;
+      const dot = document.getElementById('bgm-dot');
+      if (!btn || !icon) return;
       if (isPlaying && bgmEnabled) {
         btn.style.backgroundColor = '#1D4ED8';
         btn.style.borderColor = '#1D4ED8';
         btn.style.color = '#FFFFFF';
         btn.classList.remove('bg-white/95', 'border-lab-borderDark', 'text-lab-cobalt', 'text-lab-charcoal', 'bg-lab-cobaltTint');
-} else {
+        if (dot) dot.classList.remove('hidden');
+      } else {
         btn.style.backgroundColor = '#FFFFFF';
         btn.style.borderColor = '#B8C2D1';
         btn.style.color = '#1D4ED8';
         btn.classList.remove('bg-lab-cobaltTint', 'text-white');
         btn.classList.add('bg-white/95', 'border-lab-borderDark', 'text-lab-cobalt');
-}
+        if (dot) dot.classList.add('hidden');
+      }
     }
 
     function getBgmEl() {
@@ -3477,8 +3481,12 @@ if (!btn || !icon) return;
       bgmEnabled = !bgmEnabled;
       audio.loop = true;
       if (bgmEnabled) {
+        audio.muted = false;
         audio.volume = BGM_VOLUME_NORMAL;
-        audio.play().then(() => syncBgmButtonUi(true)).catch(() => syncBgmButtonUi(false));
+        audio.play().then(() => {
+          bgmUnlocked = true;
+          syncBgmButtonUi(true);
+        }).catch(() => syncBgmButtonUi(false));
       } else {
         audio.pause();
         syncBgmButtonUi(false);
@@ -3495,14 +3503,28 @@ if (!btn || !icon) return;
       }, 220);
     }
 
+    let bgmUnlocked = false;
     function unlockBgmOnGesture() {
-      if (bgmEnabled) {
-        playBgmIfEnabled();
+      if (!bgmEnabled) return;
+      const audio = getBgmEl();
+      if (audio && audio.paused) {
+        audio.muted = false;
+        audio.loop = true;
+        audio.volume = BGM_VOLUME_NORMAL;
+        audio.play().then(() => {
+          bgmUnlocked = true;
+          syncBgmButtonUi(true);
+        }).catch(() => {
+          syncBgmButtonUi(false);
+        });
+      } else if (audio && !audio.paused) {
+        bgmUnlocked = true;
+        syncBgmButtonUi(true);
       }
     }
 
-    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
-      document.addEventListener(ev, unlockBgmOnGesture, { passive: true });
+    ['pointerdown', 'mousedown', 'keydown', 'touchstart', 'click'].forEach((ev) => {
+      document.addEventListener(ev, unlockBgmOnGesture, { passive: true, capture: true });
     });
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -3516,6 +3538,9 @@ if (!btn || !icon) return;
         audio.addEventListener('play', () => syncBgmButtonUi(true));
         audio.addEventListener('pause', () => syncBgmButtonUi(false));
         playBgmIfEnabled();
+        setTimeout(() => {
+          if (bgmEnabled && audio.paused) playBgmIfEnabled();
+        }, 500);
       }
     });
     window.addEventListener('pageshow', () => {
